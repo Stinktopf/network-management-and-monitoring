@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" viewBox="0 0 1000 200" role="img" aria-labelledby="title desc">
+  <title id="title">Link weights steer traffic over alternative paths</title>
+  <desc id="desc">The learned weights set the share sent along each path. The score uses the busiest link under the next interval’s demand.</desc>
+  <g fill="none" stroke="#40484c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M75 100 H220 L375 42 H570 L724 100 H830"/>
+    <path d="M220 100 L375 158 H570 L724 100"/>
+    <path d="m827 92 11 8 -11 8"/>
+  </g>
+  <g fill="#fff" stroke="#40484c" stroke-width="3">
+    <circle cx="220" cy="100" r="11"/><circle cx="724" cy="100" r="11"/>
+    <circle cx="375" cy="42" r="9"/><circle cx="570" cy="42" r="9"/>
+    <circle cx="375" cy="158" r="9"/><circle cx="570" cy="158" r="9"/>
+  </g>
+  <g font-family="Liberation Sans, sans-serif" fill="#222" font-size="24" text-anchor="middle">
+    <text x="115" y="78">Demand</text>
+    <text x="473" y="27">Upper path</text><text x="473" y="191">Lower path</text>
+    <text x="472" y="96" font-weight="bold">Learned weights set</text>
+    <text x="472" y="125">the split at each router</text>
+    <text x="902" y="108">Destination</text>
+  </g>
+</svg>

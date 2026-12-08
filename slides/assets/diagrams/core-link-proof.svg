@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="180" viewBox="0 0 1000 180" role="img" aria-labelledby="title desc">
+  <title id="title">A single core-link failure leaves an alternative edge</title>
+  <desc id="desc">Edge 01 and Edge 02 share two parallel links. The upper link is broken. The lower link still connects both endpoints.</desc>
+  <g fill="none" stroke="#525252" stroke-width="4">
+    <path d="M225 85 Q260 36 325 36 H470 M530 36 H675 Q740 36 775 85" stroke-dasharray="9 7" opacity=".65"/>
+    <path d="M225 95 Q260 144 325 144 H675 Q740 144 775 95" stroke="#26776c"/>
+    <path d="m491 27 18 18 m0-18-18 18" stroke="#9e4337"/>
+  </g>
+  <g font-family="Liberation Sans, sans-serif" font-size="24" text-anchor="middle" fill="#222">
+    <rect x="76" y="58" width="149" height="62" rx="6" fill="#f3f5f4" stroke="#888"/>
+    <rect x="775" y="58" width="149" height="62" rx="6" fill="#f3f5f4" stroke="#888"/>
+    <text x="151" y="97">Edge 01</text><text x="850" y="97">Edge 02</text>
+    <text x="500" y="77">One link fails</text><text x="500" y="131">One path remains</text>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 485" fill="none">
+  <title>ReefNet in BOB1: two core links, a customer handoff to Ocean Research and transit links to Lagoon and Pacific</title>
+  <defs>
+    <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#647575"/><stop offset="1" stop-color="#354746"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .32 -.72 .48 0 0)">
+      <path d="M0 48V0H48" stroke="#71918b" stroke-opacity=".23" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".25" stop-color="white"/><stop offset="1" stop-color="black"/>
+    </radialGradient>
+    <mask id="grid-fade"><ellipse cx="288" cy="248" rx="280" ry="230" fill="url(#fade)"/></mask>
+    <g id="vent" stroke="#253535" stroke-width="2.8" stroke-linecap="round">
+      <path d="M0 0v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15"/>
+    </g>
+    <g id="port">
+      <rect width="14" height="8" rx="1" fill="#121e1e" stroke="#97a5a0" stroke-width=".8"/>
+      <path d="M3 5.5h8" stroke="#50635d"/>
+    </g>
+    <g id="router">
+      <path d="m-2 15 179 58 76-51-177-56z" fill="#080f10" opacity=".65" transform="translate(0 11)"/>
+      <path d="m0 0 176 56 74-50L74-50z" fill="url(#lid)" stroke="#99a9a2"/>
+      <path d="m176 56 74-50v21l-74 50z" fill="#243332" stroke="#71817b"/>
+      <g transform="matrix(1 .318 0 1 0 0)">
+        <rect width="176" height="21" fill="#344341" stroke="#83918a"/>
+        <path d="M7 4v13m161-13v13" stroke="#182725" stroke-width="2"/>
+        <use href="#port" x="19" y="6"/><use href="#port" x="40" y="6"/>
+        <use href="#port" x="65" y="6"/><use href="#port" x="85" y="6"/>
+        <circle cx="142" cy="9" r="2" fill="#9bd47b"/><circle cx="151" cy="9" r="2" fill="#9bd47b"/>
+      </g>
+      <g transform="matrix(1 .318 .74 -.5 0 0)">
+        <use href="#vent" x="116" y="58"/><use href="#vent" x="116" y="77"/>
+        <path d="M10 10h156v81" stroke="#adbbb4" opacity=".4"/>
+      </g>
+    </g>
+    <!-- core-a: edge01:e1-2 to edge02:e1-1. core-b: edge01:e1-4 to edge02:e1-3. -->
+    <path id="core-a" d="M338 158 C321 170 310 171 290 165 L246 151 Q220 142 197 158 L53 255 C28 272 19 286 29 307 L46 341 Q55 360 73 348 L93 334"/>
+    <path id="core-b" d="M383 172 C357 190 342 191 312 181 L251 161 Q225 152 203 167 L59 264 C32 282 25 297 37 318 L66 360 Q80 389 109 369 L139 349"/>
+  </defs>
+
+  <path fill="url(#grid)" mask="url(#grid-fade)" d="M0 0h560v485H0z"/>
+  <use href="#router" x="291" y="133"/>
+  <g transform="matrix(1 .318 .74 -.5 291 133)">
+    <text transform="translate(17 33) scale(1 -1)" fill="#f3f5ef" font-family="Arial, sans-serif" font-size="17" font-weight="bold">edge01</text>
+  </g>
+  <use href="#router" x="67" y="316"/>
+  <g transform="matrix(1 .318 .74 -.5 67 316)">
+    <text transform="translate(17 33) scale(1 -1)" fill="#f3f5ef" font-family="Arial, sans-serif" font-size="17" font-weight="bold">edge02</text>
+  </g>
+  <!-- Customer on edge01 port 1, Lagoon on edge01 port 3, Pacific on edge02 port 2. -->
+  <g stroke="#c3cfc6" stroke-width="2.5" stroke-linecap="round">
+    <path d="M317 151l-10 7q-8 5-18-1L203 98q-12-8-28-8h-33"/>
+    <path d="M363 166l-37 25q-16 12 3 19l90 30q12 4 25 4h16"/>
+    <path d="M114 341l-16 11q-15 10-6 28l16 31q6 12 22 12h25"/>
+  </g>
+  <g fill="#c3cfc6">
+    <circle cx="142" cy="90" r="3.5"/><circle cx="460" cy="244" r="3.5"/><circle cx="155" cy="423" r="3.5"/>
+  </g>
+  <g fill="#f2f4ee" font-family="Arial, Liberation Sans, sans-serif" font-size="21">
+    <text x="142" y="75" text-anchor="middle">Ocean Research</text>
+    <text x="460" y="273" text-anchor="middle">Lagoon Transit</text>
+    <text x="168" y="430">Pacific Transit</text>
+  </g>
+  <g stroke-linecap="round">
+    <use href="#core-b" stroke="#111c19" stroke-width="7"/>
+    <use href="#core-b" stroke="#72bf44" stroke-width="3.5"/>
+    <use href="#core-a" stroke="#111c19" stroke-width="7"/>
+    <use href="#core-a" stroke="#9bd47b" stroke-width="3.5"/>
+    <path d="M338 158l-7 5 M383 172l-7 5 M93 334l-8 5 M139 349l-8 5" stroke="#d4e4cc" stroke-width="4.5"/>
+  </g>
+</svg>
