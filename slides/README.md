@@ -10,9 +10,9 @@ make slides
 ```
 
 - Exports: lecture HTML, PDF and PPTX in `slides/exports/`. PowerPoint contains slide images. Edit lecture content in the Marp source.
-- Install Liberation fonts. Set `CHROME_PATH` if Chromium is not at `/usr/bin/chromium`.
+- Install the Nunito Sans fonts from `slides/theme/fonts` so the figures use them in PDF and PowerPoint. The HTML embeds them. Set `CHROME_PATH` if Chromium is not at `/usr/bin/chromium`.
 - For VS Code preview, use the Marp extension and enable `markdown.marp.enableHtml`.
-- Lecture theme: `slides/theme/ai5049.css`.
+- Lecture theme: `slides/theme/ai5049.css`, the corporate design of Hochschule Fulda. `python3 slides/tools/band.py` draws the pictures of the cover and session slides.
 - [Diagram sources](assets/README.md) and [teaching data](assets/data/README.md) describe regeneration. Python 3 is needed for the generators.
 - `npm --prefix slides run sampling` regenerates the synthetic timing-model data.
 

@@ -2,219 +2,156 @@
 marp: true
 theme: default
 paginate: true
-footer: "AI5049, Hochschule Fulda | Mo. 12. Okt. | Kurseinführung"
+footer: "Mo. 12. Okt. | Kurseinführung"
 size: 16:9
 lang: de
 title: Network Management and Monitoring (AI5049)
 description: Deutsche Vorlesungsfolien für AI5049, Wintersemester 2026/27, Hochschule Fulda
 style: |
-  /* Fulda green identifies slide titles. Subheadings use weight, not color. */
-  :root { --hfd:#72bf44; --ink:#303030; }
+  /*
+    Corporate design of Hochschule Fulda (manual v1.4, PowerPoint template 2024-02), set for Marp.
+    - Nunito Sans: Regular for text, ExtraBold and Light for headings. Sizes step by 1.618 from 24 px.
+    - Text black on white only. Green marks graphics, links and positive statements, never text or a ground.
+    - Light grey for info boxes and table rules, never as a full ground.
+    - Margins of one twelfth of the width. Slide number bottom left, leaf icon bottom centre.
+  */
+  @font-face { font-family:'Nunito Sans'; font-weight:400; font-style:normal; src:url('theme/fonts/NunitoSans-Regular.ttf'); }
+  @font-face { font-family:'Nunito Sans'; font-weight:400; font-style:italic; src:url('theme/fonts/NunitoSans-Italic.ttf'); }
+  @font-face { font-family:'Nunito Sans'; font-weight:300; font-style:normal; src:url('theme/fonts/NunitoSans-Light.ttf'); }
+  @font-face { font-family:'Nunito Sans'; font-weight:800; font-style:normal; src:url('theme/fonts/NunitoSans-ExtraBold.ttf'); }
+  :root { --green:#72bf44; --ink:#000; --grey:#f4f1f2; --margin:107px; }
   section {
-    background:#fff; color:var(--ink); font-family:Arial,'Liberation Sans',sans-serif;
-    font-size:27px; line-height:1.3; padding:66px 78px 125px;
-    display:flex; flex-direction:column; justify-content:center;
-    border:0; background-image:none;
+    background:#fff url('theme/hs-fulda-leaf.svg') no-repeat center bottom 22px / 46px 46px;
+    color:var(--ink); font-family:'Nunito Sans',Arial,sans-serif; font-weight:400;
+    font-size:24px; line-height:1.4; padding:70px var(--margin) 128px;
+    display:flex; flex-direction:column; justify-content:flex-start;
+    border:0;
   }
   section > * { flex-shrink:0; }
   section::before { display:none; }
-  section h1 { color:var(--hfd) !important; font-weight:700; }
-  section h2, section h3, section h4, section h5, section h6 { color:var(--ink) !important; font-weight:700; font-size:27px; }
+  section h1, section h2, section h3, section h4, section h5, section h6 { color:var(--ink) !important; }
   section h1 *, section h2 *, section h3 *, section h4 *, section h5 *, section h6 * { color:inherit !important; }
-  h1 { font-size:42px; line-height:1.15; margin:0 0 25px; letter-spacing:-.5px; text-wrap:balance; }
-  h2 { font-size:27px; line-height:1.2; margin:8px 0 22px; }
-  p,li,td,th { text-wrap:balance; }
+  /* Slide titles are full sentences: H5 of the manual, ExtraBold in sentence case. */
+  h1 { font-size:39px; font-weight:800; line-height:1.15; margin:0 0 24px; letter-spacing:0; text-wrap:balance; }
+  /* Subheadings: H3 of the manual, ExtraBold capitals with wide tracking. */
+  h2, h3, h4, h5, h6 { font-size:20px; font-weight:800; line-height:1.25; text-transform:uppercase; letter-spacing:.1em; margin:8px 0 16px; }
+  /* Body text fills the line; balance would shorten every line of a two-line paragraph. */
+  p, li, td, th { text-wrap:pretty; }
+  strong, b, th { font-weight:800; }
+  em { font-style:italic; }
   .math-phrase { display:inline-block; white-space:nowrap; }
-  section > p,section > ul,section > ol { margin:10px 0; }
-  li { margin:6px 0; }
+  section > p, section > ul, section > ol { margin:10px 0; }
+  /* Lists use the single guillemet of the manual. */
+  section ul { list-style:none; padding-left:1.1em; }
+  section ul > li { position:relative; margin:6px 0; }
+  section ul > li::before { content:'›'; position:absolute; left:-1.1em; font-weight:800; }
+  section ol { padding-left:1.4em; }
+  section ol > li { margin:6px 0; }
   li p { margin:0; }
-  strong { font-weight:700; }
-  blockquote { border-left:4px solid #ccc; color:var(--ink); padding:8px 20px; margin:16px 0; }
+  blockquote { border-left:4px solid var(--grey); color:var(--ink); padding:8px 20px; margin:16px 0; }
   blockquote p { margin:3px 0; }
-  table { width:100%; display:table; font-size:27px; line-height:1.25; margin:12px 0; border-collapse:collapse; }
-  th { background:#eee; font-weight:700; }
-  td,th { border:1px solid #ddd; padding:8px 12px; }
-  tr,tr:nth-child(2n) { background:#fff; }
-  code { font-size:21px; background:none; border-radius:0; padding:0; }
-  pre { font-size:21px; line-height:1.28; background:#f5f5f5; padding:15px 18px; margin:13px 0; border:0; border-radius:3px; }
-  pre code { font-size:1em; padding:0; background:none; }
-  pre code span { color:var(--ink) !important; }
-  a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--hfd); text-underline-offset:.14em; text-decoration-thickness:1.5px; }
+  /* Links: underlined in green, 3 pt below the text. The text stays black for contrast. */
+  a, section a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--green);
+    text-decoration-thickness:2px; text-underline-offset:4px; }
   section img { display:block; object-fit:contain; max-width:100%; max-height:250px; margin:0 auto; }
-  section > p:has(img) { margin:12px 0 20px; }
+  section > p:has(img) { margin:14px 0 18px; }
   .badge { display:none; }
-  .sources { position:absolute; left:78px; right:78px; bottom:65px; font-size:14px; line-height:1.25; max-height:36px; }
-  .sources a { color:#666; text-decoration:none; }
-  footer { position:absolute; bottom:22px; left:78px; right:112px; font-size:14px; line-height:1.1; color:#777; }
-  /* Primary references share the existing footer without adding a source strip. */
-  section footer:has(.footer-refs) { display:flex; align-items:baseline; justify-content:space-between; gap:24px; }
-  .footer-context { white-space:nowrap; }
-  .footer-refs { display:inline-flex; gap:16px; white-space:nowrap; }
-  section footer .footer-refs a { color:#777; text-decoration:underline; text-decoration-color:var(--hfd); text-underline-offset:.18em; text-decoration-thickness:1px; }
-  section::after { bottom:20px; right:38px; font-size:17px; color:#777; }
-  section.day,section.chapter,section.title,section.joke { justify-content:center; }
-  section.title h1 { font-size:46px; line-height:1.12; }
-  section.chapter h1 { font-size:46px; }
-  section.chapter > p { font-size:29px; }
-  section.joke h1 { font-size:43px; margin-bottom:32px; }
-  section.joke > p { font-size:31px; margin:10px 0; }
-  section.joke > p:last-of-type { font-size:27px; margin-top:28px; }
-  section.task blockquote { background:none; }
-  section.visual img { max-height:315px; }
-  section.visual > p:not(:has(img)) { margin:8px 0; }
-  section.figure img { max-height:375px; }
-  section.figure > p:not(:has(img)) { margin:8px 0; }
-  section.schedule table { font-size:27px; }
-  section.schedule td,section.schedule th { padding:7px 12px; }
 
-  /* Scope these overrides: the imported Marp theme has section-qualified rules. */
-  section table tr, section table tr:nth-child(2n), section table td { background:#fff; }
-  section table th { background:#fff; border-bottom:2px solid #bbb; text-align:left; }
-  section table th, section table td { border-left:0; border-right:0; border-top:0; }
-  section table td { border-bottom:1px solid #ddd; }
-  section table { border:0; }
-  section pre { color:#303030; background-color:#f5f5f5; }
-  section code { color:#303030; background:none; }
-  section pre code { background:none; }
-  section pre code span { color:#303030 !important; }
-  section > p:has(img) { margin-top:18px; }
-
+  section table { width:100%; display:table; font-size:22px; line-height:1.3; margin:12px 0; border-collapse:collapse; border:0; }
+  section table tr, section table tr:nth-child(2n), section table td, section table th { background:#fff; }
+  section table th { text-align:left; border:0; border-bottom:2px solid var(--ink); padding:7px 12px; }
+  section table td { border:0; border-bottom:2px solid var(--grey); padding:7px 12px; }
   section thead:not(:has(th:not(:empty))) { display:none; }
 
-  /* Short teaching beats use native type, without a gray meme panel. */
-  section.statement h1 { font-size:50px; margin-bottom:28px; }
-  section.statement > p { font-size:30px; line-height:1.3; }
-  /* Keep explanations beside the part of the diagram they describe. */
-  section .figure-explanation { display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; margin:12px 0 20px; }
-  section .figure-explanation img { width:100%; max-height:260px; }
-  section .figure-explanation p { margin:0 0 18px; font-size:27px; }
-  section .figure-explanation p:last-child { margin-bottom:0; }
-  section .paired-notes { display:grid; grid-template-columns:1fr 1fr; gap:44px; margin:8px 0 14px; }
-  section .paired-notes h2 { font-size:27px; margin:0 0 8px; }
-  section .paired-notes p { margin:0; font-size:27px; }
-  /* Keep terminal context and its commands together at one type size. */
-  section .terminal { margin:18px 0; padding-top:14px; border-top:1px solid #ddd; }
-  section .terminal-entry { display:flex; align-items:baseline; gap:16px; margin:0 0 12px; font-size:21px; }
-  section .terminal-label { margin:0 0 6px; font-size:21px; font-weight:700; }
-  section .terminal pre { margin:0; padding:12px 16px; }
-  /* Introductory schedules and review criteria read as two short groups. */
-  section .intro-calendar, section .intro-columns {
-    display:grid; grid-template-columns:1fr 1fr; gap:40px;
-    align-items:start; margin:12px 0;
-  }
-  section .intro-calendar { font-size:24px; line-height:1.3; }
-  section .intro-calendar h2 { font-size:27px; margin:0 0 16px; }
-  section .intro-calendar ul, section .intro-columns ul { margin:0; padding-left:24px; }
-  section .intro-calendar p, section .intro-columns p { margin:0 0 16px; }
-  /* A chronological calendar keeps workshop dates and deadlines together. */
-  section.calendar { padding-top:48px; padding-bottom:76px; }
-  section.calendar h1 { margin-bottom:18px; }
-  section.calendar > p { font-size:23px; margin:8px 0; }
-  section.calendar table { font-size:24px; line-height:1.15; margin:8px 0; }
-  section.calendar td, section.calendar th { padding:4px 12px; }
-  section.calendar th:first-child, section.calendar td:first-child { width:27%; white-space:nowrap; }
-  /* Provenance remains visible without consuming a teaching paragraph. */
-  .synthetic-label { position:absolute; right:78px; bottom:92px; font-size:14px; color:#666; }
+  section code { font-family:'DejaVu Sans Mono',Consolas,monospace; font-size:.84em; color:var(--ink); background:none; padding:0; border-radius:0; }
+  section pre { font-size:19px; line-height:1.32; color:var(--ink); background:var(--grey); padding:14px 18px; margin:12px 0; border:0; border-radius:0; }
+  section pre code { font-size:1em; background:none; }
+  section pre code span { color:var(--ink) !important; }
+
+  /* Sources, provenance and the footer sit above the leaf at caption size. */
+  .sources { position:absolute; left:var(--margin); right:var(--margin); bottom:84px; font-size:15px; line-height:1.3; max-height:40px; }
+  .sources a { color:var(--ink); text-decoration-thickness:1px; text-underline-offset:3px; }
+  .synthetic-label { position:absolute; right:var(--margin); bottom:62px; font-size:15px; }
+  footer { position:absolute; left:calc(50% + 48px); right:var(--margin); bottom:30px; font-size:15px; line-height:1.2; color:var(--ink); text-align:right; white-space:nowrap; }
+  section::after { left:var(--margin); right:auto; bottom:30px; font-size:15px; font-weight:800; color:var(--ink); padding:0; }
   .nowrap { white-space:nowrap; }
 
-  /* Covers and session openers share a dark ground and a quiet footer. */
-  section.course-cover, section.day { background:#182323; color:#f2f4ee; }
-  section.course-cover {
-    padding:0 78px 28px;
-  }
-  section.course-cover .cover-term {
-    display:flex;
-    align-items:center;
-    gap:20px;
-    margin:0 0 34px;
-    color:#c7d2ca;
-    font-size:22px;
-  }
-  section.course-cover .cover-term strong {
-    border-right:1px solid #718479;
-    padding-right:20px;
-    color:var(--hfd);
-    letter-spacing:.06em;
-  }
-  section.course-cover h1 {
-    margin:0 0 32px;
-    color:#f2f4ee !important;
-    font-size:82px;
-    line-height:.99;
-    letter-spacing:-.045em;
-    text-wrap:nowrap;
-  }
-  section.course-cover > p { font-size:25px; margin:0; }
-  section.course-cover .cover-art {
-    position:absolute;
-    right:78px;
-    top:68px;
-    width:552px;
-    height:auto;
-    max-height:none;
-  }
-  section.course-cover footer, section.day footer {
-    left:78px;
-    right:78px;
-    bottom:28px;
-    padding-top:16px;
-    border-top:1px solid #4b5c55;
-    color:#c0cbc3;
-  }
+  /* Explanations beside the part of a figure they describe. */
+  section .figure-explanation { display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; margin:12px 0 20px; }
+  section .figure-explanation img { width:100%; max-height:260px; }
+  section .figure-explanation p { margin:0 0 18px; }
+  section .figure-explanation p:last-child { margin-bottom:0; }
+  section .paired-notes { display:grid; grid-template-columns:1fr 1fr; gap:44px; margin:8px 0 14px; }
+  section .paired-notes h2 { margin:0 0 8px; }
+  section .paired-notes p { margin:0; }
+  /* A terminal keeps where to type and what to type together. */
+  section .terminal { margin:16px 0; }
+  section .terminal-entry { display:flex; align-items:baseline; gap:16px; margin:0 0 8px; font-size:19px; }
+  section .terminal-entry strong { font-size:15px; text-transform:uppercase; letter-spacing:.1em; }
+  section .terminal-label { margin:0 0 6px; font-size:15px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+  section .terminal pre { margin:0 0 4px; padding:12px 16px; }
+  section .intro-calendar, section .intro-columns { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; margin:12px 0; }
+  section .intro-calendar ul, section .intro-columns ul { margin:0; }
+  section .intro-calendar p, section .intro-columns p { margin:0 0 16px; }
+  section.calendar table { font-size:21px; line-height:1.15; margin:8px 0; }
+  section.calendar td, section.calendar th { padding:5px 12px; }
+  section.calendar th:first-child, section.calendar td:first-child { width:24%; white-space:nowrap; }
+  section.calendar > p { margin:6px 0; }
+  section.visual img { max-height:315px; }
+  section.figure img { max-height:310px; }
+  section.bridge { justify-content:center; }
+  section.bridge ol { list-style:none; display:flex; gap:28px; padding:0; margin:64px 0 0; }
+  section.bridge ol > li { flex:1; position:relative; margin:0; padding-top:36px; font-size:24px; line-height:1.3; }
+  section.bridge ol > li::before { content:''; position:absolute; left:0; top:0; width:11px; height:11px; border-radius:50%; border:1.5px solid var(--ink); background:#fff; }
+  section.bridge ol > li:not(:last-child)::after { content:''; position:absolute; left:20px; right:-20px; top:6.5px; border-top:1.5px solid var(--green); }
+  section.bridge ol > li:has(.was) { color:#777; }
+  section.bridge ol > li:has(.was)::before { background:#777; border-color:#777; }
+  section.figure > p:not(:has(img)), section.visual > p:not(:has(img)) { margin:8px 0; }
 
-  section.day {
-    justify-content:center;
-    padding:54px 594px 96px 78px;
+  /*
+    Cover and session slides: the title layouts of the template. A picture fills the type area,
+    the title stands on it in white boxes, H1 in ExtraBold and H2 in Light, both in tracked capitals.
+  */
+  section.course-cover, section.day { padding:0; justify-content:flex-start; }
+  section.course-cover { background-image:none; }
+  section.course-cover .band, section.day .band {
+    position:absolute; left:var(--margin); top:var(--margin); width:1066px; height:506px; max-height:none; margin:0;
   }
-  section.day h2 { display:flex; align-items:center; gap:18px; margin:0 0 24px; font-size:25px; }
-  section.day h2 span:first-child { color:var(--hfd) !important; }
-  section.day h2 span:last-child {
-    border-left:1px solid #718479; padding-left:18px; color:#c7d2ca !important; font-weight:400;
+  section.course-cover h1, section.day h1, section.day h2, section.course-cover .cover-sub {
+    position:relative; z-index:1; align-self:flex-start; margin:0 0 0 134px; padding:0;
+    font-size:33px; line-height:1; text-transform:uppercase; letter-spacing:.1em; white-space:nowrap;
   }
-  section.day h1 { margin:0; color:#f2f4ee !important; font-size:56px; line-height:1.08; letter-spacing:-.035em; }
-  section.day > p { margin:27px 0 0; color:#d5dfd7; font-size:27px; line-height:1.45; }
-  section.day .day-art {
-    position:absolute;
-    left:54%;
-    top:47%;
-    transform:translateY(-50%);
-    width:36%;
-    height:auto;
-    max-height:none;
+  section.course-cover h1 span, section.day h1 span, section.day h2 span, section.course-cover .cover-sub span {
+    display:inline-block; background:#fff; padding:12px 20px 11px; margin:0 0 10px;
   }
-  section.day::after { color:#c0cbc3; bottom:26px; }
+  section.course-cover h1, section.day h1 { order:1; font-weight:800; margin-top:134px; display:flex; flex-direction:column; align-items:flex-start; }
+  section.course-cover .cover-sub, section.day h2 { order:2; font-weight:300; }
+  section.day h2 { display:flex; }
+  section.day h2 span + span { padding-left:0; }
+  section.day h2 span:first-child::after { content:','; }
+  section.course-cover .logo { position:absolute; right:var(--margin); top:30px; width:200px; height:auto; max-height:none; margin:0; }
+  section.course-cover .cover-author {
+    position:absolute; right:var(--margin); bottom:36px; margin:0; text-align:right;
+    font-size:15px; line-height:1.45; text-transform:uppercase; letter-spacing:.1em;
+  }
+  section.course-cover footer, section.day footer { display:none; }
 ---
-[en-source]: #30101d4a27661a10
+
+[en-source]: #eb3d96f42c224fcc
 
 <!-- _class: course-cover -->
 <!-- _paginate: false -->
-<!-- _footer: "Hochschule Fulda | Mo. 12. Okt. | Kurseinführung" -->
+<!-- _footer: "Mo. 12. Okt. | Kurseinführung" -->
 
-<p class="cover-term"><strong>AI5049</strong> Wintersemester 2026/27</p>
+<img class="band" src="assets/band-cover.svg" alt="">
 
-# Network<br>Management<br>and Monitoring
+# <span>Network Management</span> <span>and Monitoring</span>
 
-Lucas Immanuel Nickel
+<p class="cover-sub"><span>AI5049, Wintersemester 2026/27</span></p>
 
-<img class="cover-art" src="assets/course-cover.svg" alt="Zwei Core-Links und die Anschlüsse von ReefNet an Ocean Research, Lagoon Transit und Pacific Transit">
+<img class="logo" src="theme/hs-fulda-logo.svg" alt="Hochschule Fulda">
 
----
-
-[en-source]: #2db27f54a2bbbf4c
-
-<!-- _class: content core -->
-
-# Von wo ist der Dienst erreichbar?
-
-Im Operations-Lab meldet ein Nutzer bei Lagoon: „Ich erreiche den Webdienst von Ocean Research nicht.“
-
-| Frage | So prüfen wir das |
-|---|---|
-| Antwortet der Host? | Von Lagoon und Pacific aus über IPv4 und IPv6 pingen. |
-| Antwortet auch der Webdienst? | Den Vergleich mit HTTP wiederholen. |
-| Hat der betroffene Nachbar eine Route zum Zielnetz? | Prüfen, ob ReefNet das Präfix ankündigt und ob der Nachbar die Route installiert. |
-
-ReefNet ist der Internetprovider (ISP) zwischen den Testrechnern und Ocean Research.
+<p class="cover-author">Lucas Immanuel Nickel<br>Fachbereich Angewandte Informatik</p>
 
 ---
 
@@ -232,7 +169,62 @@ Lucas Immanuel Nickel
 
 ---
 
-[en-source]: #b36420312567ed70
+[en-source]: #8d5c39b6b374ad79
+
+<!-- _class: content core -->
+
+# Von wo ist der Dienst erreichbar?
+
+Stellt euch das Lab von Tag 2 vor: Ein Nutzer bei Lagoon meldet: „Ich erreiche den Webdienst von Ocean Research nicht.“
+
+| Frage | So prüfen wir das |
+|---|---|
+| Antwortet der Host? | Von Lagoon und Pacific aus über IPv4 und IPv6 pingen. |
+| Antwortet auch der Webdienst? | Den Vergleich mit HTTP wiederholen. |
+| Hat der betroffene Nachbar eine Route zum Zielnetz? | Prüfen, ob ReefNet das Präfix ankündigt und ob der Nachbar die Route installiert. |
+
+ReefNet ist der Internetprovider (ISP) zwischen den Testrechnern und Ocean Research.
+
+---
+
+[en-source]: #e229a87f6651ec2a
+
+
+<!-- _class: content core -->
+
+# Wer ist wer in ReefNet?
+
+![width:1040px](assets/de/reefnet-overview.svg)
+
+- ReefNet (AS 65000): der Provider, den wir betreiben.
+- Kunde Ocean Research (AS 65010) betreibt `data.oceanresearch.test`.
+- Transit: Lagoon (AS 65100) und Pacific (AS 65200).
+- Je ein Messpunkt pro Provider prüft von außen. BOB1 = dieser Laborstandort.
+
+---
+
+[en-source]: #dfce8ebd1c226207
+
+<!-- _class: content core -->
+
+# Netzmanagement hält ein Netz im gewollten Zustand.
+
+Netzmanagement umfasst Betrieb, Verwaltung, Wartung und Bereitstellung von Netzen.
+
+| Tätigkeit | Frage | Im Kurs |
+|---|---|---|
+| Bereitstellen | Welche Konfiguration soll das Netz haben? | Tag 2: Inventar und Änderung |
+| Betreiben | Läuft es wie gewollt? | Tag 1: eine Anfrage verfolgen. Tag 3: Monitoring |
+| Warten | Wie reparieren und ändern wir es sicher? | Tag 2: Reparatur, Commit und Rollback |
+| Verwalten | Wer darf was ändern, und wie wird es festgehalten? | Tag 2: Zugriff und Audit |
+
+Monitoring beobachtet den laufenden Zustand. Management entscheidet zusätzlich und handelt danach.
+
+<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc6632.html">RFC 6632, overview of IETF network management standards</a></div>
+
+---
+
+[en-source]: #bac490d0f54686c9
 
 <!-- _class: content calendar -->
 
@@ -246,11 +238,13 @@ Wintersemester 2026/27
 | Di. 13. Okt. | 08:45–15:15 | Netzbetrieb, Automatisierung und Störungen |
 | Mi. 14. Okt. | 08:45–15:15 | Monitoring und Observability |
 
+Eine Geschichte verbindet die drei Tage: An Tag 1 erreicht eine Anfrage Ocean Research, an Tag 2 scheitert sie und ihr repariert sie, an Tag 3 lernt ihr, den nächsten Ausfall zuerst zu bemerken.
+
 Nach kurzen Demos arbeitet ihr an den Laborrechnern. Containerlab ist dort bereits installiert.
 
 ---
 
-[en-source]: #6092d770231df0d3
+[en-source]: #db1830e9575580b3
 
 <!-- _class: content calendar -->
 
@@ -264,7 +258,7 @@ Wintersemester 2026/27. Workshops von 13:45 bis 18:45 Uhr.
 | Fr. 13. Nov. | Versuchsplanung |
 | Fr. 27. Nov. | Datenanalyse |
 | **Fr. 27. Nov.** | **Gruppenwahl endet um 23:59 Uhr** |
-| Fr. 11. Dez. | Projektergebnisse auswerten |
+| Fr. 11. Dez. | Robustheit und Automatisierung |
 | **Mo. 11. Jan.** | **Vollständiger Entwurf und Begleitmaterial bis 23:59 Uhr** |
 | Fr. 22. Jan. | Peer-Review in Präsenz |
 | Fr. 5. Feb. | Präsentationen und Reproduktion der Ergebnisse |
@@ -291,13 +285,13 @@ Die Teilnahme ist freiwillig. Lasst andere ausreden. Wenn ich gerade eine Gruppe
 
 ---
 
-[en-source]: #787dafe477a36dba
+[en-source]: #9da819305d233f5a
 
 <!-- _class: content core -->
 
 # Euer Projekt beantwortet eine Forschungsfrage.
 
-**Eine Frage pro Gruppe. Drei bis vier Personen. Erklärt, was ihr vergleicht und warum.**
+Jede Gruppe aus drei bis vier Personen beantwortet eine Frage und erklärt, was sie vergleicht und warum.
 
 | Abgabe | Anforderung |
 |---|---|
@@ -311,17 +305,39 @@ Gruppenwahl: **Mo. 12. Okt., 13:45 Uhr bis Fr. 27. Nov., 23:59 Uhr**. Benennt ei
 
 ---
 
-[en-source]: #64599e1158f3c176
+[en-source]: #72630114fee80e2c
+
+<!-- _class: content core -->
+
+# In sechs Workshops wird aus eurer Frage ein geprüftes Ergebnis.
+
+| Workshop | Schritt im Projekt | Ergebnis |
+|---|---|---|
+| 1 Fragen und Quellen | Aus einem Thema eine Frage machen | Eine Frage und verwandte Arbeiten |
+| 2 Versuchsplanung | Planen, wie ihr sie beantwortet | Ein Design und ein Pilotversuch |
+| 3 Datenanalyse | Aus Daten eine Aussage machen | Ein Ergebnis mit seiner Unsicherheit |
+| 4 Robustheit | Prüfen, wann die Aussage nicht mehr gilt | Eine Erstfassung |
+| 5 Peer Review | Andere prüfen die Argumentation | Gutachten und ein Revisionsplan |
+| 6 Reproduzierbarkeit | Andere prüfen die Belege | Endfassung und Artefakt |
+
+Die Folien begleiten eine ReefNet-Studie durch alle sechs Schritte: Erkennt das Monitoring jeden Ausfall ab 5 s?
+
+---
+
+[en-source]: #fd40b5f136b1031c
+
 
 <!-- _class: content core -->
 
 # Jedes Projekt braucht eine eigene Untersuchung.
 
-Untersucht eine Frage zu Netzbetrieb, Automatisierung oder Monitoring mit einer **eigenen empirischen, technischen oder formalen Arbeit**. Literatur unterstützt die Untersuchung. Eine reine Literaturarbeit reicht nicht aus.
+Untersucht Netzbetrieb, Automatisierung oder Monitoring mit **eigener empirischer, technischer oder formaler Arbeit**.
+
+Eine reine Literaturarbeit reicht nicht aus.
 
 Ausgeschlossen sind:
-- Angriffsentwicklung, Exploitation, Umgehen von Schutzmaßnahmen und Abgreifen von Zugangsdaten
-- Verdeckte Überwachung, personenbezogenes Profiling und Deep Packet Inspection privater Kommunikation
+- Angriffe, Exploitation, Umgehen von Schutzmaßnahmen, Abgreifen von Zugangsdaten
+- Verdeckte Überwachung, personenbezogenes Profiling, DPI privater Kommunikation
 - Aktive Tests auf fremden Systemen ohne Erlaubnis
 
 Protokollanalysen und kontrollierte Störungen im eigenen Lab sind möglich.
@@ -379,7 +395,7 @@ Ihr entscheidet, ob das Repository öffentlich ist. Ich brauche für die Bewertu
 
 ---
 
-[en-source]: #db548f3ce7f0d1ff
+[en-source]: #7d6806788f9773e4
 
 <!-- _class: content core -->
 
@@ -401,7 +417,7 @@ Auch ein Ergebnis, das eurer Hypothese widerspricht, gehört ins Paper.
 
 <!-- _class: content core -->
 
-# Wesentliche KI-Unterstützung muss offengelegt werden.
+# Legt offen, wo KI euch wesentlich unterstützt hat.
 
 Es gilt die [IEEE-Richtlinie zu KI-generierten Inhalten](https://conferences.ieeeauthorcenter.ieee.org/author-ethics/guidelines-and-policies/submission-policies/).
 
@@ -414,82 +430,87 @@ Ihr tragt die Verantwortung für Quellen, Code und fachliche Aussagen.
 
 ---
 
-[en-source]: #efae36b81eb0d795
+[en-source]: #5052f56717d34efb
 
 <!-- _class: content core -->
 
 # Ein qualifiziertes Peer-Review bringt eine Notenstufe.
 
-**In Präsenz. Es gibt keinen Nachholtermin.**
+In Präsenz. Es gibt keinen Nachholtermin.
 
-Ein qualifiziertes Review verbessert die individuelle Note um **eine Stufe**, etwa von 2,3 auf 2,0. Bestnote ist **1,0**. Nicht bestandene Leistungen bleiben unverändert.
+Ein qualifiziertes Review verbessert die individuelle Note um eine Stufe, etwa von 2,3 auf 2,0. Bestnote ist 1,0. Nicht bestandene Leistungen bleiben unverändert.
 
 Eine Seite, leserlich von Hand, auf Deutsch oder Englisch. Arbeitet selbstständig. **Keine KI oder sonstigen Hilfsmittel.**
 
-Bei anerkanntem Nachteilsausgleich meldet euch frühzeitig beim Dozenten.
+Bei anerkanntem Nachteilsausgleich meldet euch frühzeitig bei mir.
 
 ---
 
-[en-source]: #d30a141f0dd313e2
-
-<!-- _class: content core -->
-
-# Ein qualifiziertes Review behandelt vier Punkte.
-
-- **Zusammenfassung:** Forschungsfrage und Hauptergebnis
-- **Methode:** eine methodische Entscheidung beurteilen
-- **Urteil:** eine Stärke und eine Grenze begründen
-- **Überarbeitung:** eine umsetzbare Verbesserung vorschlagen
-
-Ich dokumentiere mein Urteil zu diesen vier Punkten und begründe es.
-
----
-
-[en-source]: #4b0690b6f65008d6
+[en-source]: #3369399d39ec0ef5
 
 <!-- _class: day core -->
-<!-- footer: "AI5049, Hochschule Fulda | Mo. 12. Okt. | Tag 1: Netzwerkgrundlagen" -->
+<!-- footer: "Mo. 12. Okt. | Tag 1: Netzwerkgrundlagen" -->
 
 ## <span>Tag 1</span> <span>Mo. 12. Okt.</span>
 
-# Netzwerkgrundlagen
+# <span>Netzwerkgrundlagen</span>
 
-<img class="day-art" src="assets/course-cover.svg" alt="">
+<img class="band" src="assets/band-session.svg" alt="">
 
 ---
 
-[en-source]: #6d9d83a0b6ec90ce
+[en-source]: #0a4cbd7e70a31d4d
+
+<!-- _class: content core bridge -->
+
+# Heute verfolgt ihr eine Anfrage von Lagoon zu Ocean Research und zurück.
+
+Heute Abend könnt ihr jeden Schritt einer Anfrage prüfen.
+
+1. Vom Namen zur Adresse
+2. Erster Hop bei Lagoon
+3. Route über die Provider
+4. Verbindung und Rückweg
+
+---
+
+[en-source]: #187dba5dc34a428b
+
 
 <!-- _class: content core -->
 
-# Wie erreicht Lagoon den Dienst bei Ocean Research?
+# Was muss passieren, bevor Lagoon die Seite sieht?
 
 ![width:1040px](assets/de/request-network.svg)
 
-Eine Probe ist ein Rechner, der Testanfragen sendet. Heute erreichen beide Provider, Lagoon und Pacific, den Dienst bei Ocean Research. Verfolgt den Seitenaufruf von der DNS-Abfrage bis zur HTTP-Antwort. Wo kommt ein Router ins Spiel?
+Der Messpunkt bei Lagoon fragt `data.oceanresearch.test` an. Wir verfolgen diese eine Anfrage.
+
+Fünf Schritte: Adresse für den Namen · erster Hop · Route durch jedes Netz · Verbindung · Rückweg
 
 Alle Angaben gelten für ReefNet, sofern nichts anderes dabeisteht.
 
 ---
 
-[en-source]: #ae2fe841bcf7da9a
+[en-source]: #2e43c0203ec29b3e
 
 <!-- _class: content core -->
 
-# Was sagt das Inventar über Lagoon? Was sehen wir im Betrieb?
+# Jede Schicht übernimmt einen Teil der Zustellung.
 
-| Sicht | Was wir über Lagoon erfahren |
-|---|---|
-| Inventar (NetBox) | An welchen Ports Lagoon und ReefNet verbunden sein sollen |
-| Router | Welchen nächsten Hop dieser Router für das Präfix wählt |
-| Messverlauf (Grafana) | Wann die Schnittstelle zuletzt ihren Zustand gewechselt hat |
-| Externe Probe | Ob die Anfrage von Lagoon aus erfolgreich war |
+| Schicht | Aufgabe | Einheit | Kennung | In unserer Anfrage |
+|---|---|---|---|---|
+| Anwendung | Inhalte austauschen | Nachricht | Name, URL | DNS, HTTP |
+| Transport | Zwei Programme verbinden | Segment, Datagramm | Port | TCP, UDP |
+| Vermittlung | Über Netze zustellen | Paket | IP-Adresse | IPv4, IPv6 |
+| Sicherung | Über einen Link zustellen | Frame | MAC-Adresse | Ethernet |
+| Bitübertragung | Bits bewegen | Signal | Port, Kabel | Kupfer, Glasfaser |
 
-Das Kabel kann dokumentiert und der Port aktiv sein, obwohl die Kundenroute fehlt. Ob das Ziel von Lagoon aus antwortet, prüft die Probe.
+Jede Schicht nutzt die darunter und kennt die Details darüber nicht. Prüft von unten nach oben: Ein gestörter Link stört alle Schichten darüber.
 
 ---
 
-[en-source]: #0acb1444455ae9b8
+[en-source]: #0aa94d085ffaf5e7
+
 
 <!-- _class: content core -->
 
@@ -497,31 +518,345 @@ Das Kabel kann dokumentiert und der Port aktiv sein, obwohl die Kundenroute fehl
 
 ![width:1040px](assets/de/dns-encapsulation.svg)
 
-Eine DNS-Anfrage (Domain Name System) fragt nach einer Adresse. Der Host verpackt sie in UDP oder TCP, dann in IP und Ethernet. Der Ethernet-Frame trägt das Paket über einen Link. Der Zielhost packt es wieder aus.
+Eine DNS-Anfrage (Domain Name System) steckt in UDP oder TCP, dann in IP, dann in Ethernet.
+
+Ethernet überquert einen Link; das Ziel packt die Schichten wieder aus.
 
 <div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc768.html">RFC 768, UDP</a> | <a href="https://www.rfc-editor.org/rfc/rfc9293.html">RFC 9293, TCP</a></div>
 
 ---
 
-[en-source]: #796e2b4dad3c6ae9
+[en-source]: #28c1ef572219e4bd
+
 
 <!-- _class: content core -->
 
-# DNS löst Dienstnamen in Adressen auf.
+# Welche Adresse gehört zu data.oceanresearch.test?
 
-![width:1040px](assets/de/dns-resolution.svg)
+Schritt 1 von 5: eine Adresse für den Namen.
 
-Ein rekursiver Resolver folgt DNS-Verweisen. Die TTL begrenzt die Cache-Dauer. A-Records liefern IPv4-, AAAA-Records IPv6-Adressen. Die Probe fragt Ocean Research direkt.
+![width:940px](assets/de/dns-resolution.svg)
+
+- Ein rekursiver Resolver folgt DNS-Verweisen.
+- TTL: wie lange eine Antwort wiederverwendet werden darf.
+- A = IPv4, AAAA = IPv6. Der Messpunkt fragt Ocean Research direkt.
 
 <div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc1034.html">DNS: RFC 1034</a> | <a href="https://www.rfc-editor.org/rfc/rfc3596.html">AAAA: RFC 3596</a></div>
 
 ---
 
-[en-source]: #203ec62fd41d48a2
+[en-source]: #1d13a7a676ac75e4
+
+<!-- _class: content core -->
+
+# IP-Adressen benennen Schnittstellen, Präfixe benennen Netze.
+
+| | IPv4 | IPv6 |
+|---|---|---|
+| Länge | 32 Bit | 128 Bit |
+| Schreibweise | `198.51.100.10` | `2001:db8:100::10` |
+| Netzpräfix | `198.51.100.0/24` | `2001:db8:100::/48` |
+| MAC des nächsten Hops | ARP | Neighbor Discovery |
+
+Die Zahl nach dem Schrägstrich zählt die Bits, die das Netz benennen. Die übrigen Bits nummerieren die Hosts darin. ReefNet betreibt beide Familien nebeneinander.
+
+---
+
+[en-source]: #1fc2d21d4148782c
+
+
+<!-- _class: content core -->
+
+# Liegt der Dienst im eigenen Netz von Lagoon?
+
+Schritt 2 von 5: ein erster Hop.
+
+![width:1040px](assets/de/local-remote.svg)
+
+- /25: sieben Hostbits, 128 Adressen. Lagoons Netz reicht von 203.0.113.0 bis .127.
+- Für .42 sucht der Messpunkt die MAC-Adresse des Zielhosts.
+- Für 198.51.100.10 sucht er die MAC-Adresse des Gateways.
+
+<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc1812.html">RFC 1812, IPv4 routing</a></div>
+
+---
+
+[en-source]: #334bf4e6746817a2
+
+<!-- _class: content core -->
+
+# Wie findet der Sender die <span class="nowrap">MAC-Adresse</span> des nächsten Hops?
+
+![width:800px](assets/de/neighbor-resolution.svg)
+
+<div class="paired-notes">
+<div><h2>IPv4: Address Resolution Protocol (ARP)</h2><p>ARP ermittelt die MAC-Adresse zur IPv4-Adresse des nächsten Hops.</p></div>
+<div><h2>IPv6: Neighbor Discovery (ND)</h2><p>Neighbor Discovery nutzt ICMPv6 zur Adressauflösung.</p></div>
+</div>
+
+<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc4861.html">ND: RFC 4861</a> | <a href="https://www.rfc-editor.org/rfc/rfc826.html">ARP: RFC 826</a></div>
+
+---
+
+[en-source]: #1794d814c353d00a
+
+
+<!-- _class: content core -->
+
+# Woher weiß ein Switch, an welchen Port ein Frame gehört?
+
+![width:1040px](assets/de/switch-forwarding.svg)
+
+- Lernen: Quell-MAC am Eingangsport.
+- Bekanntes Ziel: Weiterleiten an den gelernten Port.
+- Unbekanntes Ziel: Fluten an die zulässigen Ports der Broadcast-Domäne.
+
+<div class="sources"><a href="https://1.ieee802.org/maintenance/802-1q-2022-rev/">IEEE 802.1Q, Bridges and Bridged Networks</a></div>
+
+---
+
+[en-source]: #2e108a4626944ae0
+
+<!-- _class: content core -->
+
+# Welchen nächsten Hop wählt der Router?
+
+
+Ziel: **198.51.100.200**. Beispiel für eine Weiterleitungstabelle (FIB):
+
+| Präfix | Nächster Hop |
+|---|---|
+| `0.0.0.0/0` | `10.0.0.1` |
+| `198.51.100.0/24` | `10.0.0.2` |
+| **`198.51.100.128/25`** | **`10.0.0.3`** |
+
+Alle drei Präfixe passen zu .200. Das /25 legt die meisten Adressbits fest. Der Router leitet das Paket an 10.0.0.3 weiter.
+
+<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc1812.html">RFC 1812, IPv4 routing</a></div>
+
+<div class="synthetic-label">Synthetisches Beispiel.</div>
+
+---
+
+[en-source]: #13bdf3f4e10dbc9f
+
+<!-- _class: content core -->
+
+# Router ersetzen bei der Weiterleitung den Ethernet-Header.
+
+![width:1040px](assets/de/router-forwarding.svg)
+
+Die Ziel-IP identifiziert den Host bei Ocean Research. Der Router ermittelt den nächsten Hop und trägt dessen Ethernet-Adresse (MAC-Adresse) in einen neuen Frame ein.
+
+<div class="sources"><a href="https://standards.ieee.org/ieee/802.3/10422/">IEEE 802.3-2022, Ethernet</a> | <a href="https://www.rfc-editor.org/rfc/rfc1812.html">RFC 1812, IPv4 routing</a> | <a href="https://www.rfc-editor.org/rfc/rfc8200.html">IPv6: RFC 8200</a> | <a href="https://www.rfc-editor.org/rfc/rfc791.html">IPv4: RFC 791</a></div>
+
+---
+
+[en-source]: #c8141f414b4b4fae
+
+<!-- _class: content core -->
+
+# Woher kennt der Router diese Routen?
+
+Schritt 3 von 5: eine Route durch jedes Netz.
+
+Im laufenden Lab verlasst ihr den Router mit `quit`, einen Linux-Knoten mit `exit`.
+
+| Routentyp | Ursprung |
+|---|---|
+| Direkt verbunden | Schnittstelle mit IP-Adresse |
+| Statisch | Konfiguration durch den Betreiber |
+| Dynamisch | Routingprotokoll |
+
+<div class="terminal">
+<div class="terminal-entry"><strong>WSL</strong><code>make enter NODE=edge01.bob1.reefnet.test</code></div>
+<div class="terminal-label">Router-CLI</div>
+<pre><code>show network-instance default route-table ipv4-unicast summary</code></pre>
+</div>
+
+
+
+---
+
+[en-source]: #214102b2be2ba016
+
+
+<!-- _class: content core -->
+
+# Wer entscheidet, wie ein Netz seine Nachbarn erreicht?
+
+![width:1040px](assets/de/as-domains.svg)
+
+- AS: eine Routingdomäne mit eigener Verwaltung und externer Routing-Policy.
+- Innerhalb des AS findet ein Interior Gateway Protocol (IGP) die Wege.
+- Jedes Netz in der Abbildung kann viele Router enthalten.
+
+<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc4271.html">RFC 4271, BGP</a></div>
+
+---
+
+[en-source]: #6b211e820427584d
+
+<!-- _class: content core -->
+
+# Innerhalb von ReefNet wählt OSPF den günstigsten Pfad, zwischen Netzen wählt BGP nach Policy.
+
+| Protokoll | Reichweite | Router teilen | In ReefNet |
+|---|---|---|---|
+| RIP | Innerhalb eines AS | Distanzen zu Zielen (Distanzvektor) | Nicht genutzt |
+| OSPF, <span class="nowrap">IS-IS</span> | Innerhalb eines AS | Beschreibungen aller Links (Link State) | OSPF zwischen den Edge-Routern |
+| BGP | Zwischen AS, intern als iBGP | Präfixe mit AS-Pfad und Policy (Pfadvektor) | Zum Kunden und zu beiden Providern |
+
+Innerhalb eines AS gewinnt meist der kürzeste Pfad. Zwischen AS entscheidet zuerst die Geschäftspolicy.
+
+---
+
+[en-source]: #ecd999b021e4cd38
+
+
+<!-- _class: content core -->
+
+# OSPF minimiert die Summe der Linkkosten.
+
+<div class="figure-explanation">
+<img src="assets/de/igp-costs.svg" alt="Beispiel: A erreicht D über B mit Kosten 2 oder über C mit Kosten 7.">
+<div>
+<p>Dijkstra minimiert die Summe der Linkkosten.<br>Über B: <strong>1 + 1 = 2</strong>. Über C: 5 + 2 = 7.</p>
+<p>ReefNet: OSPFv2 für IPv4, OSPFv3 für IPv6-Loopbacks.</p>
+<p>Je Version: zwei Full-Nachbarschaften zu einem Nachbarn über zwei Core-Links.</p>
+</div>
+</div>
+
+<div class="terminal">
+<div class="terminal-entry"><strong>WSL</strong><code>make enter NODE=edge01.bob1.reefnet.test</code></div>
+<div class="terminal-label">Router-CLI</div>
+<pre><code>show network-instance default protocols ospf neighbor</code></pre>
+</div>
+
+<div class="synthetic-label">Synthetisches Beispiel.</div>
+
+<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc5340.html">OSPFv3: RFC 5340</a> | <a href="https://www.rfc-editor.org/rfc/rfc2328.html">OSPFv2: RFC 2328</a></div>
+
+---
+
+[en-source]: #44de7aa768509f03
+
+
+<!-- _class: content core -->
+
+# BGP tauscht Präfixe und Pfadattribute aus.
+
+BGP (Border Gateway Protocol) ist ein **Pfadvektorprotokoll**: Jedes angekündigte Präfix trägt Attribute wie den AS-Pfad.
+
+<div class="paired-notes">
+<div><h2>eBGP</h2><p>Routen zwischen autonomen Systemen.</p></div>
+<div><h2>iBGP</h2><p>Routen innerhalb eines AS.<br>In ReefNet macht das IGP die iBGP-Next-Hops erreichbar.</p></div>
+</div>
+
+<div class="terminal">
+<div class="terminal-entry"><strong>WSL</strong><code>make enter NODE=edge01.bob1.reefnet.test</code></div>
+<div class="terminal-label">Router-CLI</div>
+<pre><code>show network-instance default protocols bgp neighbor</code></pre>
+<pre><code>show network-instance default protocols bgp routes ipv4 summary</code></pre>
+</div>
+
+<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc4271.html">BGP: RFC 4271</a></div>
+
+
+---
+
+[en-source]: #2b5d219fd1a41b18
+
+<!-- _class: content core -->
+
+# Welche Adressfamilien handeln die BGP-Peers aus?
+
+- **AFI** (Address Family Identifier): etwa IPv4 oder IPv6.
+- **SAFI** (Subsequent Address Family Identifier): etwa Unicast.
+
+| In ReefNet | Beispiele für angekündigte Ziele |
+|---|---|
+| `ipv4-unicast` | `198.51.100.0/24` |
+| `ipv6-unicast` | `2001:db8:100::/48` |
+
+Die Peer-Adresse benennt den Nachbarn der BGP-Session. AFI/SAFI zeigt, welche Routen die Peers darüber austauschen können.
+
+Jede Familie wird getrennt aktiviert und gefiltert.
+
+<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc4760.html">Multiprotocol BGP: RFC 4760</a></div>
+
+---
+
+[en-source]: #d7827fdf263d7a77
+
+<!-- _class: content core -->
+
+# Warum wählt BGP manchmal den längeren AS-Pfad?
+
+Für vergleichbare Routen:
+
+1. Lokale Routingregeln anwenden.
+2. Höhere Local Preference bevorzugen, einen Wert, den der Betreiber im eigenen AS vergibt.
+3. AS_PATH und weitere Auswahlkriterien vergleichen.
+
+<div class="terminal">
+<div class="terminal-entry"><strong>WSL</strong><code>make enter NODE=edge01.bob1.reefnet.test</code></div>
+<div class="terminal-label">Router-CLI</div>
+<pre><code>show network-instance default protocols bgp routes ipv4 prefix 198.51.100.0/24</code></pre>
+</div>
+
+Eine Kundenroute mit höherer Local Preference kann auch mit längerem AS-Pfad gewinnen.
+
+<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc4271.html">RFC 4271, BGP</a></div>
+
+---
+
+[en-source]: #143be780dc296368
+
+<!-- _class: content core -->
+
+# Transit erreicht das ganze Internet, Peering nur den Peer und seine Kunden.
+
+| | Transit | Peering |
+|---|---|---|
+| Erreichbarkeit | Der Provider transportiert Kundenverkehr zu anderen Netzen | Peers tauschen eigene Routen und die ihrer Kunden aus |
+| Vereinbarung | Der Kunde bezahlt den Provider | Häufig ohne gegenseitige Zahlungen |
+
+Ein **Internet Exchange Point (IXP)** verbindet Netze zum Peering. Über ihn erreichen die Peers auch die Kunden des jeweils anderen. Für jedes weitere Ziel brauchen sie eine passende Route.
+
+Lagoon und Pacific sind die Transit-Provider von ReefNet.
+
+<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc7908.html">RFC 7908, route leaks</a></div>
+
+---
+
+[en-source]: #a918626da9cd562e
+
+
+<!-- _class: content core -->
+
+# Wer vergibt die IP-Adressen?
+
+Wer entscheidet, dass Ocean Research `198.51.100.0/24` nutzen darf?
+
+![width:1040px](assets/de/address-hierarchy.svg)
+
+- IANA → regionale Registries (RIRs) → Netze
+- Registries entscheiden, wer ein Präfix nutzen darf; das Routing, wohin Pakete gehen.
+- ReefNet nutzt Adressen für Dokumentationszwecke.
+
+<div class="sources"><a href="https://www.iana.org/numbers">IANA, Number Resources</a></div>
+
+
+---
+
+[en-source]: #b70313ba32b432bc
 
 <!-- _class: content core -->
 
 # Was passiert bei TCP und UDP, wenn ein Paket fehlt?
+
+Schritt 4 von 5: eine Verbindung.
 
 | | TCP | UDP |
 |---|---|---|
@@ -555,7 +890,7 @@ Der Client sendet SYN, der Server antwortet mit SYN+ACK, der Client bestätigt. 
 
 # Fünf Felder identifizieren einen Datenfluss.
 
-HTTP-Prüfung von der Lagoon-Probe zu Ocean Research:
+HTTP-Prüfung vom Messpunkt bei Lagoon zu Ocean Research:
 
 | Feld | Wert |
 |---|---|
@@ -571,292 +906,28 @@ Pakete mit diesem **5-Tupel** gehören zu einem Flow. Eine spätere Verbindung k
 
 ---
 
-[en-source]: #13bdf3f4e10dbc9f
-
-<!-- _class: content core -->
-
-# Router ersetzen bei der Weiterleitung den Ethernet-Header.
-
-![width:1040px](assets/de/router-forwarding.svg)
-
-Die Ziel-IP identifiziert den Host bei Ocean Research. Der Router ermittelt den nächsten Hop und trägt dessen Ethernet-Adresse (MAC-Adresse) in einen neuen Frame ein.
-
-<div class="sources"><a href="https://standards.ieee.org/ieee/802.3/10422/">IEEE 802.3-2022, Ethernet</a> | <a href="https://www.rfc-editor.org/rfc/rfc1812.html">RFC 1812, IPv4 routing</a> | <a href="https://www.rfc-editor.org/rfc/rfc8200.html">IPv6: RFC 8200</a> | <a href="https://www.rfc-editor.org/rfc/rfc791.html">IPv4: RFC 791</a></div>
-
----
-
-[en-source]: #5b4f5153194fd54b
-
-<!-- _class: content core -->
-
-# Ziele im lokalen Netz brauchen kein Gateway.
-
-![width:1040px](assets/de/local-remote.svg)
-
-Ein /25 lässt sieben Hostbits und damit 128 Adressen. Lagoons Netz reicht von 203.0.113.0 bis .127. Für .42 sucht die Probe die MAC-Adresse des Zielhosts, für 198.51.100.10 die des Gateways.
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc1812.html">RFC 1812, IPv4 routing</a></div>
-
----
-
-[en-source]: #2cf6a8419b4df9ba
-
-<!-- _class: content core -->
-
-# Das längste passende Präfix bestimmt den nächsten Hop.
-
-
-Ziel: **198.51.100.200**. Beispiel für eine Weiterleitungstabelle (FIB):
-
-| Präfix | Nächster Hop |
-|---|---|
-| `0.0.0.0/0` | `10.0.0.1` |
-| `198.51.100.0/24` | `10.0.0.2` |
-| **`198.51.100.128/25`** | **`10.0.0.3`** |
-
-Alle drei Präfixe passen zu .200. Das /25 legt die meisten Adressbits fest. Der Router leitet das Paket an 10.0.0.3 weiter.
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc1812.html">RFC 1812, IPv4 routing</a> | <a href="https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3">Longest prefix match: RFC 1812</a></div>
-
-<div class="synthetic-label">Synthetisches Beispiel.</div>
-
----
-
-[en-source]: #334bf4e6746817a2
-
-<!-- _class: content core -->
-
-# Wie findet der Sender die MAC-Adresse des nächsten Hops?
-
-![width:880px](assets/de/neighbor-resolution.svg)
-
-<div class="paired-notes">
-<div><h2>IPv4: Address Resolution Protocol (ARP)</h2><p>ARP ermittelt die MAC-Adresse zur IPv4-Adresse des nächsten Hops.</p></div>
-<div><h2>IPv6: Neighbor Discovery (ND)</h2><p>Neighbor Discovery nutzt ICMPv6 zur Adressauflösung.</p></div>
-</div>
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc4861.html">ND: RFC 4861</a> | <a href="https://www.rfc-editor.org/rfc/rfc826.html">ARP: RFC 826</a></div>
-
----
-
-[en-source]: #fa8c15f27d719267
-
-<!-- _class: content core -->
-
-# Woher weiß ein Switch, an welchen Port ein Frame gehört?
-
-![width:1040px](assets/de/switch-forwarding.svg)
-
-Der Switch merkt sich Quell-MAC und Eingangsport. Ein bekanntes Ziel erreicht er über den gelernten Port. Bei unbekannter Ziel-MAC flutet er den Frame über die anderen zulässigen Ports der Broadcast-Domäne.
-
-<div class="sources"><a href="https://1.ieee802.org/maintenance/802-1q-2022-rev/">IEEE 802.1Q, Bridges and Bridged Networks</a></div>
-
----
-
-[en-source]: #328076efeea91660
-
-<!-- _class: content core -->
-
-# Woher kennt der Router diese Routen?
-
-Im laufenden Lab verlasst ihr den Router mit `quit`, einen Linux-Knoten mit `exit`.
-
-| Routentyp | Ursprung |
-|---|---|
-| Direkt verbunden | Schnittstelle mit IP-Adresse |
-| Statisch | Konfiguration durch den Betreiber |
-| Dynamisch | Routingprotokoll |
-
-<div class="terminal">
-<div class="terminal-entry"><strong>WSL</strong><code>make enter NODE=edge01.bob1.reefnet.test</code></div>
-<div class="terminal-label">Router-CLI</div>
-<pre><code>show network-instance default route-table ipv4-unicast summary</code></pre>
-</div>
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc1812.html">RFC 1812, IPv4 routing</a></div>
-
-
----
-
-[en-source]: #1bc824a8c8091f7d
-
-<!-- _class: content core -->
-
-# Wer entscheidet, wie ein Netz seine Nachbarn erreicht?
-
-![width:1040px](assets/de/as-domains.svg)
-
-Ein autonomes System (AS) verwaltet sein Routing selbst. Ein Interior Gateway Protocol (IGP) findet Wege innerhalb des AS. Jedes Kunden- und Transitnetz in der Abbildung kann viele Router enthalten.
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc4271.html">RFC 4271, BGP</a></div>
-
----
-
-[en-source]: #7fca201cc1fb4c6b
-
-<!-- _class: content core -->
-
-# RIP meldet Distanzen, OSPF beschreibt Links.
-
-
-![width:1100px](assets/de/routing-methods.svg)
-
-<div class="paired-notes">
-<div><p><strong>RIP: B kennt D in einem Hop.</strong><br>A addiert den Hop zu B und meldet D mit zwei Hops.</p></div>
-<div><p><strong>OSPF: Jeder meldet seine Links.</strong><br>Nachbarn verbreiten die Meldungen in der Area. Jeder Router berechnet seine Wege auf derselben Karte.</p></div>
-</div>
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc2328.html">OSPF: RFC 2328</a> | <a href="https://www.rfc-editor.org/rfc/rfc2453.html">RIP: RFC 2453</a></div>
-
-<div class="synthetic-label">Synthetisches Beispiel.</div>
-
----
-
-[en-source]: #b9b56014ca5b2b26
-
-<!-- _class: content core -->
-
-# OSPF minimiert die Summe der Linkkosten.
-
-<div class="figure-explanation">
-<img src="assets/de/igp-costs.svg" alt="Beispiel: A erreicht D über B mit Kosten 2 oder über C mit Kosten 7.">
-<div>
-<p>Dijkstras Algorithmus minimiert die Summe der Linkkosten.<br>Über B: <strong>1 + 1 = 2</strong>. Über C: 5 + 2 = 7.</p>
-<p>ReefNet nutzt OSPFv2 für IPv4 und OSPFv3 für IPv6-Loopbacks. Je Version: zweimal Full zum selben Nachbarn über zwei Core-Links.</p>
-</div>
-</div>
-
-<div class="terminal">
-<div class="terminal-entry"><strong>WSL</strong><code>make enter NODE=edge01.bob1.reefnet.test</code></div>
-<div class="terminal-label">Router-CLI</div>
-<pre><code>show network-instance default protocols ospf neighbor</code></pre>
-</div>
-
-<div class="synthetic-label">Synthetisches Beispiel.</div>
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc5340.html">OSPFv3: RFC 5340</a> | <a href="https://www.rfc-editor.org/rfc/rfc2328.html">OSPFv2: RFC 2328</a></div>
-
----
-
-[en-source]: #34a015fb7e49e991
-
-<!-- _class: content core -->
-
-# BGP tauscht Präfixe und Pfadattribute aus.
-
-Das Border Gateway Protocol (BGP) ist ein **Pfadvektorprotokoll**. Zu jedem angekündigten Präfix nennt es Attribute, darunter die Folge der autonomen Systeme.
-
-<div class="paired-notes">
-<div><h2>eBGP</h2><p>Routen zwischen autonomen Systemen.</p></div>
-<div><h2>iBGP</h2><p>Routen innerhalb eines AS.<br>In ReefNet macht das IGP die iBGP-Next-Hops erreichbar.</p></div>
-</div>
-
-<div class="terminal">
-<div class="terminal-entry"><strong>WSL</strong><code>make enter NODE=edge01.bob1.reefnet.test</code></div>
-<div class="terminal-label">Router-CLI</div>
-<pre><code>show network-instance default protocols bgp neighbor</code></pre>
-<pre><code>show network-instance default protocols bgp routes ipv4 summary</code></pre>
-</div>
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc4271.html">BGP: RFC 4271</a></div>
-
-
----
-
-[en-source]: #6741b6eec4429b95
-
-<!-- _class: content core -->
-
-# Welche Adressfamilien handeln die BGP-Peers aus?
-
-**AFI** (Address Family Identifier): etwa IPv4 oder IPv6.<br> **SAFI** (Subsequent Address Family Identifier): etwa Unicast.
-
-| In ReefNet | Beispiele für angekündigte Ziele |
-|---|---|
-| `ipv4-unicast` | `198.51.100.0/24` |
-| `ipv6-unicast` | `2001:db8:100::/48` |
-
-Die Peer-Adresse benennt den Nachbarn der BGP-Session. AFI/SAFI zeigt, welche Routen die Peers darüber austauschen können.
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc4760.html">Multiprotocol BGP: RFC 4760</a></div>
-
----
-
-[en-source]: #4d3e8a607bf50583
-
-<!-- _class: content core -->
-
-# Warum wählt BGP manchmal den längeren AS-Pfad?
-
-Für vergleichbare Routen:
-
-1. Lokale Routingregeln anwenden.
-2. Höhere Local Preference bevorzugen.
-3. AS_PATH und weitere Auswahlkriterien vergleichen.
-
-<div class="terminal">
-<div class="terminal-entry"><strong>WSL</strong><code>make enter NODE=edge01.bob1.reefnet.test</code></div>
-<div class="terminal-label">Router-CLI</div>
-<pre><code>show network-instance default protocols bgp routes ipv4 prefix 198.51.100.0/24</code></pre>
-</div>
-
-Eine Kundenroute mit höherer Local Preference kann auch mit längerem AS-Pfad gewinnen.
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc4271.html">RFC 4271, BGP</a></div>
-
----
-
-[en-source]: #346fbd6d4d002b8b
-
-<!-- _class: content core -->
-
-# Transit und Peering bieten unterschiedliche Reichweite.
-
-| | Transit | Peering |
-|---|---|---|
-| Erreichbarkeit | Der Provider transportiert Kundenverkehr zu anderen Netzen | Peers tauschen eigene Routen und die ihrer Kunden aus |
-| Vereinbarung | Der Kunde bezahlt den Provider | Häufig ohne gegenseitige Zahlungen |
-
-Ein **Internet Exchange Point (IXP)** verbindet Netze zum Peering. Über ihn erreichen die Peers auch die Kunden des jeweils anderen. Für jedes weitere Ziel brauchen sie eine passende Route.
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc7908.html">RFC 7908, route leaks</a></div>
-
----
-
-[en-source]: #736741d3f10a767b
-
-<!-- _class: content core -->
-
-# Wer vergibt die IP-Adressen?
-
-![width:1040px](assets/de/address-hierarchy.svg)
-
-IANA vergibt Adressblöcke an regionale Registries (RIRs). Diese teilen sie Netzen zu. Welchen Weg ein Paket nimmt, entscheidet das Routing. ReefNet nutzt Adressen für Dokumentationszwecke.
-
-<div class="sources"><a href="https://www.iana.org/numbers">IANA, Number Resources</a></div>
-
-
----
-
-[en-source]: #7ffd92da9310f315
+[en-source]: #7a7f1cdd9a164681
 
 <!-- _class: content core -->
 
 # Die Antwort braucht einen eigenen Rückweg.
 
+Schritt 5 von 5: ein Rückweg.
+
 ![width:1040px](assets/de/response-path.svg)
 
-Der Dienst sucht für die Antwort selbst eine Route. Hin- und Rückweg können auseinanderlaufen. Prüft beide Richtungen, wenn nur eine Probe ausfällt.
+Der Dienst sucht für die Antwort selbst eine Route. Hin- und Rückweg können auseinanderlaufen. Prüft beide Richtungen, wenn die Prüfung nur von einem Messpunkt aus scheitert.
 
 <div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc1812.html">RFC 1812, IPv4 routing</a></div>
 
 ---
 
-[en-source]: #403e5229e2f919fe
+[en-source]: #fc0d3ec1ef26998d
+
 
 <!-- _class: content core -->
 
-# ICMP meldet Erreichbarkeit und Zustellprobleme.
+# Was meldet das Netz, wenn die Zustellung scheitert?
 
 | Nachricht | Bedeutung |
 |---|---|
@@ -865,30 +936,17 @@ Der Dienst sucht für die Antwort selbst eine Route. Hin- und Rückweg können a
 | Time Exceeded | TTL bzw. Hop Limit abgelaufen |
 | Packet Too Big (IPv6) | Paket übersteigt die Link-MTU |
 
-Eine Ping-Antwort bestätigt die IP-Erreichbarkeit. Die Anwendung muss separat geprüft werden.
+- ICMP (Internet Control Message Protocol) überträgt diese Meldungen.
+- MTU (Maximum Transmission Unit): das größte Paket, das ein Link trägt.
+- TTL zählt hier die verbleibenden Hops; nichts mit der DNS-TTL zu tun.
+- Eine Ping-Antwort zeigt, dass der Host erreichbar ist; HTTP prüft ihr separat.
 
 <div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc4443.html">ICMPv6: RFC 4443</a> | <a href="https://www.rfc-editor.org/rfc/rfc792.html">ICMP: RFC 792</a></div>
 
 ---
 
-[en-source]: #2f9181e16d994772
+[en-source]: #8417d2c78c58a127
 
-<!-- _class: content core -->
-
-# Was passiert, wenn ein IPv6-Paket zu groß ist?
-
-![width:900px](assets/de/pmtud-sequence.svg)
-
-Ein IPv6-Router meldet **Packet Too Big**, wenn ein Paket nicht auf den nächsten Link passt. Router fragmentieren nicht. Jeder IPv6-Link muss 1.280 Byte tragen können.
-
-Fehlt die Meldung, kann der Handshake klappen und der Download hängen. Kleinere TCP-Segmente helfen nur TCP. UDP und QUIC brauchen weiterhin Path MTU Discovery.
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc8200.html">IPv6: RFC 8200</a> | <a href="https://www.rfc-editor.org/rfc/rfc4443.html">RFC 4443, ICMPv6</a> | <a href="https://www.rfc-editor.org/rfc/rfc4890.html">ICMPv6 filtering: RFC 4890</a> | <a href="https://www.rfc-editor.org/rfc/rfc2923.html">PMTUD black holes: RFC 2923</a> | <a href="https://www.rfc-editor.org/rfc/rfc8201.html">PMTUD: RFC 8201</a></div>
-
-
----
-
-[en-source]: #91a082f9b4c09777
 
 <!-- _class: content core -->
 
@@ -896,9 +954,28 @@ Fehlt die Meldung, kann der Handshake klappen und der Download hängen. Kleinere
 
 ![width:1040px](assets/de/traceroute-ttl.svg)
 
-Traceroute erhöht schrittweise TTL (IPv4) oder Hop Limit (IPv6). Läuft der Wert ab, kann der Router mit ICMP Time Exceeded antworten. Eine ausbleibende Antwort allein beweist keinen Fehler bei der Weiterleitung.
+- Proben mit steigender TTL (IPv4) bzw. steigendem Hop Limit (IPv6)
+- Läuft der Wert ab, kann der Router mit ICMP Time Exceeded antworten.
+- Eine fehlende Antwort allein beweist keinen Weiterleitungsfehler.
 
 <div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc1812.html">RFC 1812, IPv4 routing</a></div>
+
+---
+
+[en-source]: #3b97b1406c14ffa2
+
+<!-- _class: content core -->
+
+# Warum klappt der Handshake, aber der Download hängt?
+
+![width:900px](assets/de/pmtud-sequence.svg)
+
+IPv6-Router fragmentieren keine Pakete. Jeder Link muss mindestens 1.280 Byte tragen.
+
+Fehlt die Meldung, kann der Handshake klappen und der Download hängen. Kleinere TCP-Segmente helfen nur TCP. UDP und QUIC brauchen weiterhin Path MTU Discovery.
+
+<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc8200.html">IPv6: RFC 8200</a> | <a href="https://www.rfc-editor.org/rfc/rfc4890.html">ICMPv6 filtering: RFC 4890</a> | <a href="https://www.rfc-editor.org/rfc/rfc8201.html">PMTUD: RFC 8201</a></div>
+
 
 ---
 
@@ -919,15 +996,14 @@ Die **Frame Check Sequence (FCS)** erkennt beschädigte Frames. Der Fehlerzähle
 
 ---
 
-[en-source]: #14797e9eb797f69a
+[en-source]: #16429a245494f949
+
 
 <!-- _class: content core -->
 
 # Wie gelangen Anfrage und Antwort von Lagoon zu Ocean Research und zurück?
 
-Startet auf der Lagoon-Probe. Euer Ziel ist `data.oceanresearch.test`.
-
-**60 Minuten:** 30 für die Einrichtung, 30 für die Untersuchung. In WSL auf dem Laborrechner:
+Start am Lagoon-Messpunkt, Ziel `data.oceanresearch.test`. **60 Minuten**, in WSL:
 ```bash
 cd ~;
 git clone https://github.com/Stinktopf/network-management-and-monitoring.git;
@@ -937,11 +1013,14 @@ make networking;
 make task;
 ```
 
-`make setup` endet mit READY FOR CLASS. Prüft DNS und HTTP. Skizziert den Paketpfad, vergleicht mit Pacific und wiederholt den Test über IPv6. [Übungsübersicht](https://github.com/Stinktopf/network-management-and-monitoring#exercises)
+- `make setup` endet mit READY FOR CLASS.
+- Prüft DNS und HTTP, skizziert den Paketpfad. Vergleicht mit Pacific, wiederholt über IPv6.
+
+[Übungsübersicht](https://github.com/Stinktopf/network-management-and-monitoring#exercises)
 
 ---
 
-[en-source]: #020d331bc3f24136
+[en-source]: #b37b547e9ec00a14
 
 <!-- _class: content core -->
 
@@ -951,37 +1030,75 @@ make task;
 |---|---|
 | DNS | `data.oceanresearch.test` liefert `198.51.100.10` und `2001:db8:100::10` |
 | Nächster Hop | Lagoon nutzt für den entfernten IPv4-Dienst das Gateway `203.0.113.1` |
-| Rückweg | Antworten brauchen auf Kundenseite eine Route zum Netz der Probe |
+| Rückweg | Antworten brauchen auf Kundenseite eine Route zum Netz des Messpunkts |
 | HTTP | Eine HTTP-Antwort bestätigt den Austausch mit der Anwendung |
 
 Wiederholt die Tests von Pacific und über beide Adressfamilien. Notiert einen Befund, den ihr erklären könnt, und mögliche Abweichungen vom vorbereiteten Zustand.
 
+Ihr könnt jetzt jeden Schritt prüfen, von dem eine Anfrage abhängt. Morgen geht etwas kaputt.
+
 ---
 
-[en-source]: #4a19cbc6ff258a57
+[en-source]: #dc0833226def6987
 
 <!-- _class: day core -->
-<!-- footer: "AI5049, Hochschule Fulda | Di. 13. Okt. | Tag 2: Netzbetrieb und Automatisierung" -->
+<!-- footer: "Di. 13. Okt. | Tag 2: Netzbetrieb und Automatisierung" -->
 
 ## <span>Tag 2</span> <span>Di. 13. Okt.</span>
 
-# Netzbetrieb <span class="nowrap">und Automatisierung</span>
+# <span>Netzbetrieb</span> <span>und Automatisierung</span>
 
-<img class="day-art" src="assets/course-cover.svg" alt="">
+<img class="band" src="assets/band-session.svg" alt="">
 
 ---
 
-[en-source]: #727f5e3af4dd74f1
+[en-source]: #a5335542870229cc
+
+<!-- _class: content core bridge -->
+
+# Heute findet und repariert ihr einen Fehler, erst von Hand, dann über eine API.
+
+Gestern hat jede Prüfung geklappt. Heute schlägt eine fehl, und ihr findet heraus, warum.
+
+1. Fehler eingrenzen
+2. Von Hand reparieren
+3. Über eine API wiederholen
+4. Änderungen absichern
+
+---
+
+[en-source]: #5e3012797267d499
 
 <!-- _class: content core -->
 
-# Lagoon erreicht den Kunden über IPv6. Warum scheitert IPv4?
+# Wo fangt ihr an, wenn ein Nutzer bei Lagoon meldet, dass die Seite von Ocean Research nicht erreichbar ist?
 
-1. Vergleicht beide Probes und Adressfamilien. Verfolgt das Kundenpräfix: Wo fehlt es zum ersten Mal?
-2. Behebt den Fehler in der CLI. Löst ihn für die Reparatur per gNMI erneut aus. Prüft den Dienst nach beiden Reparaturen.
+1. Vergleicht beide Messpunkte und Adressfamilien. Verfolgt das Kundenpräfix: Wo fehlt es zum ersten Mal?
+2. Behebt den Fehler in der CLI. Löst ihn für die Reparatur per gNMI, der Management-API des Routers, erneut aus. Prüft den Dienst nach beiden Reparaturen.
 3. Schaut euch an, wie Betreiber bei einem Backbone-Ausfall noch an ihre Router kamen.
 
 Adressen und Messgrößen beziehen sich auf ReefNet, sofern nichts anderes angegeben ist.
+
+---
+
+[en-source]: #77ff3c775692159e
+
+<!-- _class: content core -->
+
+# Vergleicht beide Quellen und beide Adressfamilien.
+
+<div class="terminal">
+<div class="terminal-entry"><strong>WSL</strong><code>make enter NODE=probe01.bob1.lagoontransit.test</code></div>
+<div class="terminal-label">Auf dem Messpunkt bei Lagoon</div>
+<pre><code>ping -4 -c 3 -W 1 198.51.100.10;
+ping -6 -c 3 -W 1 2001:db8:100::10;</code></pre>
+</div>
+
+Mit `exit` zurück. Öffnet in WSL den Messpunkt bei Pacific und wiederholt beide Tests:
+
+```bash
+make enter NODE=probe01.bob1.pacifictransit.test;
+```
 
 ---
 
@@ -997,36 +1114,17 @@ Nur von Lagoon über IPv4 ist Ocean Research nicht erreichbar. Von Lagoon über 
 
 ---
 
-[en-source]: #77ff3c775692159e
+[en-source]: #d96db37b0343d214
 
 <!-- _class: content core -->
 
-# Vergleicht beide Quellen und beide Adressfamilien.
+# Eine Route kann konfiguriert und von BGP gewählt sein und trotzdem nicht weitergeleitet werden.
 
-<div class="terminal">
-<div class="terminal-entry"><strong>WSL</strong><code>make enter NODE=probe01.bob1.lagoontransit.test</code></div>
-<div class="terminal-label">Auf der Lagoon-Probe</div>
-<pre><code>ping -4 -c 3 -W 1 198.51.100.10;
-ping -6 -c 3 -W 1 2001:db8:100::10;</code></pre>
-</div>
-
-Mit `exit` zurück. Öffnet in WSL die Pacific-Probe und wiederholt beide Tests:
-
-```bash
-make enter NODE=probe01.bob1.pacifictransit.test;
-```
-
----
-
-[en-source]: #0741fdbedde73224
-
-<!-- _class: content core -->
-
-# Management Plane, Control Plane und Data Plane haben unterschiedliche Aufgaben.
+Bevor ihr sucht: Welcher Teil des Routers könnte die Route verlieren?
 
 ![width:1040px](assets/de/three-planes.svg)
 
-Über die CLI lesen wir die Konfiguration. BGP wählt eine Route. Die Data Plane leitet das Paket weiter. Die Probe prüft den gesamten Dienstpfad.
+Über die CLI lesen wir die Konfiguration. BGP wählt eine Route. Die Data Plane leitet das Paket weiter. Der Messpunkt prüft den gesamten Dienstpfad.
 
 <div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc7426.html">RFC 7426, network planes</a></div>
 
@@ -1057,7 +1155,7 @@ Prüft den Status der BGP-Peers. Sucht anschließend das Kundenpräfix auf Edge 
 
 ---
 
-[en-source]: #8abc017e022ed67e
+[en-source]: #7c5df6c902f17c69
 
 <!-- _class: content core -->
 
@@ -1071,7 +1169,7 @@ show network-instance default protocols bgp routes ipv6 prefix 2001:db8:100::/48
 show network-instance default route-table ipv4-unicast prefix 198.51.100.0/24</code></pre>
 </div>
 
-Vergleicht das IPv4-Präfix in der BGP- und der Routingtabelle. Der aktive nächste Hop ist 192.0.2.0 über ethernet-1/1.0. Der IPv6-BGP-Eintrag dient als Kontrolle.
+Vergleicht das IPv4-Präfix in der BGP- und der Routingtabelle. Der aktive nächste Hop ist 192.0.2.0 über <code class="nowrap">ethernet-1/1.0</code>. Der IPv6-BGP-Eintrag dient als Kontrolle.
 
 <div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc4271.html">RFC 4271, BGP</a></div>
 
@@ -1081,7 +1179,7 @@ Vergleicht das IPv4-Präfix in der BGP- und der Routingtabelle. Der aktive näch
 
 <!-- _class: content core -->
 
-# Welchem Upstream wird das Kundenpräfix angekündigt?
+# Welchem vorgelagerten Provider wird das Kundenpräfix angekündigt?
 
 <div class="terminal">
 <div class="terminal-entry"><strong>WSL</strong><code>make enter NODE=edge01.bob1.reefnet.test</code></div>
@@ -1120,7 +1218,7 @@ make task;
 
 ---
 
-[en-source]: #bffe84c91c995524
+[en-source]: #ae4acc465c45ee2d
 
 <!-- _class: content research -->
 
@@ -1128,12 +1226,11 @@ make task;
 
 | Befund im vorbereiteten Szenario | Schlussfolgerung |
 |---|---|
-| Lagoon IPv4 fällt aus, drei Kontrollpfade funktionieren | Der Fehler betrifft einen Pfad und eine Adressfamilie |
+| Lagoon IPv4 fällt aus, die anderen drei Prüfungen gelingen | Der Fehler betrifft einen Pfad und eine Adressfamilie |
 | BGP-Sessions stehen, Edge 01 kennt das Präfix | Nachbarschaft und Empfang funktionieren |
 | Edge 01 kündigt das Präfix Lagoon nicht an | Export-Policy für den Lagoon-Peer prüfen |
-| Für `lagoon-v4` gilt `BLOCK-CUSTOMER-V4` | Die Export-Policy der Gruppe filtert das Kundenpräfix |
 
-Entfernt die Policy-Zuordnung auf Gruppenebene. Prüft danach die Route und testet den Dienst von beiden Probes.
+Welche Export-Policy gilt für die Lagoon-Gruppe? Findet sie, bevor ihr etwas ändert.
 
 ---
 
@@ -1216,17 +1313,17 @@ Statement 10 trifft auf das Kundenpräfix im Prefix Set zu. Die Policy filtert e
 
 <div class="terminal">
 <div class="terminal-entry"><strong>Nach quit zurück in WSL</strong><code>make enter NODE=probe01.bob1.lagoontransit.test</code></div>
-<div class="terminal-label">Auf der Lagoon-Probe</div>
+<div class="terminal-label">Auf dem Messpunkt bei Lagoon</div>
 <pre><code>curl --fail --max-time 5 -4 http://198.51.100.10/;
 curl --fail --max-time 5 -g -6 &#x27;http://[2001:db8:100::10]/&#x27;;</code></pre>
 </div>
 
 <div class="terminal">
 <div class="terminal-entry"><strong>Nach exit zurück in WSL</strong><code>make enter NODE=probe01.bob1.pacifictransit.test</code></div>
-<div class="terminal-label">Auf der Pacific-Probe beide HTTP-Prüfungen wiederholen</div>
+<div class="terminal-label">Auf dem Messpunkt bei Pacific beide HTTP-Prüfungen wiederholen</div>
 </div>
 
-Mit `exit` zurückkehren, dann `make test` ausführen.
+Kehrt mit `exit` zurück und führt `make test` aus.
 
 <div class="sources"><a href="https://curl.se/docs/manpage.html#--fail">curl: HTTP checks</a></div>
 
@@ -1245,29 +1342,10 @@ Der **Reason for Outage (RFO)** hält die Störung für die nächste Schicht fes
 | Auswirkung und Beleg | Von Lagoon scheitert der Zugriff über IPv4. Lagoon IPv6 und beide Tests von Pacific gelingen. |
 | Diagnose | Die Export-Policy der BGP-Gruppe filtert das Präfix |
 | Maßnahme | Policy-Zuordnung der Gruppe entfernen |
-| Prüfung | Beide externen Probes erreichen den Dienst über IPv4 und IPv6 |
-| Vorbeugung | Exporte für jeden Upstream und jede Adressfamilie prüfen |
+| Prüfung | Beide externen Messpunkte erreichen den Dienst über IPv4 und IPv6 |
+| Vorbeugung | Exporte für jeden vorgelagerten Provider und jede Adressfamilie prüfen |
 
 <div class="sources"><a href="https://sre.google/sre-book/postmortem-culture/">Google SRE, Postmortem Culture</a></div>
-
----
-
-[en-source]: #15757ac523083895
-
-<!-- _class: content core -->
-
-# ReefNet gibt auch eine Providerroute an einen anderen Provider weiter.
-
-edge01 kündigt Lagoon Transit (`192.0.2.2`) diese Routen an:
-
-| Präfix | AS-Pfad | Gelernt von | Übliche Export-Policy |
-|---|---|---|---|
-| `198.51.100.0/24` | 65000 65010 | Kunde Ocean Research | An alle weitergeben |
-| `203.0.113.128/25` | 65000 65200 | Provider Pacific Transit | **Nur an Kunden** |
-
-Während der Störung erhielt Lagoon nur die Pacific-Route. ReefNet lässt sie mit `match protocol bgp` zum Export zu. Lagoon kann Verkehr zu Pacific deshalb über ReefNet schicken.
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc7908.html">Route leaks: RFC 7908</a></div>
 
 ---
 
@@ -1284,44 +1362,62 @@ Die **Root Cause Analysis (RCA)** untersucht, wie die Störung entstanden ist un
 | Dienst von Lagoon über IPv4 nicht erreichbar | `198.51.100.0/24` fehlt im Export an `192.0.2.2` |
 | Export fehlt | Export-Policy `BLOCK-CUSTOMER-V4` auf `lagoon-v4` |
 | Policy für die Gruppe gesetzt | Bei einer Änderung wurde sie der Gruppe zugewiesen |
-| Mögliche Vorbeugung | Exporte pro Upstream und Adressfamilie prüfen |
+| Mögliche Vorbeugung | Exporte pro vorgelagertem Provider und Adressfamilie prüfen |
 
 <div class="sources"><a href="https://sre.google/sre-book/postmortem-culture/">Google SRE, Postmortem Culture</a></div>
 
 ---
 
-[en-source]: #2355212ee756916a
+[en-source]: #e0f42e2a8108c89a
 
 <!-- _class: content core -->
 
-# FCAPS unterscheidet fünf Aufgaben im Netzmanagement.
+# ReefNet gibt auch eine Providerroute an einen anderen Provider weiter.
 
-- **Fault:** Fehler erkennen, eingrenzen und beheben
-- **Configuration:** den Sollzustand verwalten
-- **Accounting:** Ressourcennutzung zuordnen
-- **Performance:** Dienstqualität und Kapazität messen
-- **Security:** Zugriff und Änderungen absichern
+Beim Prüfen der Exporte fiel ein zweites Problem auf, das die Messpunkte nicht zeigten.
 
-Heute: Eine Änderung der **Configuration** (Export-Policy für Lagoon) löst einen **Fault** aus (Lagoon erreicht den Webdienst über IPv4 nicht).
+edge01 kündigt Lagoon Transit (`192.0.2.2`) diese Routen an:
 
-<div class="sources"><a href="https://www.itu.int/rec/T-REC-X.700-199209-I/en">ITU-T X.700, management framework</a></div>
+| Präfix | AS-Pfad | Gelernt von | Übliche Export-Policy |
+|---|---|---|---|
+| `198.51.100.0/24` | 65000 65010 | Kunde Ocean Research | An alle weitergeben |
+| `203.0.113.128/25` | 65000 65200 | Provider Pacific Transit | **Nur an Kunden** |
+
+Während der Störung erhielt Lagoon nur die Pacific-Route. ReefNet lässt sie mit `match protocol bgp` zum Export zu. Lagoon kann Verkehr zu Pacific deshalb über ReefNet schicken.
+
+<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc7908.html">Route leaks: RFC 7908</a></div>
 
 ---
 
-[en-source]: #575a7f1d8b71a3f5
+[en-source]: #7cbbd32af07613de
+
+<!-- _class: content core bridge -->
+
+# Was, wenn der Fehler, den ihr von Hand behoben habt, auf fünfzig Routern sitzt?
+
+Um eine Reparatur sicher zu wiederholen, brauchen wir drei Dinge.
+
+1. <span class="was">Ein Router, von Hand</span>
+2. Inventar: welcher Router?
+3. API: ändern
+4. Prüfung: hat es gewirkt?
+
+---
+
+[en-source]: #3e395d1ab4a43e90
 
 <!-- _class: content core -->
 
-# Funktioniert der Dienst nach der Änderung wieder?
+# Was sagt das Inventar über Lagoon? Was sehen wir im Betrieb?
 
-![width:1040px](assets/de/change-loop.svg)
+| Sicht | Was wir über Lagoon erfahren |
+|---|---|
+| Inventardatenbank (NetBox) | An welchen Ports Lagoon und ReefNet verbunden sein sollen |
+| Router | Welchen nächsten Hop dieser Router für das Präfix wählt |
+| Messverlauf in Dashboards (Grafana) | Wann die Schnittstelle zuletzt ihren Zustand gewechselt hat |
+| Externer Messpunkt | Ob die Anfrage von Lagoon aus erfolgreich war |
 
-Vergleicht die Policy aus `gnmic get` mit dem Soll. Prüft die Änderung mit `set --dry-run` und sendet sie mit `set`.
-
-Lest die Policy zurück und testet HTTP von der Probe aus. Scheitert der Test, haltet den Zustand fest, nehmt die Änderung zurück und testet erneut.
-
-<div class="sources"><a href="https://sre.google/workbook/canarying-releases/">Google SRE Workbook, Canarying Releases</a></div>
-
+Das Kabel kann dokumentiert und der Port aktiv sein, obwohl die Kundenroute fehlt. Ob das Ziel von Lagoon aus antwortet, prüft der Messpunkt.
 
 ---
 
@@ -1365,30 +1461,8 @@ Sucht nach dem Gerätenamen. Verwendet 172.20.20.11 nur bei genau einem Treffer.
 
 ---
 
-[en-source]: #1bd29b401c21bc78
+[en-source]: #22b4731a7034fc53
 
-<!-- _class: content core -->
-
-# Wo ist die Verbindung zu Lagoon in NetBox eingetragen?
-
-<div class="terminal">
-<div class="terminal-entry"><strong>WSL</strong><code>make enter NODE=operations01.bob1.reefnet.test</code></div>
-<div class="terminal-label">Auf operations01</div>
-<pre><code>AUTH=&quot;Authorization: Bearer $(cat /state/netbox-token)&quot;;
-API=http://netbox.bob1.reefnet.test:8080/api;
-curl -fsS -H &quot;$AUTH&quot; &quot;$API/circuits/circuits/?cid=BOB1-LAGOON-001&quot; &gt; circuit.json;
-jq &#x27;.results[] | {cid, provider: .provider.name, status: .status.label}&#x27; circuit.json;</code></pre>
-</div>
-
-NetBox: `BOB1-LAGOON-001` ist aktiv.
-
-Router: BGP-Session zu `192.0.2.2` steht, Export von `198.51.100.0/24` fehlt.
-
-<div class="sources"><a href="https://netboxlabs.com/docs/netbox/integrations/rest-api/">NetBox, REST API</a> | <a href="https://netbox.readthedocs.io/en/stable/integrations/rest-api/">NetBox REST API</a></div>
-
----
-
-[en-source]: #6aaed02fd97216c4
 
 <!-- _class: content core -->
 
@@ -1400,7 +1474,9 @@ Router: BGP-Session zu `192.0.2.2` steht, Export von `198.51.100.0/24` fehlt.
 | Modell | Native YANG-Modelle und OpenConfig | `srl_nokia-*` und OpenConfig |
 | Protokoll | NETCONF, RESTCONF, gNMI | NETCONF 830, gNMI 57400, kein RESTCONF |
 
-CLI-Tools werten die Textausgabe des Geräts aus. Modellbasierte Clients adressieren die Daten über Modellpfade und das jeweilige Protokoll.
+- CLI-Tools werten die Textausgabe des Geräts aus.
+- Modellbasierte Clients tauschen typisierte Daten über NETCONF oder gNMI (gRPC Network Management Interface).
+- YANG: eine Sprache für typisierte Konfigurations- und Zustandsdaten.
 
 <div class="sources"><a href="https://ktbyers.github.io/netmiko/">Netmiko documentation</a></div>
 
@@ -1429,7 +1505,23 @@ with ConnectHandler(**device) as conn:
 
 ---
 
-[en-source]: #55dc222f0ea375f6
+[en-source]: #cb86bad4db0326f1
+
+<!-- _class: content core bridge -->
+
+# Was bricht, wenn ein Software-Update den Text ändert, den die Netmiko-Prüfung liest?
+
+Die Textprüfung bricht unbemerkt. YANG gibt jedem Wert einen typisierten Pfad, im Lab nutzen wir ihn über gNMI.
+
+1. <span class="was">Netmiko liest Text</span>
+2. YANG beschreibt die Daten
+3. NETCONF aktiviert per Commit
+4. gNMI liest und schreibt Pfade
+
+---
+
+[en-source]: #5a056d379179f48e
+
 
 <!-- _class: content core -->
 
@@ -1437,7 +1529,9 @@ with ConnectHandler(**device) as conn:
 
 ![width:1040px](assets/de/yang-tree.svg)
 
-In einem YANG-Baum wählt der Schnittstellenname den Listeneintrag. Seine Blätter haben Typen: boolesch für enabled, vorzeichenlose Ganzzahl für MTU. Der Client kann ungültige Werte vorab verwerfen.
+- YANG ordnet Daten als Baum; der Schnittstellenname wählt den Listeneintrag.
+- Typisierte Blätter: boolesch für enabled, vorzeichenlose Ganzzahl für MTU.
+- Der Client kann ungültige Werte vorab verwerfen.
 
 <div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc7950.html">YANG: RFC 7950</a></div>
 
@@ -1469,11 +1563,13 @@ Der Schlüssel ergibt den Pfad `group[group-name=lagoon-v4]`. `leafref` verweist
 
 ---
 
-[en-source]: #a15b5a7265df0731
+[en-source]: #99684fbb19c9db50
 
 <!-- _class: content core -->
 
 # OpenConfig definiert Modelle für mehrere Hersteller.
+
+Die meisten Netze betreiben Router mehrerer Hersteller. Kann ein Skript sie alle lesen?
 
 Sechs auf edge01 geladene OpenConfig-Modelle:
 
@@ -1558,7 +1654,8 @@ Sperrt den Candidate, sendet die Änderung und prüft die Antworten. Gebt nach d
 
 ---
 
-[en-source]: #843eacbb1e8a8b05
+[en-source]: #17b5cf110727ce11
+
 
 <!-- _class: content core -->
 
@@ -1566,7 +1663,9 @@ Sperrt den Candidate, sendet die Änderung und prüft die Antworten. Gebt nach d
 
 ![width:1040px](assets/de/confirmed-commit-branches.svg)
 
-Unterstützt das Gerät Confirmed Commit, läuft nach der Änderung eine Frist. Prüft den Dienst vor dem Bestätigen. Bleibt die Bestätigung aus, nimmt das Gerät die Änderung zurück. Testet diesen Rückweg vor der Wartung.
+- Sofern unterstützt, gilt die Änderung mit einer Frist zur Bestätigung.
+- Keine Bestätigung rechtzeitig: Das Gerät nimmt die Änderung zurück.
+- Prüft den Dienst vor dem Bestätigen. Testet den Rückweg vor der Wartung.
 
 <div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc6241.html">RFC 6241, NETCONF</a> | <a href="https://www.rfc-editor.org/rfc/rfc6241.html#section-8.4">Confirmed commit: RFC 6241</a></div>
 
@@ -1657,7 +1756,8 @@ Koordiniert die Schreibzugriffe pro Router und lest den Zustand nach jeder Ände
 
 ---
 
-[en-source]: #264f7a2a6fb7ace0
+[en-source]: #2bf06235ccefdaf1
+
 
 <!-- _class: content core -->
 
@@ -1665,24 +1765,11 @@ Koordiniert die Schreibzugriffe pro Router und lest den Zustand nach jeder Ände
 
 ![width:1040px](assets/de/maintenance-gates.svg)
 
-Eine Method of Procedure (MOP) benennt Schritte, Prüfungen und Rückbauverantwortliche. Testet zuerst einen Router. Vor dem nächsten Schritt: Dienst prüfen, Abbruchbedingung und Rückweg kennen.
+- Eine Method of Procedure (MOP) nennt Schritte, Prüfungen und wer den Rollback verantwortet.
+- Testet zuerst einen Router.
+- Weiter erst nach einer Dienstprüfung, mit Abbruchbedingung und funktionierendem Rückweg.
 
 <div class="sources"><a href="https://sre.google/workbook/canarying-releases/">Google SRE Workbook, Canarying Releases</a></div>
-
----
-
-[en-source]: #8496300a382789d6
-
-<!-- _class: content core -->
-
-# Funktioniert Lagoon wieder? Was ist mit Pacific?
-
-| Prüfung | Erwartung |
-|---|---|
-| Lagoon: `198.51.100.0/24` | Export wiederhergestellt |
-| Lagoon: `2001:db8:100::/48` | Weiterhin exportiert |
-| Pacific über IPv4 und IPv6 | Beide Kontrolltests gelingen weiterhin |
-| Beide Probes und beide Adressfamilien | Dienst antwortet |
 
 ---
 
@@ -1701,7 +1788,7 @@ make task STEP=6;
 ```
 Lab gestoppt? `make operations` startet es mit dem vorbereiteten Fehler.
 
-**60 Minuten:** Schritte 6–8. Repariert per gNMI und prüft den Dienst von beiden Probes. `make hint` liefert die Diagnosebefehle.
+**60 Minuten:** Schritte 6–8. Repariert per gNMI und prüft den Dienst von beiden Messpunkten. `make hint` liefert die Diagnosebefehle.
 
 [Übungsübersicht](https://github.com/Stinktopf/network-management-and-monitoring#exercises)
 
@@ -1725,9 +1812,24 @@ GROUP=&#x27;/network-instance[name=default]/protocols/bgp/group[group-name=lagoo
 gnmic set --delete &quot;$GROUP/export-policy&quot;;</code></pre>
 </div>
 
-Lest die Gruppe erneut. Prüft Lagoons Route und HTTP von beiden Probes.
+Lest die Gruppe erneut. Prüft Lagoons Route und HTTP von beiden Messpunkten.
 
 <div class="sources"><a href="https://gnmic.openconfig.net/cmd/set/">gNMIc Set documentation</a></div>
+
+---
+
+[en-source]: #0b8b41db0426365b
+
+<!-- _class: content core bridge -->
+
+# Was macht eine Reparatur, die auf einem Router geklappt hat, auf vielen sicher?
+
+Sie muss abbrechbar, wiederholbar, umkehrbar und nachvollziehbar sein.
+
+1. Abbrechen: gestufter Rollout
+2. Wiederholen: idempotent
+3. Umkehren: Sollzustand
+4. Nachvollziehen: <span class="nowrap">Audit-Trail</span>
 
 ---
 
@@ -1745,17 +1847,17 @@ Prüft den Istzustand. Ändert einen repräsentativen Router (**Canary**). Erst 
 
 ---
 
-[en-source]: #abfb652a4756d8b0
+[en-source]: #1c3fb396e9f70f49
 
 <!-- _class: content core -->
 
-# Telemetrie braucht Leserechte. Änderungen brauchen begrenzte Schreibrechte.
+# Telemetrie braucht Leserechte.<br>Änderungen brauchen begrenzte Schreibrechte.
 
 | Identität | Lesen | Schreiben |
 |---|---|---|
 | Collector | Benötigte Zustandsdaten | Nein |
 | Änderungsdienst | Vorabprüfung und Verifikation | Freigegebener Umfang |
-| Prüfer | Anhaltspunkt | Nein |
+| Prüfer | Belege | Nein |
 
 Im Lab hat `gnmic` als `admin` volle Schreibrechte. Ein Collector braucht diese Rechte nicht.
 
@@ -1779,7 +1881,7 @@ Auch nach einem zweiten Delete hat `lagoon-v4` keine eigene Export-Policy.
 
 ---
 
-[en-source]: #21d7762ce4e235b4
+[en-source]: #da4ffde0e350650b
 
 <!-- _class: content core -->
 
@@ -1787,13 +1889,13 @@ Auch nach einem zweiten Delete hat `lagoon-v4` keine eigene Export-Policy.
 
 ![width:1040px](assets/de/fleet-timeout.svg)
 
-Unterscheidet bestätigte Ergebnisse von fehlenden Antworten. Was könnte bei einer Wiederholung der gesamten Serie passieren?
+Ein Rollout auf fünf Router, r1 bis r5, läuft in einen Timeout. Unterscheidet bestätigte Ergebnisse von fehlenden Antworten. Was könnte bei einer Wiederholung der gesamten Serie passieren?
 
 <div class="sources"><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS Builders Library, safe retries</a></div>
 
 ---
 
-[en-source]: #6bfaa2fb4315d141
+[en-source]: #7c4fba4e9794c1a9
 
 <!-- _class: content research -->
 
@@ -1807,17 +1909,19 @@ Unterscheidet bestätigte Ergebnisse von fehlenden Antworten. Was könnte bei ei
 
 Nach dem Timeout kann der Schreibzugriff gescheitert oder nur seine Antwort verloren gegangen sein.
 
-<div class="sources"><a href="https://github.com/openconfig/reference/blob/master/rpc/gnmi/gnmi-specification.md">gNMI specification, Set transactions</a>. Rechenbeispiel zum Rollout.</div>
+<div class="sources"><a href="https://github.com/openconfig/reference/blob/master/rpc/gnmi/gnmi-specification.md">gNMI specification, Set transactions</a>.</div>
+
+<div class="synthetic-label">Synthetisches Beispiel.</div>
 
 ---
 
-[en-source]: #52f8e3210bfd25a3
+[en-source]: #1af1e689066d46a3
 
 <!-- _class: content core -->
 
-# Sollkonfiguration und Backup haben verschiedene Zwecke.
+# Stellt den freigegebenen Sollzustand wieder her; ein Backup braucht ihr nur für den exakt gesicherten Stand.
 
-„Stellt den Stand von letztem Dienstag wieder her“ ist zu ungenau.
+„Stellt den Stand von letztem Dienstag wieder her“ sagt nicht, welchen der beiden ihr meint.
 
 | Referenzkonfiguration | Backup |
 |---|---|
@@ -1852,7 +1956,8 @@ Haltet Änderungs-ID, Akteur, Ziel und Vorher-Nachher-Zustand fest. Der Prüfbef
 
 ---
 
-[en-source]: #923b4684ebeafd74
+[en-source]: #3505baabdcd2ef0f
+
 
 <!-- _class: content core -->
 
@@ -1860,38 +1965,61 @@ Haltet Änderungs-ID, Akteur, Ziel und Vorher-Nachher-Zustand fest. Der Prüfbef
 
 ![width:1040px](assets/de/git-reconcile.svg)
 
-Ein imperatives Skript sendet eine Änderung einmal. Der GitOps-Controller vergleicht den Router fortlaufend mit Git und kann manuelle Änderungen zurücknehmen. Eine Probe prüft die Wirkung auf den Dienst.
+- Imperatives Skript: sendet eine Änderung einmal.
+- GitOps-Controller: gleicht laufend mit Git ab; nimmt Handänderungen zurück.
+- Ein Messpunkt prüft die Wirkung auf den Dienst.
 
 <div class="sources"><a href="https://opengitops.dev/">OpenGitOps principles</a></div>
 
 ---
 
-[en-source]: #9bd918f945cd5c83
+[en-source]: #c2091f614c546259
+
+<!-- _class: content core bridge -->
+
+# Jede Reparatur heute setzte voraus, dass ihr den Router noch erreicht.
+
+Inventar, gNMI und GitOps laufen über das Netz, das ihr repariert. Im Oktober 2021 fiel das Backbone von Facebook aus und mit ihm der Fernzugang.
+
+1. Facebook, Oktober 2021
+2. Out-of-Band-Zugang
+3. Notzugang
+4. Eskalation und Remote Hands
+
+---
+
+[en-source]: #2e83fa5e62a4010d
+
 
 <!-- _class: content core -->
 
-# Warum fiel beim Backbone-Ausfall von Facebook auch DNS aus?
+# Warum fiel beim <span class="nowrap">Backbone-Ausfall</span> von Facebook auch DNS aus?
 
 **Facebook, 4. Oktober 2021**
 
-![height:230px](assets/de/facebook-dns-dependencies.svg)
+![height:195px](assets/de/facebook-dns-dependencies.svg)
 
-Eine fehlerhafte Prüfung ließ einen Wartungsbefehl das Backbone trennen. Die DNS-Standorte zogen ihre Routen zurück. Techniker stellten vor Ort den Zugang wieder her und fuhren die Dienste schrittweise hoch.
+- Eine fehlerhafte Prüfung ließ einen Wartungsbefehl das Backbone trennen.
+- Die DNS-Standorte zogen daraufhin ihre Routen zurück.
+- Ohne Fernzugang: Reparatur vor Ort, Dienste schrittweise wieder hochgefahren.
 
 <div class="sources"><a href="https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/">Meta outage report (2021)</a> | <a href="https://www.rfc-editor.org/rfc/rfc1958.html#section-3.11">RFC 1958 §3.11</a> | <a href="https://blog.cloudflare.com/october-2021-facebook-outage/">Observed impact</a></div>
 
 
 ---
 
-[en-source]: #966cdd4f673a7fe0
+[en-source]: #71a78cdc828db900
 
 <!-- _class: content core -->
 
 # Wie kommen wir bei einem Netzausfall noch auf den Router?
 
-![width:950px](assets/de/oob-console-path.svg)
+![width:800px](assets/de/oob-console-path.svg)
 
-**In-Band-Management** nutzt das Produktionsnetz. **Out-of-Band-Management** bietet einen separaten Geräte- oder Konsolenzugang. Prüft gemeinsame Abhängigkeiten bei Strom, Glasfaser, DNS und Anmeldung. Testet den Zugang bei gestörtem Produktionspfad.
+- **In-Band-Management** nutzt das Produktionsnetz.
+- **Out-of-Band-Management** bietet einen separaten Geräte- oder Konsolenzugang.
+
+Prüft gemeinsame Abhängigkeiten bei Strom, Glasfaser, DNS und Anmeldung. Testet den Zugang bei gestörtem Produktionspfad.
 
 <div class="sources"><a href="https://sre.google/sre-book/managing-incidents/">Google SRE, Managing Incidents</a></div>
 
@@ -1931,7 +2059,7 @@ Testet das lokale Notfallkonto bei ausgefallener zentraler Anmeldung. Es muss so
 
 ---
 
-[en-source]: #ee34711da4f96fcb
+[en-source]: #204db1716f16f63f
 
 <!-- _class: content core -->
 
@@ -1945,6 +2073,8 @@ Testet das lokale Notfallkonto bei ausgefallener zentraler Anmeldung. Es muss so
 | 3 | Herstellersupport | Verdacht auf Software- oder Hardwarefehler |
 | Provider | NOC von Lagoon Transit | Störung auf Anschluss `BOB1-LAGOON-001` |
 | Management | Diensthabende Leitung | SLA-Verletzung wahrscheinlich |
+
+NOC: Network Operations Center, rund um die Uhr besetzt. SLA: Service Level Agreement mit dem Kunden (Tag 3).
 
 <div class="sources"><a href="https://sre.google/sre-book/managing-incidents/">Google SRE, Managing Incidents</a></div>
 
@@ -1974,7 +2104,22 @@ Für den Herstellersupport ergänzt ihr Version, Symptome und Logs.
 
 ---
 
-[en-source]: #9f6ef1db1fb5c408
+[en-source]: #7c0f35af7eb5bd62
+
+<!-- _class: content core bridge -->
+
+# Zwei weitere Ausfälle, die keine Prüfung eines einzelnen Routers gefunden hätte.
+
+Die Ursache lag außerhalb des Routers, den man zuerst prüft: ein Wartungsauftrag, ein Kabel unterhalb von IP.
+
+1. Eine Wartung trennt Redundanz
+2. Ein Kabelschaden unterhalb von IP
+3. FCAPS: fünf Aufgaben
+
+---
+
+[en-source]: #9a14a4a78f3b92de
+
 
 <!-- _class: content core -->
 
@@ -1984,13 +2129,16 @@ Für den Herstellersupport ergänzt ihr Version, Symptome und Logs.
 
 ![height:200px](assets/de/shared-maintenance.svg)
 
-Inkompatible Transceiver und fehlende Einzelprüfungen legten alle betroffenen Pfade binnen 13 Minuten still. Teile von us-central1-b und us-central1-f verloren die Anbindung. Die Techniker leiteten Verkehr um, bauten die ursprünglichen Module ein und prüften jeden Link.
+- Inkompatible Transceiver, keine Einzelprüfungen: alle betroffenen Pfade binnen 13&nbsp;Minuten offline.
+- Teile von us-central1-b und us-central1-f verloren die Anbindung.
+- Behebung: Verkehr umleiten, Originalmodule einbauen, jeden Link prüfen.
 
 <div class="sources"><a href="https://status.cloud.google.com/incidents/J5ia5t9p3g9Q5Wi7r8Ev">Google Cloud report (Sep 2026)</a></div>
 
 ---
 
-[en-source]: #dd8032ee41d1b77c
+[en-source]: #1ec4e4482532c8eb
+
 
 <!-- _class: content core -->
 
@@ -2000,30 +2148,52 @@ Inkompatible Transceiver und fehlende Einzelprüfungen legten alle betroffenen P
 
 ![height:200px](assets/de/hidden-underlay.svg)
 
-Von 2.141 Probe-Paaren zwischen Deutschland und Finnland behielten 21,5 % denselben IP-Pfad. Bei 5,2 % dieser Teilgruppe stieg die Laufzeit um mindestens 3 ms. Der Paketverlust stieg nicht. Ein geänderter Pfad unterhalb von IP könnte die Verzögerung erklären.
+- 2.141 Messpunkt-Paare Deutschland–Finnland; 21,5 % behielten denselben IP-Pfad.
+- Davon 5,2 % mit mindestens 3 ms mehr Laufzeit; kein zusätzlicher Paketverlust.
+- Eine Änderung unterhalb von IP könnte die Verzögerung erklären.
 
 <div class="sources"><a href="https://labs.ripe.net/author/emileaben/a-deep-dive-into-the-baltic-sea-cable-cuts/">RIPE Labs: Baltic Sea (2024)</a></div>
 
 ---
 
-[en-source]: #f0f36762ce89b5a3
-
-<!-- _class: day core -->
-<!-- footer: "AI5049, Hochschule Fulda | Mi. 14. Okt. | Tag 3: Monitoring und Observability" -->
-
-## <span>Tag 3</span> <span>Mi. 14. Okt.</span>
-
-# Monitoring <span class="nowrap">und Observability</span>
-
-<img class="day-art" src="assets/course-cover.svg" alt="">
-
----
-
-[en-source]: #a2469c7a67bdfb11
+[en-source]: #a740eeabc480ea0e
 
 <!-- _class: content core -->
 
-# Wie erkennen wir, dass der Dienst von einem Netz aus nicht erreichbar ist?
+# FCAPS unterscheidet fünf Aufgaben im Netzmanagement.
+
+- **Fault:** Fehler erkennen, eingrenzen und beheben
+- **Configuration:** den Sollzustand verwalten
+- **Accounting:** Ressourcennutzung zuordnen
+- **Performance:** Dienstqualität und Kapazität messen
+- **Security:** Zugriff und Änderungen absichern
+
+Heute: Eine Änderung der Configuration (Export-Policy für Lagoon) löst einen Fault aus (Lagoon erreicht den Webdienst über IPv4 nicht).
+
+Morgen fragen wir, wie ReefNet den Fehler vor der Meldung eines Nutzers hätte bemerken können.
+
+<div class="sources"><a href="https://www.itu.int/rec/T-REC-X.700-199209-I/en">ITU-T X.700, management framework</a></div>
+
+---
+
+[en-source]: #b08e4f26d42a32e6
+
+<!-- _class: day core -->
+<!-- footer: "Mi. 14. Okt. | Tag 3: Monitoring und Observability" -->
+
+## <span>Tag 3</span> <span>Mi. 14. Okt.</span>
+
+# <span>Monitoring</span> <span>und Observability</span>
+
+<img class="band" src="assets/band-session.svg" alt="">
+
+---
+
+[en-source]: #8e79edb888eaf537
+
+<!-- _class: content core -->
+
+# Heute bemerkt ReefNet den Ausfall bei Lagoon, bevor ein Nutzer ihn meldet.
 
 Am Anfang steht die Frage aus Kundensicht: Lädt die Seite, bevor die Anfrage in einen Timeout läuft?
 
@@ -2032,6 +2202,45 @@ Am Anfang steht die Frage aus Kundensicht: Lädt die Seite, bevor die Anfrage in
 3. Schätzt anhand einer Beispielregel ab, wie lange ein Ausfall dauern muss, damit der Alarm auslöst.
 
 Die Werte stammen aus ReefNet, sofern nichts anderes angegeben ist.
+
+---
+
+[en-source]: #293379dd2b2b5f0c
+
+<!-- _class: content core -->
+
+# Jedes Monitoring-Signal durchläuft dieselbe Kette.
+
+| Stufe | Frage | Heute |
+|---|---|---|
+| Messen | Was wird beobachtet? | Messpunkte, Zähler, Logs und Flows |
+| Sammeln | Wie kommt es zum Collector? | SNMP, gNMI, Syslog und IPFIX |
+| Speichern | Wo liegt die Zeitreihe? | Prometheus |
+| Abfragen | Was zeigt sie? | PromQL und Dashboards |
+| Alarmieren | Wer muss es wissen? | Regeln und Alarmrouting |
+| Reagieren | Was tun wir? | Störungsbericht und RFO |
+
+Fällt eine Stufe aus, sieht das aus wie Stille. Deshalb brauchen veraltete Daten einen eigenen Alarm.
+
+---
+
+[en-source]: #52195113c112195b
+
+<!-- _class: content core -->
+
+# Welche Messung beantwortet welche Frage?
+
+| Signal | Frage | Beispiel |
+|---|---|---|
+| Metrik | Wie viel oder wie schnell? | SNMP, gNMI |
+| Ereignis oder Log | Was hat sich geändert? | Syslog, SNMP-Trap |
+| Flow oder Paketstichprobe | Welcher Verkehr? | NetFlow, IPFIX, sFlow |
+| Paketmitschnitt | Was wurde übertragen? | Portspiegelung, tcpdump |
+| Aktive Prüfung | Gelingt dieser Austausch? | ICMP, TCP, HTTP, DNS |
+
+Eine aktive Prüfung sendet Testverkehr. Passive Messung beobachtet vorhandenen Verkehr. Ohne HTTP-Anfrage liefert ein ruhiger Link auch keine HTTP-Stichprobe.
+
+<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc7799.html">RFC 7799, active and passive measurement</a> | <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE, Monitoring Distributed Systems</a></div>
 
 ---
 
@@ -2053,46 +2262,24 @@ In ReefNet hilft USE beim Blick auf einen stark belasteten Link. RED zeigt, wie 
 
 ---
 
-[en-source]: #52195113c112195b
-
-<!-- _class: content core -->
-
-# Welche Messung beantwortet welche Frage?
-
-| Signal | Frage | Beispiel |
-|---|---|---|
-| Metrik | Wie viel oder wie schnell? | SNMP, gNMI |
-| Ereignis oder Log | Was hat sich geändert? | Syslog, SNMP-Trap |
-| Flow oder Paketstichprobe | Welcher Verkehr? | NetFlow, IPFIX, sFlow |
-| Paketmitschnitt | Was wurde übertragen? | Portspiegelung, tcpdump |
-| Aktive Probe | Gelingt dieser Austausch? | ICMP, TCP, HTTP, DNS |
-
-Eine aktive Probe sendet Testverkehr. Passive Messung beobachtet vorhandenen Verkehr. Ohne HTTP-Anfrage liefert ein ruhiger Link auch keine HTTP-Stichprobe.
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc7799.html">RFC 7799, active and passive measurement</a> | <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE, Monitoring Distributed Systems</a></div>
-
----
-
-[en-source]: #13040eab2d417784
+[en-source]: #1af0e0200791884a
 
 <!-- _class: content core -->
 
 # Anforderungen an das Monitoring müssen messbar sein.
 
 
-Der Dienst von Ocean Research aus Sicht von Lagoon:
+ReefNets Anforderungen an den Dienst von Ocean Research, gemessen von Lagoon aus:
 
 | Anforderung | Begründung |
 |---|---|
-| Ausfälle ab **5 s** erkennen | Kurze Link- und BGP-Störungen treffen den Kunden |
+| Jeden Ausfall ab **5 s** erkennen | Kurze Link- und BGP-Störungen treffen den Kunden |
 | Höchstens **20 HTTP-Anfragen/s** | Der Test selbst darf den Dienst nicht überlasten |
-| Veraltete Daten binnen **10 s als unbekannt** markieren | Ein stummer Collector darf nicht als gesund erscheinen |
-
-<div class="synthetic-label">Synthetisches Beispiel.</div>
+| Veraltete Daten binnen **10 s als unbekannt** markieren | Ein stummer Collector darf nicht als funktionsfähig erscheinen |
 
 ---
 
-[en-source]: #3f3c67106e4990dc
+[en-source]: #43cafb545bb61aaa
 
 <!-- _class: content core -->
 
@@ -2100,17 +2287,19 @@ Der Dienst von Ocean Research aus Sicht von Lagoon:
 
 ![width:1000px](assets/de/traceroute-rtt.svg)
 
-Die Round-Trip Time (RTT) umfasst beide Wege und die Verarbeitung am Endpunkt. Traceroute-Antworten können andere Wege oder Prioritäten haben. Ein langsamer Zwischenhop belegt keine langsame Weiterleitung.
+- Die Round-Trip Time (RTT) umfasst beide Wege und die Verarbeitung am Endpunkt.
+- Traceroute-Antworten können andere Wege oder Prioritäten haben.
+- Ein langsamer Zwischenhop belegt keine langsame Weiterleitung.
 
 <div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc2681.html">RFC 2681, round-trip delay</a> | <a href="https://paris-traceroute.net/">Paris Traceroute paper</a></div>
 
 ---
 
-[en-source]: #2f2fcf2077e21d8e
+[en-source]: #e7990f695d8518d4
 
 <!-- _class: content core -->
 
-# Was belegt eine grüne Probe?
+# Was belegt eine erfolgreiche Prüfung?
 
 | Prüfung | Bedeutung eines Erfolgs |
 |---|---|
@@ -2120,7 +2309,7 @@ Die Round-Trip Time (RTT) umfasst beide Wege und die Verarbeitung am Endpunkt. T
 | HTTP-Anfrage | Der Webserver von Ocean Research hat mit 2xx geantwortet. |
 | Traceroute | Die antwortenden Hops zeigen einen Teil des Pfads. |
 
-Die Probes prüfen ICMP, DNS und HTTP. HTTP nutzt eine feste IP und kann bei DNS-Ausfall funktionieren. TCP Connect und Traceroute sind separate Diagnosen.
+Die Messpunkte prüfen ICMP, DNS und HTTP. HTTP nutzt eine feste IP und kann bei DNS-Ausfall funktionieren. TCP Connect und Traceroute sind separate Diagnosen.
 
 <div class="sources"><a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE, Monitoring Distributed Systems</a></div>
 
@@ -2130,7 +2319,7 @@ Die Probes prüfen ICMP, DNS und HTTP. HTTP nutzt eine feste IP und kann bei DNS
 
 <!-- _class: content core -->
 
-# Wann zählt die Probe einen Ping als Erfolg?
+# Wann zählt der Messpunkt einen Ping als Erfolg?
 
 ```text
 Quelle:        probe01.bob1.lagoontransit.test
@@ -2151,18 +2340,33 @@ Erfolg:        ping erhält eine Echo-Antwort
 
 **2 Quellen × 2 IP-Familien × 3 Prüftypen = 12 Prüfungen pro Runde**
 
-Jede Probe startet sechs Prüfungen parallel. Nach der letzten Antwort wartet sie eine Sekunde.
+Jeder Messpunkt startet sechs Prüfungen parallel. Nach der letzten Antwort wartet er eine Sekunde.
 
 | Verlauf einer Runde | Auswirkung |
 |---|---|
 | Alle Antworten kommen schnell | Zusammen etwa vier HTTP-Anfragen/s |
-| Eine Prüfung läuft nach 1 s in den Timeout | Die Runde dieser Probe dauert etwa 2 s plus Overhead |
+| Eine Prüfung läuft nach 1 s in den Timeout | Die Runde dieses Messpunkts dauert etwa 2 s plus Overhead |
 
 Prüft anhand der Zeitstempel, ob die Ergebnisse höchstens 10 s alt sind.
 
 ---
 
-[en-source]: #99ce545eac331f1f
+[en-source]: #785b77107c49a2cd
+
+<!-- _class: content core bridge -->
+
+# Ein Messpunkt zeigt, dass Lagoon ausfällt; Zähler und Logs des Routers zeigen, warum.
+
+Messpunkte prüfen von außen. Zähler, Logs und Flows kommen von innen.
+
+1. SNMP: Zähler
+2. Syslog: Ereignisse
+3. sFlow: Verkehr
+4. gNMI: Streams
+
+---
+
+[en-source]: #ebf63b613ded7e6f
 
 <!-- _class: content core -->
 
@@ -2173,7 +2377,11 @@ Prüft anhand der Zeitstempel, ob die Ergebnisse höchstens 10 s alt sind.
 | Manager an Agent | Get, GetNext, GetBulk, Set | UDP 161 |
 | Agent an Manager | Trap, Inform | UDP 162 |
 
-Beim Simple Network Management Protocol (SNMP) liest GetBulk mehrere Objekte zugleich. Traps bleiben unbestätigt. Informs erlauben Bestätigung und Wiederholung. SNMPv2c sendet den Community-String im Klartext. SNMPv3 unterstützt Authentifizierung und Verschlüsselung.
+Simple Network Management Protocol (SNMP):
+
+- GetBulk liest mehrere Objekte zugleich.
+- Trap: unbestätigt. Inform: Bestätigung und Wiederholung.
+- SNMPv2c: Community-String im Klartext. SNMPv3: Authentifizierung und Verschlüsselung.
 
 <div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc3411.html">SNMP: RFC 3411</a> | <a href="https://www.rfc-editor.org/rfc/rfc3416.html">Operations: RFC 3416</a> | <a href="https://www.youtube.com/watch?v=nndJXD1mYoM">Teltonika: SNMP agents and managers</a></div>
 
@@ -2200,7 +2408,7 @@ Die letzte Zahl wählt die Zeile: `ifHCInOctets.3` gehört zur Schnittstelle mit
 
 ---
 
-[en-source]: #0e2a43dbc0a49c5a
+[en-source]: #f311914021d63559
 
 <!-- _class: content core -->
 
@@ -2217,7 +2425,9 @@ Die letzte Zahl wählt die Zeile: `ifHCInOctets.3` gehört zur Schnittstelle mit
 
 Beendet den Durchlauf, wenn die Antwort die Spalte `ifName` verlässt.
 
-<div class="sources">Quellen: <a href="https://www.rfc-editor.org/rfc/rfc3416.html#section-4.2.2">RFC 3416, §§4.2.2–4.2.3</a>, <a href="https://www.rfc-editor.org/rfc/rfc2863.html">RFC 2863, IF-MIB</a>. Schnittstellentabelle als Beispiel.</div>
+<div class="sources">Quellen: <a href="https://www.rfc-editor.org/rfc/rfc3416.html#section-4.2.2">RFC 3416, §§4.2.2–4.2.3</a>, <a href="https://www.rfc-editor.org/rfc/rfc2863.html">RFC 2863, IF-MIB</a>.</div>
+
+<div class="synthetic-label">Synthetisches Beispiel.</div>
 
 ---
 
@@ -2256,11 +2466,11 @@ Verfolgt eine Schnittstelle vom Gerät bis zum Graphen und Alarm. Kennzeichnet e
 
 ---
 
-[en-source]: #3b4c122157c403d7
+[en-source]: #c519a777df799d9a
 
 <!-- _class: content core -->
 
-# Syslog kodiert Herkunft und Schwere eines Ereignisses.
+# Wann ist die OSPF-Nachbarschaft auf edge01 ausgefallen?
 
 
 RFC-5424-Format am Beispiel einer gekürzten Link-Störungsmeldung:
@@ -2282,11 +2492,11 @@ Stufen: 0 emerg, 1 alert, 2 crit, 3 err, **4 warning**, 5 notice, 6 info, 7 debu
 
 ---
 
-[en-source]: #6f2fd678f142bc40
+[en-source]: #ad82d455abf6d180
 
 <!-- _class: content core -->
 
-# Routerlogs unterscheiden mehrere Ereignistypen.
+# Syslog über UDP kann genau das Ereignis verlieren, das ihr braucht.
 
 | Typ | Beispiel |
 |---|---|
@@ -2302,30 +2512,11 @@ BOB1: SR Linux → **UDP** 1514 → Alloy → Loki → Grafana. Geht das Datagra
 
 ---
 
-[en-source]: #bd1bc10326e7dc84
+[en-source]: #efda1312d9778a04
 
 <!-- _class: content core -->
 
-# Ein IPFIX-Template beschreibt die Felder eines Flow-Datensatzes.
-
-| Feld | Was der Collector erfährt |
-|---|---|
-| Flow-Schlüssel | Adressen, Ports und Protokoll identifizieren den Austausch |
-| Zähler | Anzahl Pakete und Byte |
-| Uhrzeit | Zeitstempel des ersten und letzten Pakets |
-| Kontext | Eingangsschnittstelle und AS-Nummern |
-
-IP Flow Information Export (IPFIX) beschreibt die Felder per Template. Ein Inactive Timeout schließt ruhende Flows, ein Active Timeout meldet laufende. Beides verzögert den Bericht. BOB1 hat keinen IPFIX-Exporter.
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc7011.html">IPFIX: RFC 7011</a></div>
-
----
-
-[en-source]: #2befb0ea0e989400
-
-<!-- _class: content core -->
-
-# Was kommt beim Flow-Collector an?
+# Welcher Verkehr füllt den Lagoon-Link?
 
 | Protokoll | Datenformat | Erfassung |
 |---|---|---|
@@ -2341,7 +2532,7 @@ IPFIX kann einen ganzen Flow zusammenfassen. sFlow liefert ausgewählte Pakethea
 
 ---
 
-[en-source]: #63a59f6bd927a1a1
+[en-source]: #075ec36ca7c0731a
 
 <!-- _class: content core -->
 
@@ -2360,15 +2551,13 @@ Die Tabelle gilt für Paketanzahlen. Datenmengen und Laufzeiten brauchen eine ei
 
 <div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc3176.html">RFC 3176, sFlow</a> | <a href="https://www.rfc-editor.org/rfc/rfc3176">RFC 3176: random packet sampling</a></div>
 
-<div class="synthetic-label">Synthetisches Beispiel.</div>
-
 ---
 
-[en-source]: #c664aa42cfe0791c
+[en-source]: #7fdbafc43d4829b8
 
 <!-- _class: content core -->
 
-# Wie liefern SNMP und gNMI ihre Messwerte?
+# BOB1 streamt gNMI alle 1–2 s, statt SNMP abzufragen.
 
 | | SNMP | gNMI |
 |---|---|---|
@@ -2376,7 +2565,6 @@ Die Tabelle gilt für Paketanzahlen. Datenmengen und Laufzeiten brauchen eine ei
 | Schnittstelle | `ifIndex`, nach Neustart ggf. neu | Schnittstellenname |
 | Übermittlung | Abfragen und Benachrichtigungen | Get und Subscribe |
 | Ereignisse | Trap, Inform | ON_CHANGE-Subscription |
-| Ursprung | IETF, 1988 | OpenConfig, federführend Google |
 | BOB1 | Nicht eingerichtet | gNMIc, alle 1–2 s |
 
 SNMP-Polling und Streaming-Telemetrie können parallel laufen.
@@ -2385,7 +2573,7 @@ SNMP-Polling und Streaming-Telemetrie können parallel laufen.
 
 ---
 
-[en-source]: #36b5a2ee1a0019ff
+[en-source]: #dbb723a3c74ead2d
 
 <!-- _class: content core -->
 
@@ -2393,7 +2581,9 @@ SNMP-Polling und Streaming-Telemetrie können parallel laufen.
 
 ![width:1000px](assets/de/gnmi-reconnect-gap.svg)
 
-Nach der Verbindungspause sehen wir den aktuellen Zustand. Welche Änderungen dazwischen lagen, bleibt offen. Jedes Update nennt Gerät, Pfad, Zeit und Änderung. ReefNet erfasst Ports jede Sekunde, BGP und OSPF alle zwei Sekunden.
+- Jedes Update nennt Gerät, Pfad, Zeit und Änderung.
+- Nach der Pause sehen wir den aktuellen Zustand; Änderungen dazwischen können fehlen.
+- ReefNet erfasst Ports jede Sekunde, BGP und OSPF alle zwei Sekunden.
 
 <div class="sources"><a href="https://github.com/openconfig/reference/blob/master/rpc/gnmi/gnmi-specification.md">OpenConfig, gNMI specification</a></div>
 
@@ -2408,7 +2598,7 @@ Nach der Verbindungspause sehen wir den aktuellen Zustand. Welche Änderungen da
 
 ![width:1040px](assets/de/gnmi-subscription-modes.svg)
 
-Für Verkehrsraten liest STREAM mit SAMPLE regelmäßig den Bytezähler. Für kurze Linkwechsel eignet sich ON_CHANGE, sofern der Router es unterstützt.
+Für Verkehrsraten liest STREAM mit SAMPLE regelmäßig den Bytezähler. Für kurze Linkausfälle (Flaps) eignet sich ON_CHANGE, sofern der Router es unterstützt.
 
 <div class="sources"><a href="https://github.com/openconfig/reference/blob/master/rpc/gnmi/gnmi-specification.md">OpenConfig, gNMI specification</a> | <a href="https://github.com/openconfig/reference/blob/master/rpc/gnmi/gnmi-specification.md#35-subscribing-to-telemetry-updates">gNMI Subscribe specification</a></div>
 
@@ -2436,11 +2626,11 @@ gnmic subscribe --path &quot;$IF&quot; --stream-mode sample --sample-interval 5s
 
 ---
 
-[en-source]: #f4fcc6eb74db0499
+[en-source]: #a8f93ed45d359742
 
 <!-- _class: content core -->
 
-# Null, fehlend und gelöscht bedeuten Verschiedenes.
+# Behandelt eine fehlende Messung als unbekannt, nie als null.
 
 ![width:1040px](assets/de/zero-missing-deleted.svg)
 
@@ -2450,7 +2640,22 @@ Null ist ein Messwert. Fehlt die Messung, ist der Zustand unbekannt. Eine Lösch
 
 ---
 
-[en-source]: #b7c9e1170b6e641e
+[en-source]: #c9bfb556d3a25069
+
+<!-- _class: content core bridge -->
+
+# Wo liegen die Daten, und wie stellen wir ihnen Fragen?
+
+Prometheus speichert die Werte, PromQL und Dashboards fragen sie ab.
+
+1. Prometheus speichert Zeitreihen
+2. PromQL berechnet Raten
+3. Dashboards beantworten Fragen
+4. Perzentile zeigen lange Wartezeiten
+
+---
+
+[en-source]: #cdce392687421fcc
 
 <!-- _class: content core -->
 
@@ -2458,7 +2663,7 @@ Null ist ein Messwert. Fehlt die Messung, ist der Zustand unbekannt. Eine Lösch
 
 ![width:1000px](assets/de/reefnet-telemetry.svg)
 
-Prometheus sammelt Metriken, Loki speichert Logs, Grafana zeigt beides. Prometheus entstand 2012 bei SoundCloud. Mit PromQL unter `http://localhost:9090` könnt ihr die Daten hinter einem Panel untersuchen.
+Prometheus sammelt Metriken, Loki speichert Logs, Grafana zeigt beides. Mit PromQL unter `http://localhost:9090` könnt ihr die Daten hinter einem Panel untersuchen.
 
 <div class="sources"><a href="https://prometheus.io/docs/concepts/data_model/">Prometheus, data model</a> | <a href="https://prometheus.io/docs/introduction/overview/">Prometheus overview</a></div>
 
@@ -2481,21 +2686,21 @@ Prometheus sammelt Metriken, Loki speichert Logs, Grafana zeigt beides. Promethe
 reefnet_probe_success{source="probe01…",probe="icmp",af="ipv4",…} 1
 ```
 
-Die Zeile bedeutet: Der IPv4-ICMP-Test dieser Probe war erfolgreich (1). Die Labels identifizieren den Test. Prometheus ergänzt den Abfragezeitpunkt.
+Die Zeile bedeutet: Der IPv4-ICMP-Test dieses Messpunkts war erfolgreich (1). Die Labels identifizieren den Test. Prometheus ergänzt den Abfragezeitpunkt.
 
 <div class="sources"><a href="https://prometheus.io/docs/concepts/data_model/">Prometheus, data model</a> | <a href="https://prometheus.io/docs/instrumenting/exposition_formats/">Prometheus: exposition format</a></div>
 
 ---
 
-[en-source]: #1b1d5d7fc8487c23
+[en-source]: #1bd41bd076fd9bc4
 
 <!-- _class: content core -->
 
-# Messzeit und Abfragezeit können auseinanderliegen.
+# Eine neue Abfrage kann eine alte Messung liefern.
 
 ![height:180px](assets/de/telemetry-timestamps.svg)
 
-Eine neue Abfrage kann eine alte Beobachtung liefern. Der Exporter speichert den Start jeder Prüfrunde. Diese Abfrage liefert ihr Alter in Sekunden:
+Der Exporter speichert den Start jeder Prüfrunde. Diese Abfrage liefert ihr Alter in Sekunden:
 
 ```promql
 time() - reefnet_probe_last_run_timestamp_seconds
@@ -2505,7 +2710,7 @@ time() - reefnet_probe_last_run_timestamp_seconds
 
 ---
 
-[en-source]: #acb12272d0a257fc
+[en-source]: #4ce8daeed074743e
 
 <!-- _class: content core -->
 
@@ -2520,13 +2725,11 @@ reefnet_interface_in_bps{source="edge01.bob1.reefnet.test",
 
 Die Abfrage wählt den eingehenden Verkehr am Lagoon-Port von Edge 01 und rechnet bit/s in Mbit/s um.
 
-<div class="synthetic-label">Synthetisches Beispiel.</div>
-
 <div class="sources"><a href="https://prometheus.io/docs/concepts/data_model/">Prometheus, data model</a></div>
 
 ---
 
-[en-source]: #097828e1b700c4b1
+[en-source]: #406a0d73cf00216b
 
 <!-- _class: content core -->
 
@@ -2534,13 +2737,14 @@ Die Abfrage wählt den eingehenden Verkehr am Lagoon-Port von Edge 01 und rechne
 
 ![width:1040px](assets/de/counter-gauge.svg)
 
-Ein Counter zählt Ereignisse oder Byte und kann zurückgesetzt werden. Ein Gauge darf steigen und fallen, etwa bei der DNS-Laufzeit. Raten folgen aus Zählerdifferenzen. Ein Gauge beschreibt den Wert zum Messzeitpunkt.
+- Counter: zählt Ereignisse oder Byte, kann zurückgesetzt werden. Raten aus Zählerdifferenzen.
+- Gauge: steigt und fällt, etwa die DNS-Laufzeit. Gilt zum Messzeitpunkt.
 
 <div class="sources"><a href="https://prometheus.io/docs/prometheus/latest/querying/functions/#rate">Prometheus, rate()</a> | <a href="https://prometheus.io/docs/concepts/data_model/">Prometheus, data model</a></div>
 
 ---
 
-[en-source]: #438c651dde794344
+[en-source]: #b1dfc4e45b961696
 
 <!-- _class: content core -->
 
@@ -2556,7 +2760,7 @@ target="data.oceanresearch.test"
 request_id="a-new-value-for-every-run"
 ```
 
-Was passiert mit der Zahl der Zeitreihen, wenn wir das Label `request_id` ergänzen? Wohin gehört die Kennung?
+Was passiert mit der Zahl der Zeitreihen (Kardinalität), wenn wir das Label `request_id` ergänzen? Wohin gehört die Kennung?
 
 <div class="sources"><a href="https://prometheus.io/docs/concepts/data_model/">Prometheus, data model</a> | <a href="https://prometheus.io/docs/practices/naming/#labels">Prometheus: metric labels</a></div>
 
@@ -2570,7 +2774,7 @@ Was passiert mit der Zahl der Zeitreihen, wenn wir das Label `request_id` ergän
 
 Jede neue Request-ID erzeugt eine eigene Zeitreihe.
 
-Wählt Labels mit begrenzter Wertemenge, etwa Quelle, Probe oder IP-Version. Einzelne Request-IDs gehören in Logs oder Traces.
+Wählt Labels mit begrenzter Wertemenge, etwa Quelle, Prüftyp oder IP-Version. Einzelne Request-IDs gehören in Logs oder Traces.
 
 
 
@@ -2614,7 +2818,7 @@ BOB1: `reefnet_interface_in_bps = rate(reefnet_interface_in_octets_total[10s]) *
 
 ---
 
-[en-source]: #1d324591c476ccb3
+[en-source]: #4bdf2a3a84f8701c
 
 <!-- _class: content core -->
 
@@ -2623,14 +2827,11 @@ BOB1: `reefnet_interface_in_bps = rate(reefnet_interface_in_octets_total[10s]) *
 
 `in-octets` auf `edge01.bob1.reefnet.test`, Schnittstelle `ethernet-1/3`:
 
-| Uhrzeit | Bytezähler | Rate seit der letzten Messung |
-|---|---:|---|
-| 10:00:00 | 1.000.000 | |
-| 10:00:10 | 32.250.000 | 8 × 31.250.000 / 10 s = **25 Mbit/s** |
-| 10:00:20 | 20.000 | Reset: einfache Differenz unbrauchbar |
-| 10:00:32 | 37.520.000 | 8 × 37.500.000 / 12 s = **25 Mbit/s** |
+![height:200px](assets/de/counter-reset.svg)
 
-25 Mbit/s entsprechen **50 %** der Lagoon-Anbindung. Prometheus berücksichtigt Zähler-Resets in `rate()`.
+$$\frac{8 \times 31{,}25\ \mathrm{MB}}{10\ \mathrm{s}}=\frac{8 \times 37{,}5\ \mathrm{MB}}{12\ \mathrm{s}}=25\ \mathrm{Mbit/s} \qquad \text{über den Reset: } \frac{8 \times (0{,}02-32{,}25)\ \mathrm{MB}}{10\ \mathrm{s}}=-25{,}8\ \mathrm{Mbit/s}$$
+
+25 Mbit/s sind **50 %** der Lagoon-Anbindung. Prometheus berücksichtigt Resets in `rate()`.
 
 <div class="sources"><a href="https://prometheus.io/docs/prometheus/latest/querying/functions/#rate">Prometheus, rate()</a> | <a href="https://prometheus.io/docs/concepts/data_model/">Prometheus, data model</a></div>
 
@@ -2650,11 +2851,11 @@ Fünf dieser 100 synthetischen Prüfungen dauerten 500 ms. Was sagt der **Mittel
 
 ---
 
-[en-source]: #5789d7baeb9f4a0b
+[en-source]: #fa146221303e6f0e
 
 <!-- _class: content core -->
 
-# Der Mittelwert verdeckt eine kleine Gruppe langer Wartezeiten.
+# Der Mittelwert verdeckt die langen Wartezeiten.
 
 Synthetische Messreihe: 95 DNS-Anfragen dauern 20 ms, fünf dauern 500 ms.
 
@@ -2664,6 +2865,7 @@ $$\frac{95\times20+5\times500}{100}=44\ \mathrm{ms}$$
 |---|---|
 | Median | 20 ms in der Mitte der sortierten Werte |
 | p95 | 20 ms an Rang 95 (Nearest Rank) |
+| p99 | Der 99. sortierte Wert ist 500 ms: die langen Wartezeiten werden sichtbar |
 | Histogramm | Zwei Gruppen, darunter die fünf langen Wartezeiten |
 
 ReefNets `quantile_over_time()` nutzt abgefragte Gauges. Wird der Wert einer langsamen Prüfrunde mehrfach abgefragt, zählt er mehrfach.
@@ -2673,7 +2875,7 @@ ReefNets `quantile_over_time()` nutzt abgefragte Gauges. Wird der Wert einer lan
 
 ---
 
-[en-source]: #9b15ec7e8c1a22dc
+[en-source]: #adb8a78777c2ec0c
 
 <!-- _class: content core -->
 
@@ -2681,7 +2883,9 @@ ReefNets `quantile_over_time()` nutzt abgefragte Gauges. Wird der Wert einer lan
 
 ![width:1000px](assets/de/sampling-phase.svg)
 
-Ein Ausfall von 4 s passt zwischen zwei 10-s-Messpunkte. Verschiebt ihn in der Grafik: Nur eine Prüfung innerhalb der Störung schlägt fehl. Kürzere Abstände verbessern die Erkennung.
+- Ein Ausfall von 6&nbsp;s passt zwischen zwei Messungen im Abstand von 10&nbsp;s.
+- Verschiebt ihn in der Grafik: Nur eine Prüfung innerhalb der Störung schlägt fehl.
+- Kürzere Abstände verbessern die Erkennung.
 
 <div class="sources"><a href="https://prometheus.io/docs/concepts/data_model/">Prometheus, data model</a></div>
 
@@ -2710,11 +2914,11 @@ In beiden Fällen fließen zwischen zwei Messungen gleich viele Byte. Beim kurze
 
 # Warum liegt das gemeinsame p95 bei nur 20 ms?
 
-| DNS-Probe | Abfragen | In 20 ms | In 500 ms | p95 |
+| DNS-Messpunkt | Abfragen | In 20 ms | In 500 ms | p95 |
 |---|---:|---:|---:|---:|
 | Lagoon | 100 | 94 | 6 | 500 ms |
 | Pacific | 100 | 100 | 0 | 20 ms |
-| Beide Probes | 200 | 194 | 6 | **20 ms** |
+| Beide Messpunkte | 200 | 194 | 6 | **20 ms** |
 
 194 von 200 Abfragen dauern 20 ms. Das sind bereits 97 %. Wer die beiden p95-Werte mittelt, käme auf 260 ms.
 
@@ -2726,36 +2930,13 @@ In Prometheus lassen sich bei gleichen Bucket-Grenzen die Häufigkeiten addieren
 
 ---
 
-[en-source]: #37bdfb609874e92c
-
-<!-- _class: content core -->
-
-# Liefern alle Collectors aktuelle Daten?
-
-| Komponente | Prüfung in ReefNet |
-|---|---|
-| Scrape-Targets | 8 erwartet: gNMIc, 2 Probes und 5 Queue-Exporter |
-| Probe-Messwerte | Telemetry Health: ältester Probe-Messwert |
-| Routerquellen | Telemetry Health: 5 Quellen erwartet |
-| Queues an begrenzten Links | Telemetry Health: Queue-Erfassung |
-
-```promql
-up{job=~"gnmic|reefnet-service-probes|reefnet-qdisc"}
-```
-
-Ein Exporter kann Abfragen beantworten, obwohl sein jüngstes Probe-Ergebnis veraltet.
-
-<div class="sources"><a href="https://prometheus.io/docs/concepts/data_model/">Prometheus, data model</a> | <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE, Monitoring Distributed Systems</a></div>
-
----
-
 [en-source]: #096a86cdac982d81
 
 <!-- _class: content core -->
 
 # Was bremst einen zu schnellen Telemetriesender?
 
-Bei **Backpressure** bremst der Empfänger den Sender. Andere Systeme puffern, bündeln oder verwerfen Updates.
+Bei **Gegendruck** (Backpressure) bremst der Empfänger den Sender. Andere Systeme puffern, bündeln oder verwerfen Updates.
 
 | Verhalten | Auswirkung | Beispiel aus BOB1 |
 |---|---|---|
@@ -2789,7 +2970,7 @@ Hier ist die Schnittstelle absichtlich abgeschaltet. Ist sie administrativ aktiv
 
 ---
 
-[en-source]: #464430b7365599cd
+[en-source]: #9c331829f1d590ca
 
 <!-- _class: content core -->
 
@@ -2797,9 +2978,10 @@ Hier ist die Schnittstelle absichtlich abgeschaltet. Ist sie administrativ aktiv
 
 ![width:1000px](assets/de/capacity-bottleneck.svg)
 
-Bei 60 Mbit/s passt ein Sechstel der Last nicht mehr auf den 50-Mbit/s-Link, noch ohne Overhead. Sobald die Warteschlange voll ist, gehen Pakete verloren.
+Lagoon-Link: 50&nbsp;Mbit/s, höchstens 10.000 Pakete/s. Erst vorhersagen, dann messen:
 
-Bei 75 Mbit/s und 1.200 Byte je Datagramm kommen rund 7.800 Pakete/s an. Der Link ist also vor dem Limit von 10.000 Paketen/s ausgelastet.
+- Welche Grenze erreicht ihr zuerst bei 60&nbsp;Mbit/s?
+- Und bei 75&nbsp;Mbit/s mit Datagrammen von 1.200 Byte?
 
 ---
 
@@ -2844,25 +3026,42 @@ Vergleicht neue Discards mit dem Verlust am Empfänger. Senkt in WSL die Last mi
 
 ---
 
-[en-source]: #9691c1f1a104c85b
+[en-source]: #e3560514d26e2b34
+
+<!-- _class: content core bridge -->
+
+# Weckt jemanden nur, wenn der Dienst 5&nbsp;s oder länger ausgefallen ist.
+
+Ungewöhnliche Werte, bei denen der Dienst weiterläuft, gehören aufs Dashboard.
+
+1. Alarm bei gescheiterter Prüfung
+2. Alarm weiterleiten
+3. Erkennungszeit messen
+4. Fehlerbudget einteilen
+
+---
+
+[en-source]: #7b0aff2c54af0aec
 
 <!-- _class: content core -->
 
-# Eine Auffälligkeit im Messwert und ein Dienstausfall sind verschiedene Ereignisse.
+# Alarmiert, wenn HTTP-Prüfungen scheitern; Anomaliewerte dienen der Diagnose.
 
 | Detektor | Wann löst er aus? |
 |---|---|
 | Fester Schwellwert | Ein Wert überschreitet eine Dienst- oder Kapazitätsgrenze |
 | Statistische Regelkarte | Eine laufende Schätzung verlässt die Grenzen der üblichen Streuung |
-| Gelernter Anomaliewert | Eine Merkmalskombination ist gegenüber den Trainingsdaten ungewöhnlich |
+| Gelernter Anomaliewert | Merkmalskombination ungewöhnlich gegenüber Trainingsdaten |
 
-Ein Backup kann auffallen, obwohl HTTP funktioniert. Eine fehlgeschlagene Probe kann auch auf einem ruhigen Link einen Ausfall zeigen. BGP-Ereignisse und Discards helfen bei der Diagnose.
+- Ein Backup kann auffallen, obwohl HTTP funktioniert.
+- Eine gescheiterte HTTP-Prüfung kann auch auf ruhigem Link einen Ausfall zeigen.
+- BGP-Ereignisse und Discards helfen bei der Diagnose.
 
 <div class="sources"><a href="https://sre.google/sre-book/monitoring-distributed-systems/">SRE book: monitoring</a> | <a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc324.htm">NIST, EWMA control charts</a> | <a href="https://scikit-learn.org/stable/modules/outlier_detection.html">Novelty and outlier detection</a></div>
 
 ---
 
-[en-source]: #1ceee475fe4b99fa
+[en-source]: #32d1bd08f570a07d
 
 <!-- _class: content core -->
 
@@ -2870,17 +3069,21 @@ Ein Backup kann auffallen, obwohl HTTP funktioniert. Eine fehlgeschlagene Probe 
 
 ![width:1000px](assets/de/alert-path.svg)
 
-**Grouping** bündelt Alarme. **Inhibition** unterdrückt Folgealarme, die ein anderer Alarm erklärt. Ein **Silence** schaltet geplante Ereignisse stumm. In ReefNet ist kein Alertmanager für Benachrichtigungen eingerichtet.
+- **Grouping** bündelt Alarme.
+- **Inhibition** unterdrückt Folgealarme, die ein anderer Alarm erklärt.
+- Ein **Silence** schaltet geplante Ereignisse stumm.
+
+In ReefNet ist kein Alertmanager für Benachrichtigungen eingerichtet.
 
 <div class="sources"><a href="https://prometheus.io/docs/alerting/latest/overview/">Prometheus, Alertmanager</a> | <a href="https://prometheus.io/docs/alerting/latest/alertmanager/">Alertmanager</a></div>
 
 ---
 
-[en-source]: #6891acae6e4b9387
+[en-source]: #f03913b41fbac10b
 
 <!-- _class: content core -->
 
-# Eine Regel für anhaltende Fehler kann kurze Ausfälle übersehen.
+# Eine Regel, die 30 s wartet, übersieht jeden kürzeren Ausfall.
 
 Beispielregel für die BOB1-Metrik, geprüft mit `promtool`:
 
@@ -2894,13 +3097,15 @@ Beispielregel für die BOB1-Metrik, geprüft mit `promtool`:
   for: 30s
 ```
 
-Die Regel prüft ICMP. Fehlen Ping-Antworten fünf Sekunden lang, kann die Störung vor dem Alarm enden. Für den Webdienst wählt ihr die HTTP-Probe.
+- Die Regel prüft ICMP; `for: 30s` hält den Alarm zurück, bis der Fehler 30 s anhält.
+- Fehlen Ping-Antworten fünf Sekunden lang, endet die Störung vor dem Alarm.
+- Für den Webdienst wählt ihr die HTTP-Prüfung.
 
 <div class="sources"><a href="https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/">Prometheus: alerting rules</a></div>
 
 ---
 
-[en-source]: #ba79ffd94afe365a
+[en-source]: #fc0001f3adcdd81a
 
 <!-- _class: content core -->
 
@@ -2916,9 +3121,7 @@ Die Regel prüft ICMP. Fehlen Ping-Antworten fünf Sekunden lang, kann die Stör
 
 Mit `for: 30s` dauert es etwa 34 s plus mögliche Verzögerungen. Für die Benachrichtigung kommen Routing und Zustellung hinzu. Das ist keine garantierte Obergrenze.
 
-<div class="synthetic-label">Synthetisches Beispiel.</div>
-
-<div class="sources"><a href="https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/">Prometheus: alerting rules</a></div>
+<div class="sources"><a href="https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/">Prometheus: alerting rules</a>. Zeiten aus den Einstellungen des ReefNet-Labs abgeleitet.</div>
 
 ---
 
@@ -2944,27 +3147,29 @@ up{job="reefnet-service-probes"} == 0
 
 ---
 
-[en-source]: #11afe1ac92785147
+[en-source]: #8fdcdc0de7083c8b
 
 <!-- _class: content core -->
 
-# Ein SLO legt das Fehlerbudget für einen Dienst fest.
+# Wie viele fehlgeschlagene Prüfungen verträgt der Dienst im Monat?
 
 Ein **Service Level Indicator (SLI)** misst das Dienstverhalten. Ein **Service Level Objective (SLO)** legt Ziel und Zeitfenster fest.
 
 $$SLI=\frac{\text{erfolgreiche gewertete Anfragen}}{\text{alle gewerteten Anfragen}}$$
 
-Für 10.000 abgeschlossene IPv4-Prüfungen von Lagoon mit einem synthetischen SLO von 99,9 %:
+Für 10.000 abgeschlossene IPv4-Prüfungen von Lagoon mit einem SLO von 99,9 %:
 
 $$10000(1-0.999)=10\text{ zulässige Fehler}$$
 
-Nach sechs Fehlern bleiben vier. Meldet fehlende Checks separat. ReefNets `avg_over_time(reefnet_probe_success[1h])` mittelt die abgefragten Testergebnisse.
+Nach sechs Fehlern bleiben vier. Meldet fehlende Prüfungen separat. ReefNets `avg_over_time(reefnet_probe_success[1h])` mittelt die abgefragten Testergebnisse.
 
 <div class="sources"><a href="https://sre.google/sre-book/service-level-objectives/">Google SRE, Service Level Objectives</a> | <a href="https://sre.google/workbook/implementing-slos/">Google SRE: implementing SLOs</a></div>
 
+<div class="synthetic-label">Synthetisches Beispiel.</div>
+
 ---
 
-[en-source]: #fe3191d390573718
+[en-source]: #e37aa6188af1d7c8
 
 <!-- _class: content core -->
 
@@ -2972,10 +3177,10 @@ Nach sechs Fehlern bleiben vier. Meldet fehlende Checks separat. ReefNets `avg_o
 
 Ein **Service Level Agreement (SLA)** vereinbart mit dem Kunden Leistung und Konsequenzen. Ein strengeres internes SLO schafft Spielraum vor der Vertragsgrenze.
 
-| | Ocean Research, Rechenbeispiel |
+| | Ocean Research, Beispiel |
 |---|---|
 | Dienst | `data.oceanresearch.test` über IPv4 und IPv6 |
-| Gemessen durch | ReefNet-Probes bei Lagoon und Pacific |
+| Gemessen durch | ReefNet-Messpunkte bei Lagoon und Pacific |
 | Verfügbarkeit | 99,9 % der gewerteten Zeit: rund 43 Minuten Ausfall in 30 Tagen ohne Ausnahmen |
 | Ausnahmen | Angekündigte Wartungsfenster |
 | Bei Verletzung | Gutschrift |
@@ -2984,82 +3189,69 @@ Ein **Service Level Agreement (SLA)** vereinbart mit dem Kunden Leistung und Kon
 
 ---
 
-[en-source]: #8d8619381d6bd394
+[en-source]: #80aa389c3450898b
 
 <!-- _class: content core -->
 
-# Die Burn Rate zeigt, wie schnell Fehler das Budget verbrauchen.
+# Wie schnell verbrauchen Fehler das Budget?
 
 
-**Burn Rate = beobachteter Fehleranteil / erlaubter Fehleranteil.** Bei 99,9 % SLO über 30 Tage sind 0,1 % Fehler erlaubt.
+Burn Rate = beobachteter Fehleranteil / erlaubter Fehleranteil. Bei 99,9 % SLO über 30 Tage sind 0,1 % Fehler erlaubt.
 
-| Zeitfenster | Burn Rate | Verbrauchtes Budget | Beispielmaßnahme |
+<div class="figure-explanation">
+
+![Verbrauchtes Fehlerbudget über 30 Tage für Burn Rates 1, 6 und 14,4](assets/de/burn-rate-budget.svg)
+
+<div>
+
+$$\text{Verbrauch}=\text{Burn Rate}\times\frac{\text{Fenster}}{30\ \text{d}}$$
+
+| Fenster | Burn | Verbrauch | Maßnahme |
 |---|---:|---:|---|
-| 1 Stunde | 14,4 | 2 % | Bereitschaft alarmieren |
-| 6 Stunden | 6 | 5 % | Bereitschaft alarmieren |
-| 3 Tage | 1 | 10 % | Ticket |
+| 1 h | 14,4 | 2 % | Alarm |
+| 6 h | 6 | 5 % | Alarm |
+| 3 d | 1 | 10 % | Ticket |
 
-Die Rechnung setzt gleichmäßiges Anfragevolumen voraus. Prüft in einem kürzeren Fenster, ob der schnelle Verbrauch anhält.
+Das gilt bei gleichmäßigem Volumen. Prüft vorher ein kürzeres Fenster.
+
+</div>
+</div>
 
 <div class="sources"><a href="https://sre.google/workbook/alerting-on-slos/">SRE workbook: alerting on SLOs</a></div>
 
-<div class="synthetic-label">Synthetisches Beispiel.</div>
+---
+
+[en-source]: #92d0ae320d3853e8
+
+<!-- _class: content core bridge -->
+
+# Was passiert, nachdem der Alarm ausgelöst hat?
+
+Jemand übernimmt, stellt den Dienst wieder her und hält fest, wann der Fehler erkannt wurde und wann der Dienst zurückkam.
+
+1. Zeit bis zur Erkennung
+2. Zeit bis zur Wiederherstellung
+3. Bericht: der RFO
 
 ---
 
-[en-source]: #5a7e72ec879e7840
+[en-source]: #69dcfbe7223bfa88
 
 <!-- _class: content core -->
 
-# Erkennung und Wiederherstellung messen verschiedene Abschnitte einer Störung.
+# Haltet Erkennungs- und Wiederherstellungszeit getrennt fest.
 
 ![width:1040px](assets/de/incident-intervals.svg)
 
-Beide Uhren starten mit dem Fehler. Erkennung endet beim ersten Signal, Wiederherstellung beim funktionierenden Dienst. Die Quittierung markiert die Übernahme. Frühere Erkennung allein garantiert keine schnellere Reparatur.
+- Beide Uhren starten mit dem Fehler.
+- Erkennung endet beim ersten Signal, Wiederherstellung beim funktionierenden Dienst.
+- Quittierung: jemand übernimmt den Fall.
 
 <div class="sources"><a href="https://sre.google/sre-book/service-level-objectives/">Google SRE, Service Level Objectives</a></div>
 
 ---
 
-[en-source]: #877458c318f3e820
-
-<!-- _class: content core -->
-
-# Wie reagiert ihr, wenn nur Lagoon über IPv4 ausfällt?
-
-
-Fünf Minuten zur Lagebesprechung während einer Änderung:
-
-| Messpunkt | HTTP über IPv4 | HTTP über IPv6 |
-|---|---|---|
-| Lagoon | Fehlschlag | Erfolg |
-| Pacific | Erfolg | Erfolg |
-
-Was prüft ihr zuerst? Wer übernimmt die Störung und wann rollt ihr zurück?
-
-<div class="synthetic-label">Synthetisches Beispiel.</div>
-
----
-
-[en-source]: #bc407ca5cbf7a29b
-
-<!-- _class: content research -->
-
-# Grenzt den fehlerhaften Pfad ein, bevor ihr das Netz ändert.
-
-| Beobachtung | Entscheidung im Betrieb |
-|---|---|
-| Lagoon IPv6 und beide Tests von Pacific gelingen | IPv4-Routenankündigung an Lagoon prüfen. |
-| Die Exportänderung hat die Route entfernt | Vorherige Policy-Zuordnung wiederherstellen, sofern der Änderungsplan den Rollback vorsieht. |
-| Die Route kehrt zurück | Erst nach erneuter Probeprüfung Entwarnung geben. |
-
-Die Einsatzleitung koordiniert Untersuchung und Kundeninformation.
-
-<div class="sources"><a href="https://sre.google/sre-book/managing-incidents/">Google SRE, Managing Incidents</a>. Musterlösung für ReefNet.</div>
-
----
-
-[en-source]: #8603500e261d06b2
+[en-source]: #2c71bde3f7c7702a
 
 <!-- _class: content core -->
 
@@ -3067,7 +3259,7 @@ Die Einsatzleitung koordiniert Untersuchung und Kundeninformation.
 
 | Anforderung | Test |
 |---|---|
-| Unterbrechungen von 5 s erkennen | Den HTTP-Ausfall zu verschiedenen Zeitpunkten zwischen zwei Messungen auslösen |
+| Jeden Ausfall ab 5&nbsp;s erkennen | Den HTTP-Ausfall zu verschiedenen Zeitpunkten zwischen zwei Messungen auslösen |
 | ≤ 20 Anfragen/s | Anfragen und Wiederholungen zählen |
 | Binnen 10 s unbekannt | Einmal den Exporter stoppen. Dann bei laufendem Exporter neue Messergebnisse aussetzen. |
 | Brauchbare Diagnose | Fehlende Route und Paketverluste vergleichen |
@@ -3084,7 +3276,7 @@ Im Operations-Lab fehlte Lagoon IPv4 die Route `198.51.100.0/24` wegen `BLOCK-CU
 
 | Bestandteil | Ergänzung aus dem Monitoring |
 |---|---|
-| Auswirkung | Dauer, Adressfamilie und Messpunkt der Probes |
+| Auswirkung | Dauer, Adressfamilie und betroffene Messpunkte |
 | Erkennung | Welches Signal zeigte die Störung zuerst und nach wie vielen Sekunden? |
 | Ursache | Was löste den Fehler aus und woran erkennt ihr das? |
 | Frühere Erkennung | Welcher Alarm hätte den Bereitschaftsdienst informiert? |
@@ -3102,7 +3294,7 @@ Arbeitet zu zweit. Stoppt das Lab anschließend mit `make traffic-stop; make dow
 | Bestandteil | Beispielbericht für Lagoon |
 |---|---|
 | Auswirkung | Nur der Dienstzugriff von Lagoon über IPv4 schlug fehl. |
-| Erkennung | Fehlgeschlagene Probe und Zeitstempel der Ereignisse heranziehen |
+| Erkennung | Fehlgeschlagene Prüfung und Zeitstempel der Ereignisse heranziehen |
 | Ursache | Die Export-Policy der Gruppe filterte das IPv4-Kundenpräfix |
 | Wiederherstellung | Policy-Zuordnung entfernt, Route wieder sichtbar, Dienstprüfungen erfolgreich |
 | Frühwarnung | Alarm auf Dienstausfall mit geprüfter Erkennungszeit |
@@ -3113,16 +3305,30 @@ Berichtet das erste beobachtete Signal und die Zeit bis zur Wiederherstellung. V
 
 ---
 
-[en-source]: #13215638f6ed1873
+[en-source]: #aea5be0f784a8cab
 
 <!-- _class: day research -->
-<!-- footer: "AI5049, Hochschule Fulda | Fr. 30. Okt. | Workshop 1: Forschungsfragen und Quellen" -->
+<!-- footer: "Fr. 30. Okt. | Workshop 1: Forschungsfragen und Quellen" -->
 
 ## <span>Workshop 1</span> <span>Fr. 30. Okt.</span>
 
-# Forschungsfragen <span class="nowrap">und Quellen</span>
+# <span>Forschungsfragen</span> <span>und Quellen</span>
 
-<img class="day-art" src="assets/workshop-paper.svg" alt="">
+<img class="band" src="assets/band-session.svg" alt="">
+
+---
+
+[en-source]: #2dc2be3c4d104803
+
+<!-- _class: content research bridge -->
+
+# Die Lab-Tage haben eine Frage hinterlassen, die kein Dashboard beantwortet.
+
+An Tag 3 fiel ein Ausfall von 6&nbsp;s zwischen zwei Messungen im Abstand von 10&nbsp;s. Erkennt eine Prüfung jede Sekunde jeden Ausfall ab 5&nbsp;s?
+
+1. Ein Netz erkunden
+2. Die Frage stellen
+3. Mit einer Hypothese vorhersagen
 
 ---
 
@@ -3145,11 +3351,11 @@ Welche Frage macht euch neugierig? Wählt heute ein Netzproblem, das ihr untersu
 
 ---
 
-[en-source]: #a88ff95b27435776
+[en-source]: #55d2b6723e1e0473
 
 <!-- _class: content research -->
 
-# Was wir vom Internet sehen, hängt vom Messpunkt ab.
+# Ein Präfix kann in RIS sichtbar und für Atlas-Probes trotzdem unerreichbar sein.
 
 ![width:1000px](assets/de/public-vantage-points.svg)
 
@@ -3159,40 +3365,42 @@ RIPE-Atlas-Probes senden Anfragen aus realen Netzen. RIPE-RIS-Collectors erfasse
 
 ---
 
-[en-source]: #9a70d5c83c1ce6f2
+[en-source]: #9e8e028faaee8eb1
 
 <!-- _class: content research -->
 
 # Routerkonfigurationen lassen sich vor der Inbetriebnahme untersuchen.
 
+Wie der Exportfehler von Tag 2 lässt sich ein Policy-Fehler finden, bevor er in Betrieb geht.
+
 **Frage:** Kann die geplante Konfiguration ein Ziel isolieren?
 
-Fogel und Kollegen berechneten aus Konfigurationen, wohin die Router Pakete weiterleiten würden. Betreiber zweier Hochschulnetze bestätigten und korrigierten Fehler, die das Modell aufdeckte.
-
-Für einen physischen Fehler wie einen Kabelbruch braucht es weiterhin eine Messung im laufenden Netz.
+- Fogel et al. berechneten aus Konfigurationen, wohin die Router Pakete weiterleiten würden.
+- Betreiber zweier Hochschulnetze bestätigten und korrigierten die aufgedeckten Fehler.
+- Ein physischer Fehler wie ein Kabelbruch braucht weiterhin eine Messung im laufenden Netz.
 
 <div class="sources"><a href="https://www.usenix.org/conference/nsdi15/technical-sessions/presentation/fogel">Fogel et al., NSDI 2015</a></div>
 
 ---
 
-[en-source]: #5cb76b93be4cdae8
+[en-source]: #3d141ed51eba369d
 
 <!-- _class: content research -->
 
 # Die Forschungsfrage bestimmt, was wir erheben.
 
-| Ziel | Frage zum Netz | Anhaltspunkt |
+| Ziel | Frage zum Netz | Beleg |
 |---|---|---|
 | Beschreiben | Wie oft brechen BGP-Sessions ab? | Zustandswechsel pro Router und Tag |
 | Erklären | Warum schalten Betreiber Alarme stumm? | Berichte über konkrete Entscheidungen und Ausnahmen |
-| Effekt schätzen | Erkennt eine zweite Probe mehr Ausfälle? | Dieselben Störungen mit einer und mit zwei Probes beobachten |
+| Effekt schätzen | Erkennt eine Prüfung jede Sekunde mehr Ausfälle? | Dieselben Störungen mit Prüfungen im Abstand von einer und von fünf Sekunden beobachten |
 | Vorhersagen | Wie stark wird der Link in der nächsten Minute ausgelastet sein? | Prognose vor der nächsten Messung speichern |
 
 <div class="sources"><a href="https://doi.org/10.1007/978-3-642-29044-2">Wohlin et al., Experimentation in Software Engineering</a></div>
 
 ---
 
-[en-source]: #f21d393315f3d51c
+[en-source]: #9a0ca341cb331a96
 
 <!-- _class: content research -->
 
@@ -3200,7 +3408,9 @@ Für einen physischen Fehler wie einen Kabelbruch braucht es weiterhin eine Mess
 
 ![width:1000px](assets/de/empirical-cycle.svg)
 
-Bei der **Exploration** suchen wir in Beobachtungen nach einer Erklärung. Was müssten wir sehen, wenn sie stimmt? Das prüfen wir mit neuen Daten.
+- Exploration: Beobachtungen legen eine Erklärung nahe.
+- Bestätigung: Was müssten wir sehen, wenn sie stimmt?
+- Das prüfen wir mit neuen Daten, sodass die Erklärung scheitern kann.
 
 <div class="sources"><a href="https://plato.stanford.edu/entries/popper/">Popper, Stanford Encyclopedia of Philosophy</a></div>
 
@@ -3215,7 +3425,7 @@ Bei der **Exploration** suchen wir in Beobachtungen nach einer Erklärung. Was m
 
 **Behauptung:** Jedes Kundenpräfix bleibt nach jedem einzelnen Core-Link-Ausfall erreichbar.
 
-| Anhaltspunkt | Was daraus folgt |
+| Beleg | Was daraus folgt |
 |---|---|
 | Ein zulässiger Ausfall isoliert ein Präfix | Das Gegenbeispiel widerlegt die Behauptung. |
 | Alle getesteten Ausfälle bestanden | Für diese Tests blieb die Erreichbarkeit erhalten. |
@@ -3225,35 +3435,38 @@ Bei der **Exploration** suchen wir in Beobachtungen nach einer Erklärung. Was m
 
 ---
 
-[en-source]: #49d44992d377db97
+[en-source]: #180b1f3034918519
 
 <!-- _class: content research -->
 
 # Eine Hypothese sagt voraus, was sich unter geänderten Bedingungen tut.
 
-Backupverkehr und langsame DNS-Antworten treten gemeinsam auf. Vielleicht nutzen beide dieselbe Queue. Falls Konkurrenz die Ursache ist, sollte die Wartezeit ohne Backupverkehr unter sonst gleichen Bedingungen sinken.
+Tag 3: Ein Ausfall von 6&nbsp;s passte zwischen zwei Messungen im Abstand von 10&nbsp;s. ReefNet muss jeden Ausfall ab 5&nbsp;s erkennen.
 
-Bleibt die Verzögerung ohne Konkurrenz bestehen, müssen wir die Erklärung überdenken.
+Entscheidet die Abtastung, was wir verpassen, dann sollte:
+
+- eine Prüfung jede Sekunde jeden solchen Ausfall erkennen
+- eine Prüfung alle fünf Sekunden einige verpassen
+- von der Länge abhängen, ob ein Ausfall verpasst wird
+
+Verpasst auch die sekündliche Prüfung solche Ausfälle, ist die Erklärung falsch.
 
 <div class="sources"><a href="https://doi.org/10.1214/10-STS330">Shmueli, To Explain or to Predict?</a></div>
 
 ---
 
-[en-source]: #8b3e531f8705ff1c
+[en-source]: #50f7ad3b6728d9a5
 
-<!-- _class: content research -->
+<!-- _class: content research bridge -->
 
-# Forschungsansätze brauchen unterschiedliche Belege.
+# Bevor wir eine Studie planen: Wer hat das schon gemessen?
 
-Zwei Pfade verbinden die Edge-Router von ReefNet. Dieselbe Topologie ermöglicht drei verschiedene Beiträge.
+Hat jemand unsere Frage beantwortet, bauen wir darauf auf. Wenn nicht, begründen wir, warum sie offen ist.
 
-| Ansatz | Was die Untersuchung zeigen kann |
-|---|---|
-| Empirisch | Regelmäßige Probes grenzen ein, wann nach einem Pfadausfall Antworten ausblieben und wieder eintrafen. |
-| Entwerfen und evaluieren | Ein Vergleich bei denselben Fehlern schätzt, wie eine neue Policy die Unterbrechungsdauer verändert. |
-| Formal | Ein Graphbeweis zeigt: Nach dem Entfernen eines beliebigen Core-Links bleibt ein Pfad. Die Konvergenzzeit ist damit offen. |
-
-<div class="sources"><a href="https://doi.org/10.1007/978-3-642-29044-2">Wohlin et al., Experimentation in Software Engineering</a></div>
+1. Literatur suchen
+2. Quelle bewerten
+3. In Durchgängen lesen
+4. Korrekt wiedergeben
 
 ---
 
@@ -3275,7 +3488,7 @@ Misst ein Paper nur die Zeit bis zur Erkennung, erfahren wir nichts über unentd
 
 ---
 
-[en-source]: #52e39bba806aec77
+[en-source]: #fcdf7da2865c3c8a
 
 <!-- _class: content research -->
 
@@ -3314,11 +3527,11 @@ Speichert je Datenbank Suchanfrage, Datum und Auswahlregel. Erfasst pro Paper Pr
 
 ---
 
-[en-source]: #5eeec25d2a856fcf
+[en-source]: #e513a662d0a2e143
 
 <!-- _class: content research -->
 
-# Wo erscheint Forschung zum Netzmanagement?
+# An diesen Orten erscheint Netzwerkforschung.
 
 | Publikationsort | Typische Beiträge |
 |---|---|
@@ -3326,32 +3539,18 @@ Speichert je Datenbank Suchanfrage, Datum und Auswahlregel. Erfasst pro Paper Pr
 | [CNSM](https://www.cnsm-conf.org/2026/about.html) | Managementsysteme, Telemetrie und Orchestrierung |
 | [ACM IMC](https://conferences.sigcomm.org/imc/2026/cfp/) | Messung und Analyse des Internetverhaltens |
 | [IEEE TNSM](https://www.comsoc.org/publications/journals/ieee-transactions-network-and-service-management) | Zeitschriftenartikel zum Netz- und Dienstmanagement |
-
----
-
-[en-source]: #92ba79c095f4345b
-
-<!-- _class: content research -->
-
-# Wo erscheint welche Netzwerkforschung?
-
-| Publikationsort | Typischer Schwerpunkt |
-|---|---|
 | [ACM SIGCOMM](https://www.sigcomm.org/events/sigcomm-conference) | Netzarchitekturen, Mechanismen und Systeme |
 | [USENIX NSDI](https://www.usenix.org/conferences/byname/178) | Entwurf und praktische Evaluation vernetzter Systeme |
 | [IEEE INFOCOM](https://www.comsoc.org/conferences-events/ieee-international-conference-computer-communications-2026) | Netzprotokolle, Algorithmen und Leistungsbewertung |
 | [ACM CoNEXT](https://www.sigcomm.org/events/conext-conference) | Neue Netztechnologien und Systeme |
 | [IEEE Transactions on Networking](https://www.comsoc.org/publications/journals/ieee-tnet) | Zeitschriftenartikel zur Netzwerkforschung |
-
-<div class="sources"><a href="https://www.usenix.org/conference/nsdi27/call-for-papers">NSDI</a> | <a href="https://conferences.sigcomm.org/sigcomm/2026/cfp/">SIGCOMM</a></div>
-
 ---
 
-[en-source]: #2dfdb76fccb64d5d
+[en-source]: #8b5c45f21c8c5082
 
 <!-- _class: content research -->
 
-# Standardisierung und Betreiberforen haben unterschiedliche Aufgaben.
+# RFCs sagen, was Protokolle leisten müssen; Betreibertreffen zeigen, was in der Praxis kaputtging.
 
 | Gemeinschaft | Was ihr dort findet |
 |---|---|
@@ -3361,7 +3560,7 @@ Speichert je Datenbank Suchanfrage, Datum und Auswahlregel. Erfasst pro Paper Pr
 | [DENOG](https://www.denog.de/) und [NANOG](https://nanog.org/) | Backbone-Betrieb, Peering und Störungsberichte |
 | [NAF und AutoCon](https://networkautomation.forum/) | Netzautomatisierung, Orchestrierung und Werkzeuge |
 
-Hier findet ihr Spezifikationen und Fragen aus der Praxis. Prüft für jede konkrete Aussage, welche Belege sie tragen.
+Prüft für jede Aussage, die ihr dort findet, welche Belege sie trägt.
 
 ---
 
@@ -3490,7 +3689,7 @@ Einzelne Wörter auszutauschen genügt nicht. Sinn und Einschränkungen des Orig
 
 ---
 
-[en-source]: #03ec81a532627f32
+[en-source]: #85dd0c218d1b84c0
 
 <!-- _class: content research -->
 
@@ -3500,24 +3699,40 @@ Wählt etwas, das ihr an einem Netz verstehen wollt. Nutzt eine eurer Quellen, u
 
 Bringt euer vorläufiges Thema und eine offene Frage zur Beratung mit. Wenn eure Gruppe noch nicht steht, könnt ihr allein anfangen.
 
+Aus euren Quellen entsteht später der Abschnitt zu verwandten Arbeiten.
+
 <div class="sources"><a href="https://mitcommlab.mit.edu/eecs/commkit/thesis-proposal/">MIT: research proposals</a></div>
 
 ---
 
-[en-source]: #5de07268f973657f
+[en-source]: #dbd185121cf38aa4
 
 <!-- _class: day research -->
-<!-- footer: "AI5049, Hochschule Fulda | Fr. 13. Nov. | Workshop 2: Versuchsplanung" -->
+<!-- footer: "Fr. 13. Nov. | Workshop 2: Versuchsplanung" -->
 
 ## <span>Workshop 2</span> <span>Fr. 13. Nov.</span>
 
-# Versuchsplanung
+# <span>Versuchsplanung</span>
 
-<img class="day-art" src="assets/workshop-paper.svg" alt="">
+<img class="band" src="assets/band-session.svg" alt="">
 
 ---
 
-[en-source]: #60e78b211ccf3a8d
+[en-source]: #1621363ec6ad0da4
+
+<!-- _class: content research bridge -->
+
+# Wie überzeugt ihr ein skeptisches Betriebsteam, dass eine Alarmregel jeden Ausfall ab 5&nbsp;s erkennt?
+
+Heute entwerft ihr einen fairen Vergleich zweier Regeln und testet ihn im Pilotlauf.
+
+1. Aussage festlegen
+2. Design wählen
+3. Studie pilotieren
+
+---
+
+[en-source]: #1da1f19ce9e819e2
 
 <!-- _class: content research -->
 
@@ -3525,15 +3740,17 @@ Bringt euer vorläufiges Thema und eine offene Frage zur Beratung mit. Wenn eure
 
 ![width:1000px](assets/de/design-logic.svg)
 
-Ein Trace zeigt den Ablauf unter einer Routingregel. Für den Effekt einer anderen Regel brauchen wir einen Vergleich. Für eine Erreichbarkeitsgarantie bei allen zulässigen Fehlern brauchen wir ein Modell dieser Fehler.
+- Ein Trace zeigt den Ablauf unter einer Routingregel.
+- Effekt einer anderen Regel? Dafür brauchen wir einen Vergleich.
+- Erreichbarkeit bei allen zulässigen Fehlern? Dafür brauchen wir ein Modell dieser Fehler.
 
 Heute wählt ihr ein Design und legt fest, was der erste Pilotversuch klären soll.
 
-<div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/pri/section1/pri1.htm">NIST, experimental design</a> | <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-14">RFC 9110, range requests</a></div>
+<div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/pri/section1/pri1.htm">NIST, experimental design</a></div>
 
 ---
 
-[en-source]: #d4f80b4d5808dd5f
+[en-source]: #5b47ac8a0d540f03
 
 <!-- _class: content research -->
 
@@ -3545,29 +3762,9 @@ Heute wählt ihr ein Design und legt fest, was der erste Pilotversuch klären so
 | Beobachtungsstudie | Verhalten unter bestehenden Bedingungen | Auswahl und Störfaktoren |
 | Fallstudie | Einen Fall anhand mehrerer Quellen untersuchen | Fallauswahl und Kontext |
 
-Ein Backupplan kann zugleich Last und Verzögerung bestimmen. Prüft Vorhersagen an späteren Beobachtungen. Für eine kausale Aussage variiert die Last bei festem Zeitplan.
+Ein nächtliches Backup kann Last und Verzögerung zugleich erhöhen. Prüft Vorhersagen an späteren Beobachtungen. Für eine kausale Aussage variiert ihr die Last bei festem Backupzeitplan.
 
 <div class="sources"><a href="https://doi.org/10.1214/10-STS330">Shmueli, explanation and prediction</a> | <a href="https://doi.org/10.1007/978-3-642-29044-2">Wohlin et al., Experimentation in Software Engineering</a></div>
-
----
-
-[en-source]: #6f7e58302218fe7e
-
-<!-- _class: content research -->
-
-# Was könnt ihr bei der Untersuchung selbst verändern?
-
-| Verfahren | Was ihr untersuchen könnt | Worauf es ankommt |
-|---|---|---|
-| Feldmessung | Verhalten im realen Betrieb | Abdeckung und Störfaktoren |
-| Testbed / Emulation | Reale Software unter kontrollierten Bedingungen | Realitätsnähe von Hardware und Last |
-| Simulation | Skalierung und kontrollierbare Mechanismen | Modellvalidierung |
-| Formale Analyse | Was aus dem Modell folgt | Annahmen und Relevanz |
-
-In der Simulation könnt ihr dieselben Pakete durch eine andere Queue schicken. Im Emulator läuft echte Routingsoftware. Ein Mitschnitt zeigt die Last auf dem tatsächlich genutzten Pfad.
-
-<div class="sources"><a href="https://doi.org/10.1007/978-3-642-29044-2">Wohlin et al., Experimentation in Software Engineering</a></div>
-
 
 ---
 
@@ -3587,13 +3784,13 @@ Der Graph beweist Konnektivität im angenommenen Fehlermodell. Für die Konverge
 
 ---
 
-[en-source]: #6acd2d37e1dbc668
+[en-source]: #a808e97639525741
 
 <!-- _class: content research -->
 
 # Betreiber kennen Abhängigkeiten, die in der Konfiguration fehlen.
 
-Benson und Kollegen fragten Betreiber von fünf Netzen, ob ihre Maße für Routingkomplexität die tatsächlichen Schwierigkeiten erfassten.
+Benson und Kollegen prüften Maße für Routingkomplexität an sieben Netzen. In Interviews klärten sie mit den Betreibern, ob die Maße die tatsächlichen Schwierigkeiten erfassten.
 
 1. Fragt nach einer konkreten Entscheidung und ihren Gründen.
 2. Kennzeichnet wiederkehrende Themen und sucht widersprechende Berichte.
@@ -3603,39 +3800,59 @@ Benson und Kollegen fragten Betreiber von fünf Netzen, ob ihre Maße für Routi
 
 ---
 
-[en-source]: #7c3293833a58255f
+[en-source]: #d21db9e75f089368
 
-<!-- _class: content research -->
+<!-- _class: content research bridge -->
 
-# Wie ist euer Ergebnis zustande gekommen?
+# Unsere Studie ist ein kontrolliertes Experiment: Wir spielen Ausfälle ein und messen beide Regeln.
 
-| Studienart | Entscheidende Angaben |
-|---|---|
-| Experiment | Treatment, Vergleichsbasis, Einheit, Reset, Ergebnisgröße und Abbruchregel |
-| Messung | Messpunkte, Zeitraum, Abdeckung und fehlende Datensätze |
-| Interviews | Teilnehmerauswahl, Leitfragen, Kodierung und Widersprüche |
-| Formale Analyse | Modell, Eigenschaft, Annahmen und ausgeschlossene Verhaltensweisen |
+Heute bauen wir es Schritt für Schritt auf. Euer Projekt kann ein anderes Design nutzen.
 
-<div class="sources"><a href="https://doi.org/10.1007/978-3-642-29044-2">Wohlin et al., Experimentation in Software Engineering</a> | <a href="https://ocw.mit.edu/courses/15-347-doctoral-seminar-in-research-methods-i-fall-2004/ad43d6c188cd35c73baabddbcfe5d6bb_assignment_2.pdf">MIT: research critique</a></div>
+1. Regel A gegen Regel B
+2. Referenzmessung
+3. Fairer Vergleich
+4. Genug unabhängige Ausfälle
 
 ---
 
-[en-source]: #c0bced2eca917582
+[en-source]: #e0cd8a5be0c0cf90
 
 <!-- _class: content research -->
 
-# Ground Truth: Wann begann der Paketverlust?
+# Regel A und Regel B unterscheiden sich nur im Prüfintervall.
+
+Beide Regeln werten dieselbe HTTP-Prüfung von Lagoon zu Ocean Research über IPv4 aus.
+
+| | Regel A | Regel B |
+|---|---|---|
+| Prüfintervall | 1&nbsp;s | 5&nbsp;s |
+| Prüfung scheitert bei | keiner Antwort binnen 1&nbsp;s | keiner Antwort binnen 1&nbsp;s |
+| Alarm nach | 2 gescheiterten Prüfungen in Folge | 2 gescheiterten Prüfungen in Folge |
+| Sicher erkannt | Ausfälle ab 2&nbsp;s | Ausfälle ab 10&nbsp;s |
+
+- Ein Ausfall von 6&nbsp;s enthält nur dann zwei Prüfungen von Regel B, wenn er in der letzten Sekunde vor einer Prüfung beginnt: 1 von 5.
+- Je Ausfall zählt die Erkennungszeit; ohne Alarm binnen 60&nbsp;s gilt er als verpasst.
+
+---
+
+[en-source]: #84469591a5035980
+
+<!-- _class: content research -->
+
+# Referenzmessung: Wann begann der Paketverlust?
 
 
-| Anhaltspunkt | Ereignis | Uhrzeit |
+| Beleg | Ereignis | Uhrzeit |
 |---|---|---:|
 | Log der Fehlerinjektion | Fehler angefordert | 12,000 s |
 | Unabhängige Referenz | Erstes verlorenes Referenzpaket | 12,050 s |
-| Detektor | Alarm gemeldet | 14,300 s |
+| Regel A | Alarm gemeldet | 15,300 s |
 
-**Gemessene Verzögerung: 14,300 − 12,050 = 2,25 s.**
+Gemessene Verzögerung: 15,300 − 12,050 = 3,25 s.
 
-Als Ground Truth dient hier der erste unabhängig beobachtete Paketverlust. Bei 100 ms zwischen Referenzpaketen kann die Störung bis zu 100 ms früher begonnen haben. Beide Uhren müssen synchronisiert sein.
+- Referenz ist der erste unabhängig beobachtete Paketverlust.
+- Referenzpakete im Abstand von 100 ms: Die Störung kann bis zu 100 ms früher begonnen haben.
+- Beide Uhren müssen synchronisiert sein.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/pri/section1/pri1.htm">NIST, experimental design</a></div>
 
@@ -3643,39 +3860,41 @@ Als Ground Truth dient hier der erste unabhängig beobachtete Paketverlust. Bei 
 
 ---
 
-[en-source]: #41fd0b9811fe6ef9
+[en-source]: #dbe59783c414f86c
 
 <!-- _class: content research -->
 
 # Im Experiment variieren wir einen Faktor unter vergleichbaren Bedingungen.
 
-| Begriff | Im Downloadexperiment |
+| Begriff | Im Alarmexperiment |
 |---|---|
-| Faktor | Die variierte Anfragestrategie |
-| Faktorstufen | Eine Anfrage oder mehrere parallele Anfragen |
-| Treatment | Die einem vollständigen Transfer zugewiesene Strategie |
-| Versuchseinheit | Ein unabhängig zurückgesetzter Lauf |
+| Faktor | Prüfintervall der Alarmregel |
+| Faktorstufen | 1 s (Regel A) und 5 s (Regel B) |
+| Behandlung | Eine Regel beobachtet einen Ausfall |
+| Versuchseinheit | Ein eingespielter Ausfall aus fehlerfreiem Ausgangszustand |
 
-Stimmt Last und Startzustand ab. Lost die Reihenfolge aus, damit ein warmer Cache nicht systematisch die zweite Strategie begünstigt.
+Beide Regeln können denselben Ausfall beobachten, also liefert jeder Ausfall ein Paar.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm">NIST, blocking and randomization</a></div>
 
 ---
 
-[en-source]: #ffac3b48c0f428eb
+[en-source]: #8845fe52f751a0a5
 
 <!-- _class: content research -->
 
-# Welche Läufe gehören zusammen? In welcher Reihenfolge laufen sie?
+# Im Block bleiben Länge und Last fest, ausgelost wird der Start jedes Fehlers.
 
 
-| Block: Cachezustand und Last | Erster Lauf | Reset | Zweiter Lauf |
-|---|---|---|---|
-| Kalter Cache, geringe Last | B | Geprüft | A |
-| Warmer Cache, geringe Last | A | Geprüft | B |
-| Kalter Cache, hohe Last | A | Geprüft | B |
+| Block | Fest im Block | Ausgelost |
+|---|---|---|
+| 1 | Ausfälle von 6 s, geringe Last | Start jedes Fehlers |
+| 2 | Ausfälle von 6 s, hohe Last | Start jedes Fehlers |
+| 3 | Ausfälle von 20 s, geringe Last | Start jedes Fehlers |
 
-Bei der **Blockbildung** vergleichen wir A und B bei gleichem Cachezustand und gleicher Last. Innerhalb jedes Blocks losen wir die Reihenfolge aus (**Randomisierung**).
+- Beide Regeln beobachten jeden Ausfall.
+- Ausfälle von 6&nbsp;s prüfen die Anforderung; bei 20&nbsp;s alarmieren beide, die Zeiten sind vergleichbar.
+- Ein zufälliger Start verhindert, dass Fehler immer kurz nach einer Prüfung beginnen.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm">NIST: blocking and randomization</a></div>
 
@@ -3683,46 +3902,51 @@ Bei der **Blockbildung** vergleichen wir A und B bei gleichem Cachezustand und g
 
 ---
 
-[en-source]: #9b69eb6ecf96a042
+[en-source]: #df2a71fe17170103
 
 <!-- _class: content research -->
 
-# Lag der Unterschied am Client oder an der Last?
+# Lag der Unterschied an der Regel oder an der Last?
 
 | Design | Was folgt daraus? |
 |---|---|
-| A nur auf ruhenden Hosts, B nur unter Last | Methode und Last ändern sich gemeinsam. Das nennt man **Konfundierung**. |
-| Beide Methoden bei jeder Last | A und B unter gleicher Last vergleichen. |
+| A nur an ruhigen Tagen, B nur an vollen Tagen | Regel und Last ändern sich gemeinsam. Das nennt man **Konfundierung**. |
+| Beide Regeln bei jeder Last | A und B unter gleicher Last vergleichen. |
 
-Hängt die schnellere Methode von der Last ab, liegt eine Wechselwirkung vor.
+Hängt die frühere Regel von der Last ab, liegt eine Wechselwirkung vor.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm">NIST, blocking and randomization</a></div>
 
 ---
 
-[en-source]: #75f38a46c3e1b4f6
+[en-source]: #fa512caf927cd973
 
 <!-- _class: content research -->
 
-# Tausend Durchsatzwerte können aus einem einzigen Download stammen.
+# Tausend Prüfergebnisse können aus einem einzigen Ausfall stammen.
 
 ![height:200px](assets/de/research-units.svg)
 
-Die Messwerte eines Laufs teilen sich Verbindung, Last und Cachezustand. Für Streuung zwischen Läufen braucht ihr neue Läufe. Für Streuung zwischen Hosts braucht ihr mehrere Hosts.
+- Ergebnisse eines Ausfalls teilen Fehler, Last und Collector-Zustand.
+- Für Streuung zwischen Ausfällen braucht ihr neue Ausfälle.
+- Für Streuung zwischen Links braucht ihr mehrere Links.
 
 <div class="sources"><a href="https://doi.org/10.2307/1942661">Hurlbert (1984), pseudoreplication</a> | <a href="https://kar.kent.ac.uk/33611/">Kalibera & Jones: rigorous benchmarking</a></div>
 
 ---
 
-[en-source]: #23c0d77102ba669b
+[en-source]: #d02fd3554c09d71b
 
 <!-- _class: content research -->
 
-# Bei geringer Last ist A schneller, bei hoher Last B.
+# Bei geringer Last alarmiert A früher, bei hoher Last B.
 
 ![height:230px](assets/de/download-interaction.svg)
 
-Geringe Last: A − B = 10 − 16 = −6 s. Hohe Last: 30 − 20 = +10 s. Die **Wechselwirkung** beträgt 16 s. Das faktorielle Design testet jeden Client bei jeder Last, mit Reset vor jedem Lauf.
+- Geringe Last: A − B = 4 − 10 = −6 s. Hohe Last: 24 − 14 = +10 s.
+- Unter Last stauen sich die Ergebnisse der sekündlichen Prüfung am Collector.
+- Die **Wechselwirkung** beträgt +10 − (−6) = 16 s.
+- Das faktorielle Design testet jede Regel bei jeder Last, jeden Ausfall aus fehlerfreiem Zustand.
 
 <div class="synthetic-label">Synthetisches Beispiel.</div>
 
@@ -3730,43 +3954,43 @@ Geringe Last: A − B = 10 − 16 = −6 s. Hohe Last: 30 − 20 = +10 s. Die **
 
 ---
 
-[en-source]: #da5ff89ecc3d6ce0
+[en-source]: #271a3aa4edf564e0
 
 <!-- _class: content research -->
 
 # Eine Ablation misst den Beitrag einer einzelnen Komponente.
 
-| Änderung am Downloadclient | Frage |
+| Änderung an der Alarmierung | Frage |
 |---|---|
-| Wiederholungsversuche im selben Client ein- und ausschalten | Was tragen Wiederholungsversuche bei? |
-| Client durch einen parallelen Downloader ersetzen | Was bewirken sämtliche Änderungen zusammen? |
+| Wiederholung vor dem Alarm in derselben Regel ein- und ausschalten | Was trägt die Wiederholung bei? |
+| Regel durch einen neuen Monitoring-Stack ersetzen | Was bewirken sämtliche Änderungen zusammen? |
 
-Spielt in der Ablation dieselbe Last und dieselben Unterbrechungen ein.
+Spielt in der Ablation dieselben Fehler und dieselbe Last ein.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm">NIST, blocking and randomization</a></div>
 
 ---
 
-[en-source]: #41348ca2b00b0c42
+[en-source]: #43c459172ef48fbc
 
 <!-- _class: content research -->
 
-# Legt die Fehlerkategorien vor dem Methodenvergleich fest.
+# Legt die Fehlerkategorien vor dem Regelvergleich fest.
 
 | Ausgang | Bestandteil |
 |---|---|
-| Korrekte Datei empfangen | Abschlusszeit und Prüfsumme |
-| Timeout beim Transfer | Fehler und Beobachtungsfrist |
-| Prüfsumme weicht ab | Falsche Ausgabe |
-| Zeitmessung oder Reset fehlgeschlagen | Fehlende Messung oder ungültiger Startzustand |
+| Alarm für den eingespielten Pfad | Erkennungszeit und Alarmtext |
+| Kein Alarm binnen 60 s | Verpasster Ausfall und Beobachtungsfrist |
+| Alarm für den falschen Pfad | Falsche Diagnose |
+| Injektor-Log oder Reset fehlgeschlagen | Fehlende Messung oder ungültiger Startzustand |
 
-Ein Client-Timeout ist ein Ergebnis. Bei kaputter Uhr fehlt der Messwert. Beides gehört ins Versuchsprotokoll.
+Zählt einen verpassten Ausfall als verpasst und ein kaputtes Injektor-Log als fehlenden Messwert. Beides gehört ins Versuchsprotokoll.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/pri/section1/pri1.htm">NIST, experimental design</a></div>
 
 ---
 
-[en-source]: #7ad6ae71b0009ae5
+[en-source]: #24564cd6c6f4d839
 
 <!-- _class: content research -->
 
@@ -3775,48 +3999,48 @@ Ein Client-Timeout ist ein Ergebnis. Bei kaputter Uhr fehlt der Messwert. Beides
 | Prüfung | Befund und nächster Schritt |
 |---|---|
 | Smoke-Test | Einen vollständigen Fall vor der Datenerhebung durchspielen |
-| Kalibrierung | 100 ms bekannte Verzögerung injizieren und Abweichungen prüfen |
+| Kalibrierung | Fehler zu protokollierter Zeit einspielen und die Uhr des Injektors prüfen |
 | Beobachtereffekt | Mit und ohne CPU-Logging vergleichen |
-| Ergebnis und Reset | Datei prüfen und den vorgesehenen Cachezustand wiederherstellen |
+| Ergebnis und Reset | Prüfen, ob der Alarm den eingespielten Pfad nennt, und das Lab in den fehlerfreien Zustand zurücksetzen |
 | Machbarkeit | Studie eingrenzen, wenn die Laufzeit nicht ausreicht |
 
-Wenn Prüfung und Reset funktionieren, schreibt den Ablauf fest. Der Methodenvergleich folgt in der Hauptstudie.
+Wenn Prüfung und Reset funktionieren, schreibt den Ablauf fest. Der Regelvergleich folgt in der Hauptstudie.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/pri/section1/pri1.htm">NIST, experimental design</a></div>
 
 ---
 
-[en-source]: #3574a2a260907dc8
+[en-source]: #1cec5a571ff079e8
 
 <!-- _class: content research -->
 
-# Wie viele unabhängige Läufe braucht ihr?
+# Wie viele unabhängige Ausfälle braucht ihr?
 
 | Planungsentscheidung | Grundlage |
 |---|---|
 | Kleinster relevanter Unterschied | Betrieblicher Bedarf vor Kenntnis der Ergebnisse |
 | Erwartete Streuung | Pilot oder einschlägige frühere Messungen |
 | Unabhängige Wiederholungen | Gewünschte Genauigkeit und verfügbare Laufzeit |
-| Abbruchregel | Fester Plan statt „bis A gewinnt“ |
+| Abbruchregel | Eine vorab festgelegte Zahl von Ausfällen |
 
-Häufigeres Abtasten während eines Downloads liefert weiterhin nur eine Abschlusszeit.
+Häufigeres Prüfen während eines Ausfalls liefert weiterhin nur eine Erkennungszeit.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">NIST, confidence limits</a> | <a href="https://www.itl.nist.gov/div898/handbook/ppc/section3/ppc333.htm">NIST: sample size</a></div>
 
 ---
 
-[en-source]: #bb034230ce25d6e0
+[en-source]: #755889170ed4240e
 
 <!-- _class: content research -->
 
 # Eine genauere Schätzung braucht mehr unabhängige Paare.
 
 
-Standardabweichung der Paardifferenzen im Pilot: **4 s**. Gewünschte Fehlerspanne im 95-%-Intervall: **±2 s**.
+Standardabweichung der Paardifferenzen im Pilot (typischer Abstand vom Mittelwert): **4 s**. Gewünschte Fehlerspanne im 95-%-Intervall: **±2 s**.
 
-$$n \approx (1.96 \times 4 / 2)^2 \approx 16\text{ unabhängige Paare}$$
+$$n \approx (1.96 \times 4 / 2)^2 = 3.92^2 \approx 15.4 \rightarrow 16\text{ unabhängige Paare}$$
 
-**16 Paare × 4 Minuten ≈ 64 Minuten**, zuzüglich Einrichtung und Fehlläufe.
+16 Paare × 4 Minuten ≈ 64 Minuten, zuzüglich Einrichtung und Fehlläufe.
 
 Bei kleinem Pilotversuch oder schief verteilten Differenzen kann die Näherung unzuverlässig sein.
 
@@ -3830,7 +4054,7 @@ Bei kleinem Pilotversuch oder schief verteilten Differenzen kann die Näherung u
 
 <!-- _class: content research -->
 
-# Eine Präregistrierung hält den Plan vor der Hypothesenprüfung fest.
+# Haltet euren Plan fest, bevor ihr die Hypothese prüft.
 
 | Vorab festlegen | Zweck |
 |---|---|
@@ -3845,56 +4069,38 @@ Bei einer **Präregistrierung** haltet ihr nach dem Pilotversuch fest, wie ihr d
 
 ---
 
-[en-source]: #2ca86c28653378c7
+[en-source]: #b55da5b028384fba
 
 <!-- _class: content research -->
 
-# Validität hat vier Dimensionen.
+# Auch ein präzises Ergebnis kann das Falsche messen, Ursachen vermischen oder nicht übertragbar sein.
 
 | Typ | Frage | Beispiel für eine Gefährdung |
 |---|---|---|
 | Konstruktvalidität | Erfasst das Maß das gemeinte Konzept? | DNS-Erfolg als Maß für HTTP-Verfügbarkeit |
-| Interne Validität | Lässt sich die Ursache isolieren? | Nur eine Methode läuft auf einem belasteten Host |
+| Interne Validität | Lässt sich die Ursache isolieren? | Nur Regel A wird unter Last getestet |
 | Externe Validität | Ist das Ergebnis auf andere Umgebungen übertragbar? | Eine Topologie soll für alle Netze stehen |
 | Statistische Validität | Tragen die Daten den statistischen Schluss? | Abhängige Stichproben gelten als unabhängig |
 
-Prüft alle vier Dimensionen. Hohe Präzision allein garantiert keine gültige Aussage.
+Prüft alle vier für eure eigene Studie.
 
 <div class="sources"><a href="https://doi.org/10.1007/978-3-642-29044-2">Wohlin et al., Experimentation in Software Engineering</a></div>
 
 ---
 
-[en-source]: #9285a29a6699651c
-
-<!-- _class: content research -->
-
-# Welche Validitätsprüfung passt zur Studie?
-
-| Untersuchung | Passende Belege |
-|---|---|
-| Kontrollierter Vergleich | Faire Baseline, unabhängige Läufe, Unsicherheit |
-| Betreiberinterviews | Teilnehmende, Kodierung und widersprechende Aussagen |
-| Formale Analyse | Annahmen, Beweisschritte und Prüfung von Grenzfällen |
-
-Pakete desselben Vorfalls in Training und Test verraten dem Modell Testinformationen. Haltet ganze Vorfälle für neue Fehlertests zurück. Ein separater Standort prüft die Übertragbarkeit.
-
-<div class="sources"><a href="https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data">Grouped cross-validation</a> | <a href="https://doi.org/10.1007/978-3-642-29044-2">Wohlin et al., Experimentation in Software Engineering</a> | <a href="https://www2.sigsoft.org/EmpiricalStandards/">ACM SIGSOFT: empirical standards</a></div>
-
----
-
-[en-source]: #caf52da0c43c4ded
+[en-source]: #b5aa69b5c49ac685
 
 <!-- _class: content research -->
 
 # Liefert eure Studie die nötigen Belege?
 
-Testet eine Messung, einen Vergleich oder einen Beweisschritt aus eurem Projekt. Was könnte euer Ergebnis noch erklären?
+Führt heute einen vollständigen Durchlauf eures Designs aus und notiert, was scheiterte. Was könnte euer Ergebnis noch erklären?
 
 Gebt euren Plan reihum an die nächste Gruppe. Überarbeitet ihn anhand des wichtigsten Einwands oder erklärt, warum ihr bei eurer Entscheidung bleibt.
 
 ---
 
-[en-source]: #72996aa99f66dafa
+[en-source]: #25cfdca44ace1d74
 
 <!-- _class: content research -->
 
@@ -3904,71 +4110,93 @@ Bringt zum Analyseworkshop die Daten eures ersten Vergleichs oder die Schritte e
 
 Was würdet ihr an eurer Methode beibehalten oder ändern? Die Vorbereitung wird nicht gesondert benotet.
 
+Euer Design beschreibt ihr später im Methodenteil.
+
+
 ---
 
-[en-source]: #f09bbd4f2c1493f3
+[en-source]: #ac6330a7f31a26c2
 
 <!-- _class: day research -->
-<!-- footer: "AI5049, Hochschule Fulda | Fr. 27. Nov. | Workshop 3: Datenanalyse und wissenschaftliche Argumentation" -->
+<!-- footer: "Fr. 27. Nov. | Workshop 3: Datenanalyse und Argumentation" -->
 
 ## <span>Workshop 3</span> <span>Fr. 27. Nov.</span>
 
-# Datenanalyse <span class="nowrap">und Argumentation</span>
+# <span>Datenanalyse</span> <span>und Argumentation</span>
 
-<img class="day-art" src="assets/workshop-paper.svg" alt="">
-
----
-
-[en-source]: #13cf7cb1163d31b8
-
-<!-- _class: content research -->
-
-# Vier schnelle Downloads, insgesamt trotzdem mehr Wartezeit.
-
-![width:1000px](assets/de/download-distribution.svg)
-
-Jeder Punkt steht für einen Download derselben Datei. In vier der fünf synthetischen Paare ist A schneller. Der fünfte Download dauert bei A so lange, dass B insgesamt früher fertig ist.
-
-Was sagen diese fünf Paare über den nächsten Download aus? Das ist heute auch die Frage an eure eigene Arbeit: Welche Aussage tragen eure Belege und was bleibt offen?
+<img class="band" src="assets/band-session.svg" alt="">
 
 ---
 
-[en-source]: #29c112c3b2180827
+[en-source]: #d052262f7294f828
 
 <!-- _class: content research -->
 
-# Jede Spalte vergleicht zwei Transfers unter gleichen Bedingungen.
+# Vier frühere Alarme, im Mittel trotzdem später.
 
+![height:170px](assets/de/download-distribution.svg)
 
-Pro Paar messen wir dieselbe Datei in Sekunden: eine Anfrage (A) oder parallele Teilanfragen (B).
+Fünf gepaarte Ausfälle aus Workshop 2. Jeder Punkt: Erkennungszeit für einen Ausfall bei Lagoon.
 
-| Paar | 1 | 2 | 3 | 4 | 5 |
+Regel A ist bei vier von fünf schneller. Beim fünften hängt ihr Collector: Alarm erst nach 46 s.
+
+Welche Regel würdet ihr einsetzen? Welche Aussage tragen eure Belege, und wann?
+
+---
+
+[en-source]: #dbf222086c53d58d
+
+<!-- _class: content research -->
+
+# Jede Spalte ist ein Ausfall, beobachtet von beiden Regeln.
+
+- Erkennungszeit in Sekunden, derselbe Ausfall von 20&nbsp;s für beide Regeln
+- A prüft jede Sekunde, B alle 5&nbsp;s; beide alarmieren nach zwei Fehlschlägen in Folge
+
+| Ausfall | 1 | 2 | 3 | 4 | 5 |
 |---|---:|---:|---:|---:|---:|
-| A | 11 | 12 | 10 | 13 | 54 |
-| B | 17 | 18 | 16 | 17 | 18 |
+| A | 3 | 4 | 3 | 4 | 46 |
+| B | 9 | 10 | 9 | 8 | 10 |
 
-Vergleicht senkrecht die Methoden und waagerecht die Streuung zwischen Läufen.
+Spaltenweise: Unterschied der Regeln. Zeilenweise: Streuung zwischen den Ausfällen.
 
 <div class="synthetic-label">Synthetisches Beispiel.</div>
 
 ---
 
-[en-source]: #595259bc0baeb558
+[en-source]: #37c5e460621100a3
 
 <!-- _class: content research -->
 
-# Wie lange dauert ein Download im Durchschnitt?
+# Vier Fragen führen durch die Auswertung.
+
+| Frage an die fünf Ausfälle | Werkzeug |
+|---|---|
+| Welche Erkennungszeit ist für jede Regel typisch? | Mittelwert und Median |
+| Wie unterscheiden sich die Regeln am selben Ausfall? | Paardifferenzen |
+| Wie genau kennen wir diesen Unterschied? | Standardfehler und Konfidenzintervall |
+| Könnte Zufall allein ihn erzeugen? | p-Wert |
+
+Eine fünfte Frage stellt die Anforderung: Hat jede Regel jeden Ausfall ab 5&nbsp;s erkannt?
+
+---
+
+[en-source]: #f938f8d5ada5d964
+
+<!-- _class: content research -->
+
+# Ein hängender Collector hebt den Mittelwert von Regel A auf 12 s.
 
 
-Das **arithmetische Mittel** für $n$ Downloadzeiten $x_1,\ldots,x_n$ gilt:
+Für $n$ Erkennungszeiten $x_1,\ldots,x_n$ ist das **arithmetische Mittel**:
 
 $$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i$$
 
-**Methode A:**
+**Regel A:**
 
-$$\bar{x}_A=\frac{11+12+10+13+54}{5}=20\ \mathrm{s}$$
+$$\bar{x}_A=\frac{3+4+3+4+46}{5}=12\ \mathrm{s}$$
 
-Eine zusätzliche Sekunde in einem beliebigen Lauf erhöht diesen Mittelwert um 0,2 s.
+Eine zusätzliche Sekunde bei einem beliebigen Ausfall erhöht diesen Mittelwert um 0,2 s.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm">NIST: mean and median</a></div>
 
@@ -3976,7 +4204,7 @@ Eine zusätzliche Sekunde in einem beliebigen Lauf erhöht diesen Mittelwert um 
 
 ---
 
-[en-source]: #3519b1a5862d32bb
+[en-source]: #9a8a47211731a366
 
 <!-- _class: content research -->
 
@@ -3987,9 +4215,9 @@ Sortiert die Zeiten: <span class="math-phrase">$x_{(1)}\le\cdots\le x_{(n)}$.</s
 
 $$\widetilde{x}=\begin{cases}x_{((n+1)/2)}, & n\text{ ungerade}\\[4pt]\dfrac{x_{(n/2)}+x_{(n/2+1)}}{2}, & n\text{ gerade}\end{cases}$$
 
-**Fünf Läufe:** 10, 11, **12**, 13, 54 s. **Vier Läufe:** 10, 11, 12, 13 s → (11 + 12) / 2 = **11,5 s**.
+**Fünf Ausfälle:** 3, 3, **4**, 4, 46 s. **Die ersten vier:** 3, 3, 4, 4 s → (3 + 4) / 2 = **3,5 s**.
 
-Ersetzen wir 54 durch 540 s, bleibt der Median bei 12 s. Der Mittelwert steigt auf 117,2 s.
+Ersetzen wir 46 durch 460 s, bleibt der Median bei 4 s. Der Mittelwert steigt auf 94,8 s.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm">NIST: mean and median</a></div>
 
@@ -3997,27 +4225,23 @@ Ersetzen wir 54 durch 540 s, bleibt der Median bei 12 s. Der Mittelwert steigt a
 
 ---
 
-[en-source]: #fcd08448491bdd54
+[en-source]: #6d2360abcc607acf
 
 <!-- _class: content research -->
 
-# Paardifferenzen vergleichen Methoden unter denselben Bedingungen.
+# Paardifferenzen vergleichen die Regeln am selben Ausfall.
 
-| Synthetisches Paar | 1 | 2 | 3 | 4 | 5 |
-|---|---:|---:|---:|---:|---:|
-| A − B, s | −6 | −6 | −6 | −4 | +36 |
+![height:210px](assets/de/paired-differences.svg)
 
-Ordnet die Läufe nach Paar-ID. Im ersten Paar gilt $d_1=11-17=-6$ s: A ist sechs Sekunden schneller. Im fünften ist B schneller.
+$$d_i=x_{A,i}-x_{B,i} \qquad \bar d=\frac{1}{n}\sum_{i=1}^{n}d_i=\bar x_A-\bar x_B=12-9{,}2=+2{,}8\ \mathrm{s}$$
 
-$$\bar d=\frac{1}{n}\sum_{i=1}^{n}d_i=\bar x_A-\bar x_B=20-17.2=+2.8\ \mathrm{s}$$
-
-Der Median der Differenzen beträgt −6 s. In vier von fünf Paaren ist A schneller.
+Erst paaren, dann subtrahieren: $d_1=3-9=-6$&nbsp;s. Vier Differenzen liegen unter null (Median −6&nbsp;s), Ausfall 5 zieht den Mittelwert darüber.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm">NIST, measures of location</a> | <a href="https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm">NIST: paired observations</a></div>
 
 ---
 
-[en-source]: #c1da70574782ff50
+[en-source]: #c02db38cc5378c2d
 
 <!-- _class: content research -->
 
@@ -4030,7 +4254,7 @@ $$\operatorname{median}(-6,-6,-6,-4,36)=-6\ \mathrm{s}$$
 
 **Differenz der beiden Mediane:**
 
-$$\operatorname{median}(A)-\operatorname{median}(B)=12-17=-5\ \mathrm{s}$$
+$$\operatorname{median}(A)-\operatorname{median}(B)=4-9=-5\ \mathrm{s}$$
 
 Die mittlere Position unter den Paardifferenzen liegt bei −6 s. Die Differenz separater Mediane verliert die Paarung.
 
@@ -4040,21 +4264,21 @@ Die mittlere Position unter den Paardifferenzen liegt bei −6 s. Die Differenz 
 
 ---
 
-[en-source]: #b48bcca6d60110aa
+[en-source]: #aa9ac80c6461d2ae
 
 <!-- _class: content research -->
 
-# Ein Lauf kann den Vergleich umkehren.
+# Ein Ausfall kann den Vergleich umkehren.
 
 
 | Deskriptive Sensitivitätsprüfung | Mittelwert A − B |
 |---|---:|
-| Alle fünf Paare | +2,8 s |
-| Nur die ersten vier Paare | −5,5 s |
+| Alle fünf Ausfälle | +2,8 s |
+| Nur die ersten vier Ausfälle | −5,5 s |
 
-Das Vorzeichen wechselt. Prüft Logs und Bedingungen des fünften Laufs.
+Das Vorzeichen wechselt. Prüft die Collector-Logs zum fünften Ausfall.
 
-Ein langsamer Download bleibt in der Analyse. Schließt Messfehler nur nach der vorab festgelegten Regel aus und dokumentiert den Grund.
+Ein später Alarm bleibt in der Analyse. Schließt Messfehler nur nach der vorab festgelegten Regel aus und dokumentiert den Grund.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm">NIST, outlier detection</a></div>
 
@@ -4062,44 +4286,25 @@ Ein langsamer Download bleibt in der Analyse. Schließt Messfehler nur nach der 
 
 ---
 
-[en-source]: #350e51738e3ab56e
+[en-source]: #e99753d237d35bdc
 
 <!-- _class: content research -->
 
-# Für welche Transfers soll die Antwort gelten?
+# Für welche Ausfälle soll die Antwort gelten?
 
-| Begriff | Im Downloadvergleich |
+| Begriff | Im Regelvergleich |
 |---|---|
-| Grundgesamtheit | Die Transfers, über die wir etwas aussagen wollen |
-| Zielgröße | Ihre mittlere Differenz der Abschlusszeiten (A minus B) |
-| Schätzwert | +2,8 s über die fünf beobachteten Paare |
+| Grundgesamtheit | Die Ausfälle, über die wir etwas aussagen wollen |
+| Zielgröße | Ihre mittlere Differenz der Erkennungszeiten (A minus B) |
+| Schätzwert | +2,8 s über die fünf eingespielten Ausfälle |
 
-Für eine Verallgemeinerung müssen die Paare repräsentativ sein. Eine Aussage zur Verfügbarkeit braucht auch die Fehlversuche.
+Für eine Verallgemeinerung müssen die Ausfälle repräsentativ sein. Eine Aussage zur Erkennung braucht auch die Ausfälle, die keine Regel bemerkt hat.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">NIST: confidence limits</a></div>
 
 ---
 
-[en-source]: #06afebc8d1e5f36b
-
-<!-- _class: content research -->
-
-# Ist der Download gescheitert oder fehlt nur die Zeitmessung?
-
-| Beobachtung | Was zählt für die Auswertung? |
-|---|---|
-| Datei nach 60 s unvollständig | Frist verfehlt |
-| Zeitmessung defekt | Abschlusszeit unbekannt |
-| Prüfsumme weicht ab | Datei fehlerhaft, auch bei abgeschlossenem Transfer |
-| Cache-Reset fehlgeschlagen | Ungültiger Startzustand mit Begründung |
-
-Behaltet die Lauf-IDs. Gepaarte Zeiten setzen zwei abgeschlossene Transfers voraus. Die Erfolgsquote bis zur Frist zählt alle zulässigen Versuche, auch Timeouts. Gebt beide Nenner an.
-
-<div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm">NIST: outliers</a></div>
-
----
-
-[en-source]: #ad19e7e11b53f25c
+[en-source]: #8e828bf6aacbab73
 
 <!-- _class: content research -->
 
@@ -4115,9 +4320,9 @@ $$s_d=\sqrt{\frac{\sum_{i=1}^{n}(d_i-\bar d)^2}{n-1}}\qquad
 | Standardabweichung $s_d$ | Streuung der einzelnen Differenzen | 18,6 s |
 | Standardfehler $s_d/\sqrt n$ | Geschätzte Unsicherheit des Mittelwerts | 8,3 s |
 
-Annahme: unabhängige Paare mit gleicher, endlicher Varianz. Mehr Paare präzisieren den Mittelwert. Einzelne Downloads können weiter stark streuen.
+Annahme: unabhängige Paare mit gleicher, endlicher Varianz. Mehr Paare präzisieren den Mittelwert. Einzelne Erkennungszeiten können weiter stark streuen.
 
-<div class="synthetic-label">Synthetische gepaarte Daten.</div>
+<div class="synthetic-label">Synthetisches Beispiel.</div>
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">NIST: uncertainty of the mean</a></div>
 
@@ -4131,32 +4336,36 @@ Annahme: unabhängige Paare mit gleicher, endlicher Varianz. Mehr Paare präzisi
 
 ![width:850px](assets/de/research-intervals.svg)
 
-Jede Linie zeigt das Intervall aus einer anderen Stichprobe. Der tatsächliche Wert bleibt gleich. Unter den Modellannahmen enthalten langfristig rund 95 % dieser Intervalle den Mittelwert.
+Jede Linie zeigt das Intervall aus einer anderen Stichprobe. Der tatsächliche Wert bleibt gleich. Unter den Modellannahmen enthalten langfristig rund 95 % dieser Intervalle den wahren Wert.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">NIST, confidence limits</a></div>
 
 
 ---
 
-[en-source]: #2d5ddaff32c35cec
+[en-source]: #ba29bf8fc79b16a3
 
 <!-- _class: content research -->
 
 # Dieses Konfidenzintervall setzt unabhängige Paare voraus.
 
-Berechnet je Paar <span class="math-phrase">$d_i=x_{A,i}-x_{B,i}$.</span> Die $n$ Differenzen seien unabhängige Ziehungen aus derselben Normalverteilung.
+Je Paar <span class="math-phrase">$d_i=x_{A,i}-x_{B,i}$.</span> Annahme: $n$ unabhängige Ziehungen aus einer Normalverteilung.
 
 $$\bar d \pm t_{0.975,n-1}\frac{s_d}{\sqrt n}$$
 
-Das Intervall liegt um den Mittelwert <span class="math-phrase">$\bar d$.</span> Die Fehlerspanne ist der Standardfehler $s_d/\sqrt n$ mal dem kritischen <span class="math-phrase">$t$-Wert</span> mit $n-1$ Freiheitsgraden.
+Mitte: Mittelwert <span class="math-phrase">$\bar d$.</span> Spanne: Standardfehler $s_d/\sqrt n$ mal kritischer <span class="math-phrase">$t$-Wert</span> mit $n-1$ Freiheitsgraden.
 
-Bei diesen fünf synthetischen Paaren lässt ein extrem langsamer Download an der Normalverteilung zweifeln.
+Unsere fünf Paare: 2,8 ± 2,776 × 8,31 = 2,8 ± 23,1, also **−20,3 s bis +25,9 s**.
 
-<div class="sources">Quellen: <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">NIST, Confidence Limits for the Mean</a>, <a href="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2106.pdf">NIST TN 2106, paired comparisons</a>. Synthetisches Downloadbeispiel.</div>
+Workshop 2 plante 16 Paare. Der hängende Collector lässt an der Normalverteilung zweifeln.
+
+<div class="sources">Quellen: <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">NIST, Confidence Limits for the Mean</a>, <a href="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2106.pdf">NIST TN 2106, paired comparisons</a>.</div>
+
+<div class="synthetic-label">Synthetisches Beispiel.</div>
 
 ---
 
-[en-source]: #ed48b47ad427f48b
+[en-source]: #bdfb86d7b59c175d
 
 <!-- _class: content research -->
 
@@ -4164,41 +4373,38 @@ Bei diesen fünf synthetischen Paaren lässt ein extrem langsamer Download an de
 
 ![width:1040px](assets/de/research-bias.svg)
 
-Stoppt die Uhr beim ersten Byte, können viele Läufe diesen Zeitpunkt präzise schätzen. Die Wartezeit bis zur vollständigen Datei bleibt trotzdem ungemessen.
+Startet die Uhr erst bei der ersten fehlgeschlagenen Prüfung, können viele Ausfälle diesen Wert präzise schätzen. Die Zeit vom Fehler bis zu dieser Prüfung bleibt trotzdem ungemessen.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm">NIST, outlier detection</a></div>
 
 ---
 
-[en-source]: #5817b8d60f8b25a4
+[en-source]: #936db5080355afed
 
 <!-- _class: content research -->
 
 # Wie ungewöhnlich sind die Daten unter der Nullhypothese?
 
-**Nullhypothese:** Im Mittel sind beide Methoden gleich schnell.
+![height:200px](assets/de/p-value-null.svg)
 
-Angenommen, die Nullhypothese und das Modell stimmen. Wie wahrscheinlich wäre dann ein mindestens so extremes Testergebnis in eine der beiden Richtungen? Das ist der **zweiseitige p-Wert**.
+$$t=\frac{\bar d}{s_d/\sqrt{n}}=\frac{2{,}8}{8{,}31}=0{,}34 \qquad p=P(|T_4|\ge 0{,}34)\approx 0{,}75$$
 
-Gebt auch den Zeitunterschied in Sekunden an. Daran lässt sich ablesen, wie groß der Unterschied im Betrieb wäre.
+**Nullhypothese:** Im Mittel sind beide Regeln gleich schnell. Der zweiseitige p-Wert gibt an, wie wahrscheinlich dann ein mindestens so extremes Ergebnis ist. Nennt auch die Sekunden.
 
 <div class="sources"><a href="https://doi.org/10.1080/00031305.2016.1154108">ASA: interpreting p-values</a></div>
 
 
 ---
 
-[en-source]: #e1d5d75c6fb68cb1
+[en-source]: #f6b5007949347ded
 
 <!-- _class: content research -->
 
 # Ein nicht signifikantes Ergebnis belegt keine Äquivalenz.
 
-Beide Intervalle enthalten null. Für Nutzer wären 5 s Unterschied relevant. Welches Intervall lässt einen so großen Effekt noch zu?
+Unser Intervall von −20,3 bis +25,9 s enthält null. Angenommen, bei 5 s Unterschied würde der Betrieb eine andere Regel wählen. Welches Intervall schließt einen so großen Effekt aus?
 
-| Beispiel für ein 95-%-Intervall, A minus B | Deutung |
-|---|---|
-| −30 bis +30 s | Beide Methoden könnten jeweils deutlich schneller sein |
-| −1 bis +1 s | Effekte ab 5 s liegen außerhalb des Intervalls |
+![height:230px](assets/de/equivalence-intervals.svg)
 
 Legt beide Äquivalenzgrenzen vorab fest. Die Daten müssen Effekte jenseits beider Grenzen ausschließen. Ein breites Intervall lässt die Frage offen.
 
@@ -4222,6 +4428,43 @@ Zehn unabhängige Tests, alle Nullhypothesen wahr: Bei 5 % je Test liegt die Wah
 Bonferroni setzt die Schwelle pro Test auf 0,05 / 10. Das Gesamtrisiko bleibt bei höchstens 5 %, auch bei abhängigen Tests.
 
 <div class="sources"><a href="https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm">NIST, multiple comparisons</a> | <a href="https://doi.org/10.1080/00031305.2016.1154108">ASA: interpreting p-values</a></div>
+
+---
+
+[en-source]: #7c7ab03c5d51c09c
+
+<!-- _class: content research -->
+
+# In der synthetischen Studie erkannte nur Regel A jeden Ausfall ab 5&nbsp;s.
+
+Die **Effektgröße**, im Mittel 2,8&nbsp;s später für A, beantwortet die Studienfrage nicht. Das tut die Anforderung.
+
+| Anforderung | Regel A | Regel B |
+|---|---:|---:|
+| Jeden Ausfall ab 5&nbsp;s erkennen (20 Ausfälle von 6&nbsp;s) | 20 von 20 | 4 von 20 |
+| Median der Erkennungszeit (fünf Ausfälle von 20&nbsp;s) | 4&nbsp;s | 9&nbsp;s |
+
+B erkannte 4 von 20, wie erwartet: einen von fünf Ausfällen mit 6&nbsp;s.
+
+20 von 20 ist kein Beweis: Das 95-%-Intervall für die Erkennungsrate von A reicht von 84 % bis 100 %.
+
+<div class="sources"><a href="https://doi.org/10.3389/fpsyg.2013.00863">Lakens (2013), effect sizes</a></div>
+
+<div class="synthetic-label">Synthetisches Beispiel.</div>
+
+---
+
+[en-source]: #60bd2d0c8d63824a
+
+<!-- _class: content research bridge -->
+
+# Nicht jedes Projekt vergleicht zwei Regeln an denselben Ausfällen.
+
+Zwei kurze Beispiele zeigen andere Designs.
+
+1. <span class="was">Kontrolliertes Experiment</span>
+2. Zwei Ursachen zugleich
+3. Interviews mit Betriebsteams
 
 ---
 
@@ -4261,26 +4504,6 @@ Messt CPU-Last, Warteschlangen und HTTP-Antwortzeit. Könnt ihr die CPU nicht ge
 
 ---
 
-[en-source]: #2e8d2bd1d461fd23
-
-<!-- _class: content research -->
-
-# Sind 2,8 Sekunden Unterschied im Betrieb wichtig?
-
-Die **Effektgröße** beschreibt hier den Zeitunterschied: A brauchte in unseren fünf Paaren im Mittel 2,8 s länger als B. Ob das wichtig ist, hängt vom Ziel ab.
-
-| Anforderung | Was ihr auswertet |
-|---|---|
-| Lieferung binnen 30 s | Anteil fristgerechter Abschlüsse, Fehlversuche im Nenner |
-| Gesamte Wartezeit minimieren | Mittlere Downloadzeit und Behandlung von Timeouts |
-| Fehlerhafte Dateien vermeiden | Jede gelieferte Datei mit der Referenzprüfsumme vergleichen |
-
-Legt die Priorität fest, bevor ihr wisst, welche Metrik eure Methode begünstigt.
-
-<div class="sources"><a href="https://doi.org/10.3389/fpsyg.2013.00863">Lakens (2013), effect sizes</a></div>
-
----
-
 [en-source]: #11a40080445fffe1
 
 <!-- _class: content research -->
@@ -4300,38 +4523,7 @@ Jede Zelle fasst eine Aussage zusammen und verweist auf die Originalstelle.
 
 ---
 
-[en-source]: #b035b757402f7634
-
-<!-- _class: content research -->
-
-# Der Ergebnisteil berichtet Befunde. Die Diskussion ordnet sie ein.
-
-| Teil des Papers | Inhalt |
-|---|---|
-| Ergebnisse | Befunde, Beobachtungen, Stichproben, Einheiten und Unsicherheit |
-| Diskussion | Deutung, Bezug zur Literatur und alternative Erklärungen |
-| Grenzen | Was könnte den Befund verzerren? Für welche Fälle gilt er? |
-
-„A war in vier von fünf Paaren schneller“ gehört in die Ergebnisse. Was bedeutet der eine lange Download für die Nutzer? Das diskutiert ihr anschließend.
-
-<div class="sources"><a href="https://mitcommlab.mit.edu/eecs/commkit/journal-article-results/">MIT Communication Lab, Results</a></div>
-
-
----
-
-[en-source]: #c3e517af10720d30
-
-<!-- _class: content research -->
-
-# Eine Abbildung muss auch in einer Paper-Spalte lesbar sein.
-
-Exportiert in der endgültigen Größe. Beschriftet Achsen mit Größen und Einheiten. Unterscheidet Reihen auch in Graustufen. Nennt die Quelldaten in der Bildunterschrift.
-
-<div class="sources"><a href="https://mitcommlab.mit.edu/eecs/commkit/journal-article-results/">MIT Communication Lab, Results</a></div>
-
----
-
-[en-source]: #9e96ef71ca19689d
+[en-source]: #041e68154b145061
 
 <!-- _class: content research -->
 
@@ -4341,108 +4533,173 @@ Wählt eine Abbildung, Tabelle oder Herleitung. Zeigt, auf welchen Daten oder An
 
 Gebt das Beispiel an die nächste Gruppe. Formuliert nach der Rückmeldung eure Aussage und eine Bedingung, die ihr noch prüfen wollt.
 
-Die Frist für die Gruppenwahl findet ihr im Terminplan.
+Diese Ergebnisse gehören später in den Ergebnisteil. In Workshop 4 setzen wir alle Abschnitte zusammen.
+
+
 
 ---
 
-[en-source]: #d238ad7d4e0a7c43
+[en-source]: #28c16d1333f75e10
 
 <!-- _class: day research -->
-<!-- footer: "AI5049, Hochschule Fulda | Fr. 11. Dez. | Workshop 4: Projektergebnisse auswerten" -->
+<!-- footer: "Fr. 11. Dez. | Workshop 4: Robustheit und Automatisierung" -->
 
 ## <span>Workshop 4</span> <span>Fr. 11. Dez.</span>
 
-# Projektergebnisse auswerten
+# <span>Robustheit</span> <span>und Automatisierung</span>
 
-Forecasting, Control Loops und Agents<br>Belege und Grenzen der Ergebnisse<br>Vorbereitung der Erstfassung
 
-<img class="day-art" src="assets/workshop-paper.svg" alt="">
+<img class="band" src="assets/band-session.svg" alt="">
 
 ---
 
-[en-source]: #12a21bc28a3eccf9
+[en-source]: #acfd9d04d8aef564
+
+<!-- _class: content research bridge -->
+
+# Heute prüft ihr euer Ergebnis unter neuen Bedingungen und plant eure Erstfassung.
+
+Vier Schritte führen von eurem Ergebnis zur Erstfassung.
+
+1. Regel A unter Last prüfen
+2. Überlast vorhersagen
+3. Intent und Agenten
+4. Erstfassung planen
+
+---
+
+[en-source]: #ce294225fc342224
 
 <!-- _class: content research -->
 
-# Hält das Ergebnis auch bei anderer Last?
+# Hält euer Ergebnis, wenn sich die Bedingungen ändern?
+
+In Workshop 3 erkannte Regel A jeden Ausfall von 6&nbsp;s und alarmierte bei vier von fünf Ausfällen von 20&nbsp;s früher. Beim fünften stockte ihr Collector, und der Alarm kam erst nach 46&nbsp;s.
 
 | Test | Was sich ändert | Frage aus dem Netzbetrieb |
 |---|---|---|
-| Sensitivität | Eine Einstellung variieren | Wie ändert sich der Prognosefehler mit dem Zeithorizont? |
-| Ablation | Eine Komponente weglassen | Wie groß ist der Fehler ohne das Kalendermerkmal? |
-| Transfer | Die Einsatzumgebung | Funktioniert die Policy in einem anderen Netz? |
+| Sensitivität | Eine Einstellung variieren | Erkennt A auch bei hoher Collector-Last jeden Ausfall? |
+| Ablation | Eine Komponente weglassen | Wie viele Fehlalarme gibt A ohne die zweite Prüfung? |
+| Transfer | Die Einsatzumgebung | Gilt das Ergebnis auch auf dem Pacific-Link oder über IPv6? |
 
-Für Forecasts, Control Loops und Agenten gilt dieselbe Frage: Was passiert, wenn sich die Bedingungen ändern? Wählt für euer Projekt eine Bedingung, von der euer Ergebnis abhängt. Wie könnt ihr das prüfen?
+Wählt für euer Projekt eine Bedingung, von der euer Ergebnis abhängt, und plant, wie ihr sie prüft.
 
 <div class="sources"><a href="https://doi.org/10.1007/978-3-642-29044-2">Wohlin et al., experimental evaluation</a></div>
 
 ---
 
-[en-source]: #7e3dd6667076fc9a
+[en-source]: #92fc6946775df73d
 
 <!-- _class: content research -->
 
-# Wie gut ist die Prognose? Wie gut ist die Entscheidung danach?
+# Sieht ReefNet eine Überlast kommen, bevor sie zum Ausfall wird?
 
-![width:1040px](assets/de/prediction-action.svg)
+An Tag 3 verlor der Lagoon-Link über 50&nbsp;Mbit/s Pakete. Auch die schnellere Alarmregel löst erst aus, wenn der Ausfall schon begonnen hat.
 
-**Forecast Origin:** Wann erstellen wir die Prognose? **Forecast Horizon:** Wie weit schauen wir voraus? Eine Sekunde Vorlauf reicht für eine fünfsekündige Routingänderung nicht. Prüft Prognosefehler, Laufzeit und Paketverlust getrennt.
+| Schritt | Frage | Heute |
+|---|---|---|
+| Beobachten | Wie ist der Zustand jetzt? | Tag 3: Messpunkte, Metriken und Alarme |
+| Vorhersagen | Wie hoch wird die Last? | Prognoseverfahren |
+| Entscheiden und handeln | Welche Änderung hält den Dienst im Ziel? | Controller und <span class="nowrap">Intent-based</span> Networking |
+| Aktion wählen | Was ist der nächste Schritt, ohne feste Regel? | Agenten |
+
+---
+
+[en-source]: #d480cf8e4b4325ee
+
+<!-- _class: content research -->
+
+# Bewertet Prognose und Aktion getrennt.
+
+![height:200px](assets/de/origin-horizon.svg)
+
+- **Prognosezeitpunkt:** letzter Zeitpunkt mit gemessener Last; die Prognose nutzt nichts danach.
+- **Horizont:** wie weit die Prognose vorausschaut.
+
+Eine Sekunde Vorlauf reicht nicht für eine Routingänderung, die fünf Sekunden braucht. Bewertet den Prognosefehler getrennt von der Wirkung der Aktion.
 
 <div class="sources"><a href="https://otexts.com/fpp3/tscv.html">Hyndman & Athanasopoulos, temporal evaluation</a></div>
 
 
 ---
 
-[en-source]: #55f468f1d9e6a6c5
+[en-source]: #76b67b003a7e91da
 
 <!-- _class: content research -->
 
-# Welche früheren Messwerte helfen bei der Prognose?
+# Alle Prognosen folgen vier Schritten und unterscheiden sich vor allem im zweiten.
 
-| Verfahren | Wie entsteht die nächste Prognose? |
-|---|---|
-| Persistenz | Letzten Messwert übernehmen, wenn sich die Last kaum ändert |
-| Saisonal-naiv | Wert aus dem vorigen Zyklus nehmen, etwa vom letzten Montagmittag |
-| Exponentielle Glättung | Bisherige Schätzung um einen Teil des letzten Fehlers korrigieren |
-| ARIMA | Frühere Werte und Fehler nutzen, bei Bedarf Differenzen bilden |
+1. **Eingaben wählen:** letzte Lastwerte, die Position im Tages- oder Wochenzyklus, bekannte Ereignisse.
+2. **Eine Regel an vergangenen Daten anpassen:** Welcher spätere Wert folgte auf solche Eingaben?
+3. **Die Regel am Prognosezeitpunkt anwenden** und die Last am Horizont vorhersagen.
+4. **Vergleichen** mit dem Messwert, der später eintrifft.
 
-Glättungsmodelle können auch Trends und saisonale Muster abbilden. Mit ARIMA lässt sich etwa beschreiben, wie eine Lastspitze abklingt.
+Die Verfahren unterscheiden sich vor allem im zweiten Schritt: wie flexibel die Regel ist und wie viele Daten sie braucht.
 
-<div class="sources"><a href="https://otexts.com/fpp3/tscv.html">Hyndman & Athanasopoulos, temporal evaluation</a> | <a href="https://otexts.com/fpp3/exponential-smoothing.html">Hyndman &amp; Athanasopoulos, exponential smoothing</a> | <a href="https://otexts.com/fpp3/arima.html">ARIMA models</a></div>
-
+<div class="sources"><a href="https://otexts.com/fpp3/">Hyndman &amp; Athanasopoulos, Forecasting: Principles and Practice</a></div>
 
 ---
 
-[en-source]: #7ee4635c66d0ac4b
+[en-source]: #c1c9f2b2a6bffffc
+
+<!-- _class: content research -->
+
+# Prognoseverfahren reichen vom Kopieren bis zum Lernen.
+
+| Familie | So prognostiziert sie | Braucht | Scheitert, wenn |
+|---|---|---|---|
+| Baselines: Persistenz, saisonal naiv | Kopiert einen früheren Messwert | Kein Training | sich das Muster im Horizont ändert |
+| Zeitreihenmodelle: Glättung, ARIMA | Folgt Niveau, Trend und Zyklus einer Reihe | Verlauf dieser Reihe | sie einem Sprung hinterherläuft |
+| Regression: linear, Ridge | Gewichtete Summe gewählter Eingaben | Eingaben und Trainingsdaten | der echte Zusammenhang abknickt |
+| Maschinelles Lernen: Boosted Trees, neuronale Netze | Lernt eine flexible Funktion vieler Eingaben | Viele Trainingsdaten | die Bedingungen den Trainingsbereich verlassen |
+
+Beginnt mit einer Baseline. Ein komplexeres Modell muss sie an späteren Daten schlagen.
+
+<div class="sources"><a href="https://otexts.com/fpp3/">Hyndman &amp; Athanasopoulos, Forecasting: Principles and Practice</a></div>
+
+---
+
+[en-source]: #207d9ddfef2a5714
 
 <!-- _class: content research -->
 
 # Wie schnell reagiert die Prognose auf neue Messwerte?
 
-Die neue Last $y_t$ weicht vom bisherigen Schätzwert $L_{t-1}$ ab. Bei der exponentiellen Glättung übernehmen wir den Anteil $\alpha$ dieser Abweichung:
+Jeder Messwert $y_t$ verschiebt das Niveau $L_t$ (die Prognose) um den Anteil $\alpha$ der Abweichung:
 
 $$L_t=L_{t-1}+\alpha(y_t-L_{t-1}),\qquad 0<\alpha\leq1$$
 
-Bei $\alpha=1$ zählt nur der neueste Messwert. Ein kleines $\alpha$ dämpft kurze Spitzen, reagiert aber langsamer auf anhaltende Last.
+![height:215px](assets/de/smoothing-alpha.svg)
+
+Bei $\alpha=1$ zählt nur der neueste Messwert. Ein kleines $\alpha$ dämpft die Spitze, folgt dem anhaltenden Wechsel aber langsamer.
 
 <div class="sources"><a href="https://otexts.com/fpp3/exponential-smoothing.html">Hyndman &amp; Athanasopoulos, exponential smoothing</a></div>
 
 
 ---
 
-[en-source]: #a6b90b777efafddf
+[en-source]: #0fed06714cff4a33
 
 <!-- _class: content research -->
 
 # Lineare Regression legt eine Gerade durch die Punktwolke.
 
-| Linklast jetzt (Mbit/s) | 40 | 50 | 60 |
-|---|---:|---:|---:|
-| Eine Sekunde später (Mbit/s) | 45 | 50 | 61 |
+<div class="figure-explanation">
 
-**Gerade anpassen.** Die Methode der kleinsten Quadrate wählt Achsenabschnitt und Steigung so, dass die Summe der quadrierten Fehler möglichst klein ist.
+![Drei Lastpaare und die angepasste Gerade](assets/de/regression-least-squares.svg)
 
-**Last vorhersagen.** Für diese Daten lautet die Prognose <span class="math-phrase">$12 + 0{,}8x$.</span> Bei aktuell 50 Mbit/s ergibt das 52 Mbit/s für die nächste Sekunde. Gemessen wurden 50.
+<div>
+
+$$\hat y=b_0+b_1x$$
+
+Die Gerade sagt die Last in einer Sekunde aus der Last jetzt voraus.
+
+Kleinste Quadrate: $b_0$ und $b_1$ minimieren die Summe der quadrierten Abstände.
+
+Hier gilt $\hat y=8+0{,}8x$: Bei 35&nbsp;Mbit/s ist die Prognose **36&nbsp;Mbit/s**.
+
+</div>
+</div>
 
 <div class="sources"><a href="https://otexts.com/fpp3/regression.html">Hyndman &amp; Athanasopoulos, Time series regression</a></div>
 
@@ -4451,39 +4708,112 @@ Bei $\alpha=1$ zählt nur der neueste Messwert. Ein kleines $\alpha$ dämpft kur
 
 ---
 
-[en-source]: #fa1cff631df47978
+[en-source]: #4eeb1ac4ce70a697
 
 <!-- _class: content research -->
 
-# Ridge-Regression hilft, wenn Eingaben fast gleich verlaufen.
+# Jede Eingabe ist ein Messwert aus ReefNet mit eigenem Gewicht.
 
-Sind zwei Lastwerte gleich, liefern die Gewichte (3, −2) und (½, ½) dieselbe Prognose. Die Summe ihrer Quadrate beträgt einmal 13 und einmal ½.
+Lagoon-Link, eine Sekunde voraus: $\hat y=b_0+w_1x_1+w_2x_2+w_3x_3$ mit Achsenabschnitt $b_0=3$. Ein Gewicht sagt, wie stark sein Messwert die Prognose bewegt.
+
+| Eingabe | Messwert | Gewicht | Beitrag |
+|---|---:|---:|---:|
+| $x_1$: Last auf dem Lagoon-Link jetzt | 35&nbsp;Mbit/s | 0,6 | 21,0 |
+| $x_2$: Last auf dem Lagoon-Link vor 1&nbsp;s | 33&nbsp;Mbit/s | 0,3 | 9,9 |
+| $x_3$: Last auf dem Pacific-Link jetzt | 20&nbsp;Mbit/s | 0,1 | 2,0 |
+| Prognose $\hat y$: 3 + 21 + 9,9 + 2 | | | 35,9&nbsp;Mbit/s |
+
+Das Training legt Gewichte und $b_0$ aus vergangenen Messwerten fest; die Messwerte selbst bleiben unverändert.
+
+<div class="synthetic-label">Synthetisches Beispiel.</div>
+
+---
+
+[en-source]: #3807cf9213e6476b
+
+<!-- _class: content research -->
+
+# Ridge bestraft große Gewichte, nicht große Fehler.
+
+<div class="figure-explanation">
+
+![Gewichtsraum: die Gerade w1 + w2 = 1 und zwei Strafkreise](assets/de/ridge-weight-space.svg)
+
+<div>
 
 $$\underbrace{\sum_t (y_t-\hat y_t)^2}_{\text{Trainingsfehler}} + \lambda\,\underbrace{\sum_j w_j^2}_{\text{Strafterm}}$$
 
-Bei $\lambda=0$ gilt die Methode der kleinsten Quadrate. Ein positives $\lambda$ bevorzugt bei gleichem Fehler die kleineren Gewichte.
+Fehlerterm wie bei kleinsten Quadraten. Die Strafe wächst nur mit den Gewichten.
 
-Skaliert die Eingaben mit den Trainingsdaten. Der Achsenabschnitt bleibt ohne Strafe. Vergleicht die Werte für $\lambda$ im späteren Validierungszeitraum.
+Bei gleichen Lastwerten passen (3, −2) und (½, ½) gleich gut.
+
+Die Strafe wählt (½, ½).
+
+</div>
+</div>
+
+Das Training nimmt etwas mehr Fehler für kleinere Gewichte in Kauf; $\lambda=0$ ergibt kleinste Quadrate.
 
 <div class="sources"><a href="https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification">scikit-learn, Ridge regression</a></div>
 
 
 ---
 
-[en-source]: #1033c134eaedd2c6
+[en-source]: #6cf551b992b1c7dc
 
 <!-- _class: content research -->
 
-# Beim Boosting korrigiert jeder Baum die bisherige Prognose.
+# Wie findet das Modell seine Gewichte?
 
-Der Mittelwert der drei Zielwerte ist **52 Mbit/s**. Zieht ihn von jedem Zielwert ab. An diesen Fehlern lernt der erste Baum.
+<div class="figure-explanation">
 
-| Verzweigung nach aktueller Last | Fehler (Mbit/s) | Mittlere Korrektur |
-|---|---|---:|
-| Bis 55 Mbit/s | 45 − 52, 50 − 52 | −4,5 Mbit/s |
-| Über 55 Mbit/s | 61 − 52 | +9 Mbit/s |
+![Kosten des Gewichts w mit Schritten bergab bis zum Minimum bei 0,8](assets/de/gradient-descent.svg)
 
-Bei 60 Mbit/s gilt der zweite Zweig. Mit Lernrate 0,5 ergibt sich <span class="math-phrase"><strong>52 + 0,5 × 9 = 56,5 Mbit/s</strong>.</span> Der nächste Baum lernt aus den verbleibenden Fehlern.
+<div>
+
+$$w \leftarrow w-\eta\,\frac{\partial C}{\partial w}$$
+
+Start bei $w=0$. Die Steigung der Kostenkurve zeigt, wo es bergab geht.
+
+Jeder Schritt geht gegen die Steigung: 0 → 0,46 → 0,66 → 0,74 → 0,8.
+
+</div>
+</div>
+
+Das ist das **Gradientenverfahren**. Ridge addiert $\lambda\sum_j w_j^2$ zu $C$; $\lambda$ wählt ihr auf Validierungsdaten.
+
+<div class="sources"><a href="https://www.deeplearningbook.org/contents/numerical.html">Goodfellow, Bengio &amp; Courville, gradient-based optimization</a></div>
+
+<div class="synthetic-label">Synthetisches Beispiel.</div>
+
+---
+
+[en-source]: #7755c4c122abf25c
+
+<!-- _class: content research -->
+
+# Boosting fügt Korrekturschichten hinzu, statt feste Gewichte anzupassen.
+
+<div class="figure-explanation">
+
+![Ein Boosting-Schritt an den drei Lastpaaren](assets/de/boosting-step.svg)
+
+<div>
+
+$$F_1(x)=F_0+\eta\,h_1(x)$$
+
+Start: $F_0=32$&nbsp;Mbit/s, der Mittelwert.
+
+Bei 40&nbsp;Mbit/s lag die Last danach bei 41: Residuum <span class="nowrap">41 − 32 = 9</span>.
+
+Baum $h_1$: +9 oberhalb von 35&nbsp;Mbit/s, −4,5 darunter.
+
+Lernrate $\eta=0{,}5$: <span class="math-phrase"><strong>32 + 0,5 × 9 = 36,5 Mbit/s</strong>.</span>
+
+</div>
+</div>
+
+Frühere Bäume bleiben fest; der nächste lernt die verbleibenden 4,5&nbsp;Mbit/s.
 
 <div class="sources"><a href="https://scikit-learn.org/stable/modules/ensemble.html#gradient-boosting">scikit-learn, Gradient boosting</a></div>
 
@@ -4492,28 +4822,61 @@ Bei 60 Mbit/s gilt der zweite Zweig. Mit Lernrate 0,5 ergibt sich <span class="m
 
 ---
 
-[en-source]: #8df0bd1e7fafb120
+[en-source]: #fdbee20390b57e2e
 
 <!-- _class: content research -->
 
-# Wie lernt ein neuronales Netz eine Lastschwelle?
+# Ein neuronales Netz verbindet viele gewichtete Summen.
 
-Ein Neuron in der verdeckten Schicht zieht von der aktuellen Last $x$ eine Schwelle ab. Negative Werte setzt es auf null. Diese Funktion heißt **ReLU**.
+<div class="figure-explanation">
 
-$$h=\max(0,x-50) \qquad \hat y=50+0{,}8h$$
+![Drei Messwerte, zwei verdeckte Neuronen, eine Prognose](assets/de/neural-network.svg)
 
-Bei 60 Mbit/s gibt das Neuron 10 weiter. Die Ausgabeschicht berechnet daraus **58 Mbit/s** für die nächste Sekunde. Weitere Neuronen erlauben Knicke bei anderen Lastwerten.
+<div>
 
-Beim Training berechnet Backpropagation, wie jedes Gewicht den Fehler beeinflusst. Mit diesen Ableitungen passt das Netz Gewichte und Schwellen an.
+**Neuron:** gewichtete Summe seiner Eingaben, danach eine Aktivierung.
+
+**Schichten:** Die Eingaben speisen die verdeckte Schicht, diese die Ausgabe.
+
+**Training:** Gradientenverfahren; Backpropagation berechnet die Ableitungen.
+
+</div>
+</div>
+
+<div class="sources"><a href="https://www.deeplearningbook.org/contents/mlp.html">Goodfellow, Bengio &amp; Courville, Deep Feedforward Networks</a></div>
+
+---
+
+[en-source]: #0adae4b12ae0bcba
+
+<!-- _class: content research -->
+
+# Die Aktivierung lässt das Netz die Prognose knicken.
+
+<div class="figure-explanation">
+
+![Ein ReLU-Neuron: flach bis 30 Mbit/s, danach Steigung 0,8](assets/de/relu-bend.svg)
+
+<div>
+
+$$h=\max(0,x-30) \qquad \hat y=30+0{,}8\,h$$
+
+**ReLU** gibt nur Last über 30&nbsp;Mbit/s weiter. Bei 40&nbsp;Mbit/s: **38&nbsp;Mbit/s**.
+
+Sigmoid und tanh biegen weich.
+
+Ohne Aktivierung bleiben alle Schichten eine Gerade.
+
+</div>
+</div>
 
 <div class="sources"><a href="https://www.deeplearningbook.org/contents/mlp.html">Goodfellow, Bengio &amp; Courville, Deep Feedforward Networks</a></div>
 
 <div class="synthetic-label">Synthetisches Beispiel.</div>
 
-
 ---
 
-[en-source]: #a4219aaf75e0e8d7
+[en-source]: #64ebb07ce7eb4fba
 
 <!-- _class: content research -->
 
@@ -4521,14 +4884,16 @@ Beim Training berechnet Backpropagation, wie jedes Gewicht den Fehler beeinfluss
 
 ![width:1040px](assets/de/temporal-split.svg)
 
-Das Modell nutzt drei frühere Lastwerte und zwei Terme für den synthetischen 60-s-Zyklus. Training vor 360 s, Validierung von 360 bis 479 s, danach Test ohne Nachtraining. Ein zentrierter Mittelwert enthält spätere Messwerte. Das ist Data Leakage.
+- Eingaben: drei frühere Lagoon-Lastwerte, zwei für die Position im 60-s-Zyklus
+- Training vor 360 s, Validierung 360–479 s, dann Test ohne Nachtraining
+- Ein zentrierter Mittelwert nutzt spätere Werte: Die kennt keine echte Prognose
 
 <div class="sources"><a href="https://otexts.com/fpp3/tscv.html">FPP3: time series cross-validation</a></div>
 
 
 ---
 
-[en-source]: #ae3012d95cd5a0c0
+[en-source]: #f50dfac5937ca372
 
 <!-- _class: content research figure -->
 
@@ -4536,28 +4901,31 @@ Das Modell nutzt drei frühere Lastwerte und zwei Terme für den synthetischen 6
 
 ![height:375px](assets/de/forecast-comparison.svg)
 
-Bei 540 s steigt die synthetische Last. Gegenüber dem letzten Messwert als Prognose liegt der mittlere absolute Fehler von Ridge vorher um 1,45 Mbit/s niedriger, danach um 27,39 Mbit/s höher. Grundlage sind je 55 Prognosen.
+Lastsprung bei 540 s. Mittlerer absoluter Fehler (MAE) von Ridge gegenüber letztem Messwert: vorher 0,46&nbsp;Mbit/s niedriger, danach 8,76&nbsp;Mbit/s höher (je 55 Prognosen).
 
 <div class="sources"><a href="https://otexts.com/fpp3/tscv.html">Hyndman & Athanasopoulos, temporal evaluation</a> | <a href="https://doi.org/10.1080/07350015.1995.10524599">Diebold &amp; Mariano, forecast comparisons</a></div>
 
+<div class="synthetic-label">Synthetisches Beispiel.</div>
 
 ---
 
-[en-source]: #f0f3b6553f928d8d
+[en-source]: #d0a149937c0166b7
 
 <!-- _class: content research -->
 
 # Welches Modell übersieht mehr Überlastungen?
 
 
-**110 Messzeitpunkte. Warnschwelle: 125 Mbit/s.**
+110 Messzeitpunkte. Warnschwelle: 40 Mbit/s, 80 % des Links zu Lagoon.
 
 | Modell | Mittlerer absoluter Fehler (Mbit/s) | Fehlalarme | Fehlende Warnungen |
 |---|---:|---:|---:|
-| Letzter Wert | 4,74 | 3 | 3 |
-| Ridge | 17,71 | 0 | 25 |
+| Letzter Wert | 1,52 | 3 | 3 |
+| Ridge | 5,67 | 0 | 25 |
 
-Der mittlere absolute Fehler zählt alle 110 Abweichungen unabhängig vom Vorzeichen. Überschreitet nur die gemessene Last die Schwelle, fehlt eine Warnung. Eine Überlast kann mehrere Messzeitpunkte betreffen.
+- Mittlerer absoluter Fehler: durchschnittliche Größe aller 110 Abweichungen
+- Fehlende Warnung: Nur die gemessene Last überschreitet die Schwelle
+- Eine Überlast kann mehrere Messzeitpunkte betreffen
 
 <div class="sources"><a href="https://otexts.com/fpp3/tscv.html">Hyndman & Athanasopoulos, temporal evaluation</a></div>
 
@@ -4565,49 +4933,65 @@ Der mittlere absolute Fehler zählt alle 110 Abweichungen unabhängig vom Vorzei
 
 ---
 
-[en-source]: #3b4b35565e649883
-
-<!-- _class: content research -->
-
-# Wie testen wir dieselbe Prognose zu verschiedenen Zeitpunkten?
-
-1. Wählt einen Zeitpunkt <span class="math-phrase">$t$.</span> Nutzt nur die bis dahin verfügbaren Messungen.
-2. Sagt wie im Beispiel die Last eine Sekunde voraus. Vergleicht mit dem Messwert bei <span class="math-phrase">$t+1$.</span>
-3. Rückt zum nächsten Zeitpunkt vor und testet jede Methode erneut.
-
-Bei diesem Verfahren (**Rolling Origin**) trainiert ihr so oft nach wie im Betrieb. Fehler benachbarter Prognosen können zusammenhängen.
-
-<div class="sources"><a href="https://otexts.com/fpp3/tscv.html">FPP3: rolling origins</a> | <a href="https://otexts.com/fpp3/prediction-intervals.html">FPP3: prediction intervals</a></div>
-
-
----
-
-[en-source]: #f14799b2d0052097
+[en-source]: #ce6088cb9db61698
 
 <!-- _class: content research -->
 
 # Nach dem Lastwechsel liegen mehr Messwerte außerhalb des Intervalls.
 
-Ein Prognoseintervall gibt einen Bereich für den nächsten Messwert an. **Abdeckung** ist der Anteil der tatsächlichen Werte in diesem Bereich.
+Ein Prognoseintervall gibt einen Bereich für den nächsten Messwert an. **Abdeckung** ist der Anteil der Werte darin.
 
-| Synthetische Ein-Sekunden-Prognosen | Vor dem Lastwechsel | Nach dem Lastwechsel |
-|---|---:|---:|
-| Messwerte im Intervall | 51 von 55 | 44 von 55 |
-| Beobachtete Abdeckung | 93 % | 80 % |
+![height:210px](assets/de/interval-coverage.svg)
 
-Die Validierungsfehler der Prognose mit dem letzten Messwert ergaben für 90 % Zielabdeckung ein Band von ±9,35 Mbit/s. Ein breiteres Band fängt mehr Messwerte ein, grenzt die nächste Last aber weniger genau ein.
+90 % der Validierungsfehler waren höchstens 2,99&nbsp;Mbit/s groß; das legt das Band fest. Ein breiteres Band deckt mehr ab, ist aber ungenauer.
 
 <div class="sources"><a href="https://otexts.com/fpp3/prediction-intervals.html">Hyndman &amp; Athanasopoulos, prediction intervals</a> | Kursdaten: forecast-baselines.json</div>
 
+<div class="synthetic-label">Synthetisches Beispiel.</div>
+
 ---
 
-[en-source]: #28f461ef82c4f612
+[en-source]: #a0ff4b8f9afd403f
 
 <!-- _class: content research -->
 
-# Wer wählt beim Intent-Based Networking die Routen?
+# Ein Control Loop misst, vergleicht mit dem Ziel und korrigiert.
 
-Beim Intent-Based Networking (IBN) beschreibt der **Intent** euer Ziel: Ocean Research soll beim Umleiten des Verkehrs erreichbar bleiben. Der Controller wählt den Weg.
+Eine Prognose nützt nur, wenn ReefNet rechtzeitig danach handelt.
+
+| Teil | Aufgabe | Beispiel in ReefNet |
+|---|---|---|
+| Sollwert | Was der Kreis einhält | Am stärksten ausgelasteter Link unter 80 % |
+| Sensor | Misst den Zustand | gNMI-Zähler und Messpunkte |
+| Regler | Wählt die Korrektur | Verkehr zwischen Providern verschieben |
+| Stellglied | Setzt sie um | Routingänderung über gNMI |
+| Rückkopplung | Misst die Wirkung | Der nächste Zählerwert |
+
+Eine Steuerung prüft nie nach; ein Control Loop kann bei später Rückmeldung überkorrigieren.
+
+---
+
+[en-source]: #8bb28ec1139d4cd7
+
+<!-- _class: content research bridge -->
+
+# An Tag 2 habt ihr dem Router genau gesagt, was er ändern soll.
+
+Ihr habt die Änderung selbst gewählt: imperativ. Bei **Intent** nennt der Betrieb nur das Ziel, das System findet und prüft die Änderung.
+
+1. <span class="was">Tag 2: ihr gebt die Änderung vor</span>
+2. Intent: ihr gebt das Ziel vor
+3. Der Controller prüft und handelt
+
+---
+
+[en-source]: #5cdb48f4c36e5b87
+
+<!-- _class: content research -->
+
+# Wer wählt die Routen, wenn der Betrieb nur das Ziel vorgibt?
+
+Beim Intent-Based Networking (IBN) beschreibt der **Intent** euer Ziel: Kein Link über 80&nbsp;%, und Ocean Research bleibt erreichbar. Der Controller wählt den Weg.
 
 | Schritt im Control Loop | Prüfpunkt |
 |---|---|
@@ -4622,24 +5006,7 @@ Spielt dieselbe Last mit der alten Aufteilung ab. Vergleicht Laufzeit, Verlust, 
 
 ---
 
-[en-source]: #9e5ad9ef82752f5e
-
-<!-- _class: content research -->
-
-# Wie entscheidet der Controller, welchen Verkehr er umleitet?
-
-| Schritt des Controllers | Frage |
-|---|---|
-| Nachfrage prognostizieren | Wie viel Verkehr wird ankommen? |
-| Nebenbedingungen einhalten | Welche Verlagerungen halten Ocean Research erreichbar? |
-| Optimieren | Bei welcher zulässigen Aufteilung ist die höchste Linklast am kleinsten? |
-| Wirkung messen | Ändert sich die Last wie erwartet? Erreichen die Probes den Dienst? |
-
-<div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc9315.html">RFC 9315, intent-based networking</a> | <a href="https://fbsbook.org/">Åström &amp; Murray, Feedback Systems</a></div>
-
----
-
-[en-source]: #42999add92bd2405
+[en-source]: #2a7a0d7059ca2a6d
 
 <!-- _class: content research -->
 
@@ -4650,9 +5017,9 @@ Spielt dieselbe Last mit der alten Aufteilung ab. Vergleicht Laufzeit, Verlust, 
 | Transit A | 50 Mbit/s | 60 Mbit/s | 50 Mbit/s |
 | Transit B | 50 Mbit/s | 30 Mbit/s | 40 Mbit/s |
 
-B hat 20 Mbit/s frei. Bei 45 Mbit/s Last blieben nur 5 Mbit/s frei. Das reicht für die geplante Verlagerung nicht.
+Die Verlagerung von 10 Mbit/s beendet die Überlast auf A und lässt B 10 Mbit/s Reserve. Trüge B schon 45 Mbit/s, würde dieselbe Verlagerung B überlasten.
 
-Prüft 30 s frische Messwerte und testet den Dienst. Verschlechtert sich der Dienst oder fehlen Messdaten, startet den Rollback oder informiert den Betrieb.
+Wartet 30&nbsp;s auf frische Messwerte und prüft den Dienst. Verschlechtert er sich oder fehlen Messdaten, nehmt die Änderung zurück oder übergebt an den Betrieb.
 
 <div class="sources"><a href="https://www.rfc-editor.org/rfc/rfc9315.html">RFC 9315, intent-based networking</a></div>
 
@@ -4660,37 +5027,51 @@ Prüft 30 s frische Messwerte und testet den Dienst. Verschlechtert sich der Die
 
 ---
 
-[en-source]: #9291fa6c8519ec3d
+[en-source]: #a10b64b8a975c8bd
 
 <!-- _class: content research -->
 
-# Wie kommt es zum Overshoot im Control Loop?
+# Warum schießt der Control Loop über das Ziel hinaus?
 
-![height:230px](assets/de/control-overcorrection.svg)
+![height:205px](assets/de/control-overcorrection.svg)
 
 Misst der Controller zu spät, greift er womöglich zweimal ein, obwohl die erste Korrektur ausgereicht hätte.
 
-**Overshoot:** Wie weit schießt die Last über das Ziel hinaus? **Settling Time:** Wie lange dauert es, bis sie im Toleranzbereich bleibt?
-
-<div class="synthetic-label">Synthetisches Beispiel.</div>
+- **Überschwingen:** Wie weit schießt die Last über das Ziel hinaus?
+- **Einschwingzeit:** Wie lange dauert es, bis sie im Toleranzbereich bleibt?
 
 <div class="sources"><a href="https://fbsbook.org/">Åström & Murray, Feedback Systems</a> | <a href="https://doi.org/10.1002/047166880X">Hellerstein et al. (2004)</a></div>
 
 
 ---
 
-[en-source]: #d19a41762c81467c
+[en-source]: #138d561dbb3d6498
+
+<!-- _class: content research bridge -->
+
+# Was, wenn niemand die Regel des Controllers vorab schreiben kann?
+
+Für viele Fehler gibt es keine feste Regel. Ein **Agent** wählt seinen nächsten Schritt aus dem, was er beobachtet. Hat sich der Dienst danach erholt?
+
+1. <span class="was">Controller: feste Regel</span>
+2. Agent: wählt den nächsten Schritt
+3. Prüfung: läuft der Dienst wieder?
+4. Messung: wie oft es gelingt
+
+---
+
+[en-source]: #d01f7b3a5ba73d6f
 
 <!-- _class: content research -->
 
 # Wie wählt ein Agent im Netzbetrieb seine nächste Aktion?
 
-Eine **Policy** legt fest, was ein Agent bei einer Beobachtung tut. Was passiert zum Beispiel, wenn eine Probe keine Antwort erhält?
+Eine **Policy**, hier eine Entscheidungsregel und keine BGP-Export-Policy, legt fest, was ein Agent bei einer Beobachtung tut. Was passiert zum Beispiel, wenn eine Prüfung keine Antwort erhält?
 
 | Ansatz | Wie der Agent entscheidet |
 |---|---|
 | Reaktive Regel | Führt bei einem festgelegten Auslöser die zugehörige Aktion aus |
-| Modellbasierter Planner | Vergleicht mögliche Folgen mithilfe eines Modells |
+| Modellbasierter Planer | Vergleicht mögliche Folgen mithilfe eines Modells |
 | Reinforcement Learning | Lernt eine Policy aus Aktionen und ihren Belohnungen |
 | Sprachmodell mit Tool-Zugriff | Fragt die Route ab und wählt anhand der Antwort den nächsten Schritt |
 
@@ -4699,7 +5080,28 @@ Eine **Policy** legt fest, was ein Agent bei einer Beobachtung tut. Was passiert
 
 ---
 
-[en-source]: #36aac572fac3b23c
+[en-source]: #94e80bf24b295e96
+
+<!-- _class: content research -->
+
+# Reinforcement Learning verbessert eine Policy anhand von Belohnungen.
+
+| Begriff | Bedeutung | Beispiel Lastverteilung |
+|---|---|---|
+| Zustand | Was der Agent beobachtet | Letzte Nachfrage und Linklasten |
+| Aktion | Was er ändert | Linkgewichte |
+| Belohnung | Eine Zahl, die das Ergebnis bewertet | Geringere Last auf dem meistgenutzten Link |
+| Policy | Die Regel vom Zustand zur Aktion | Die gelernte Gewichtswahl |
+
+Der Agent bevorzugt Aktionen mit mehr Belohnung, muss aber auch unerprobte testen.
+
+Im laufenden Netz ist das riskant: Training im Simulator oder mit aufgezeichnetem Verkehr.
+
+<div class="sources"><a href="https://mitpress.mit.edu/9780262039246/reinforcement-learning/">Sutton &amp; Barto, Reinforcement Learning</a></div>
+
+---
+
+[en-source]: #130f1ad228bad9bd
 
 <!-- _class: content research -->
 
@@ -4707,14 +5109,14 @@ Eine **Policy** legt fest, was ein Agent bei einer Beobachtung tut. Was passiert
 
 ![width:1000px](assets/de/routing-decision.svg)
 
-Eine Verkehrsmatrix zeigt, wie viel Verkehr von jeder Quelle zu jedem Ziel fließt. Aus bisherigen Matrizen wählt der Agent die Linkgewichte. Er bekommt eine höhere Belohnung, wenn der am stärksten genutzte Link im nächsten Intervall weniger ausgelastet ist.
+Eingabe: bisherige Verkehrsmatrizen (Verkehr je Quelle und Ziel). Ausgabe: Linkgewichte. Belohnung: geringere Last auf dem meistgenutzten Link im nächsten Intervall.
 
 <div class="sources"><a href="https://conferences.sigcomm.org/hotnets/2017/papers/hotnets17-final28.pdf">Valadarsky et al., Learning to Route (HotNets 2017)</a></div>
 
 
 ---
 
-[en-source]: #49a65fddd6e09072
+[en-source]: #5d9ab3b8415468c0
 
 <!-- _class: content research -->
 
@@ -4722,13 +5124,13 @@ Eine Verkehrsmatrix zeigt, wie viel Verkehr von jeder Quelle zu jedem Ziel flie�
 
 ![width:1000px](assets/de/agent-boundary.svg)
 
-Gebt Agent und Runbook dieselben Eingaben und Rechte. Eine unabhängige Probe prüft den Dienst nach jeder Änderung. Erfasst Fehlversuche, verweigerte Aktionen, Zeit und Kosten.
+Agent und Betriebshandbuch: gleiche Eingaben, gleiche Rechte. Ein unabhängiger Messpunkt prüft den Dienst nach jeder Änderung. Erfasst Fehlversuche, Verweigerungen, Zeit, Kosten.
 
 <div class="sources"><a href="https://arxiv.org/abs/2407.01502">Kapoor et al.: AI agents that matter</a></div>
 
 ---
 
-[en-source]: #ba1bed22b1f06fb4
+[en-source]: #4f20b693767dc7d3
 
 <!-- _class: content research -->
 
@@ -4740,7 +5142,9 @@ Gebt Agent und Runbook dieselben Eingaben und Rechte. Eine unabhängige Probe pr
 | Unabhängige Dienstprüfung erfolgreich | 12 von 20 |
 | Eine unbeteiligte Route ändert sich | 2 von 20 |
 
-Höchstens zwölf Versuche waren sicher und erfolgreich. Hat sich bei einem davon auch die fremde Route geändert? Das seht ihr erst, wenn ihr beide Prüfungen über die Versuchs-ID zusammenführt.
+Sichere Erfolge: zwischen 12 − 2 = 10 und 12.
+
+Welcher der zwölf auch die fremde Route änderte, zeigt erst der Abgleich über die Versuchs-ID.
 
 <div class="sources">Methode: <a href="https://arxiv.org/abs/2407.01502">Kapoor et al., AI Agents That Matter</a>. Synthetischer Reparatur-Benchmark für Lagoon.</div>
 
@@ -4753,7 +5157,7 @@ Höchstens zwölf Versuche waren sicher und erfolgreich. Hat sich bei einem davo
 
 # Zwölf Erfolge in 20 Versuchen: Wie genau ist diese Quote?
 
-**Synthetischer Benchmark:** 12 von 20 Dienstprüfungen gelingen <span class="math-phrase">($\hat p=0.60$).</span> Für unabhängige Versuche aus derselben Aufgabenpopulation gilt bei 95 % Konfidenz <span class="math-phrase">$z=1.96$.</span>
+**Synthetischer Benchmark:** 12 von 20 Dienstprüfungen gelingen <span class="math-phrase">($\hat p=0{,}60$).</span> Für unabhängige Versuche aus derselben Aufgabenpopulation gilt bei 95 % Konfidenz <span class="math-phrase">$z=1{,}96$.</span>
 
 $$\frac{\hat p+z^2/(2n)\ \pm\ z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n}$$
 
@@ -4763,15 +5167,19 @@ $$\frac{\hat p+z^2/(2n)\ \pm\ z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n}$$
 
 ---
 
-[en-source]: #837210bf85ca2f8a
+[en-source]: #342226981da48075
 
 <!-- _class: content research -->
 
 # Wie oft gelingen alle Versuche mit derselben Aufgabe?
 
+Ein Agent hat 12 von 20 Versuchen bestanden. Besteht er dieselbe Reparatur dreimal hintereinander?
+
 **pass^k** fragt, ob alle $k$ unabhängigen Versuche einer Aufgabe gelingen. Bei $c$ Erfolgen in $n$ Versuchen schätzt man diese Wahrscheinlichkeit durch:
 
 $$\widehat{\mathrm{pass}^k}=\frac{\binom{c}{k}}{\binom{n}{k}},\qquad n\ge k$$
+
+$\binom{c}{k}$ zählt die Möglichkeiten, $k$ von $c$ Versuchen auszuwählen. Wären alle 20 Versuche dieselbe Reparatur: $220/1140\approx0{,}19$, gegenüber 0,60 für einen einzelnen Versuch.
 
 Setzt bei $c<k$ null ein und mittelt über Aufgaben. **pass@k** verlangt mindestens einen Erfolg. Beide Maße brauchen Wiederholungen je Aufgabe.
 
@@ -4779,7 +5187,97 @@ Setzt bei $c<k$ null ein und mittelt über Aufgaben. **pass@k** verlangt mindest
 
 ---
 
-[en-source]: #9fe8c5f4dc89020a
+[en-source]: #73c10dd606a9e847
+
+<!-- _class: content research bridge -->
+
+# Wohin gehört welches Ergebnis in eurer Erstfassung zum 11. Januar?
+
+Ein Paper bringt Frage, Studiendesign, Ergebnis und Grenzen in eine feste Reihenfolge.
+
+1. Methoden
+2. Ergebnisse
+3. Diskussion
+4. Abstract
+
+---
+
+[en-source]: #efe069a2f77d9f80
+
+<!-- _class: content research -->
+
+# Jeder Abschnitt eines Papers hat seine Frage.
+
+| Abschnitt | Welche Frage er beantwortet |
+|---|---|
+| Abstract | Was habt ihr gefunden, unter welchen Bedingungen? |
+| Einleitung | Welches Problem geht ihr an, und was ist euer Beitrag? |
+| Verwandte Arbeiten | Was ist bekannt, und warum ist eure Frage noch offen? |
+| Methode | Wie könnten andere eure Studie wiederholen? |
+| Ergebnisse | Was habt ihr beobachtet, mit Einheiten und Unsicherheit? |
+| Diskussion und Grenzen | Was bedeutet es, und welche Bedingungen habt ihr nicht geprüft? |
+| Fazit | Was folgt daraus, und was bleibt offen? |
+
+Schreibt Methode und Ergebnisse zuerst, Einleitung und Abstract zuletzt.
+
+<div class="sources"><a href="https://cs.stanford.edu/people/widom/paper-writing.html">Widom, Tips for Writing Technical Papers</a></div>
+
+---
+
+[en-source]: #bbf653777aade524
+
+<!-- _class: content research -->
+
+# Der Methodenteil nennt alles, was andere zum Wiederholen eurer Studie brauchen.
+
+| Studienart | Entscheidende Angaben |
+|---|---|
+| Experiment | Behandlung, Vergleichsbasis, Einheit, Reset, Ergebnisgröße und Abbruchregel |
+| Messung | Messpunkte, Zeitraum, Abdeckung und fehlende Datensätze |
+| Interviews | Teilnehmerauswahl, Leitfragen, Kodierung und Widersprüche |
+| Formale Analyse | Modell, Eigenschaft, Annahmen und ausgeschlossene Verhaltensweisen |
+
+<div class="sources"><a href="https://doi.org/10.1007/978-3-642-29044-2">Wohlin et al., Experimentation in Software Engineering</a> | <a href="https://ocw.mit.edu/courses/15-347-doctoral-seminar-in-research-methods-i-fall-2004/ad43d6c188cd35c73baabddbcfe5d6bb_assignment_2.pdf">MIT: research critique</a></div>
+
+---
+
+[en-source]: #1a26b17b0d71047d
+
+<!-- _class: content research -->
+
+# Der Befund gehört in die Ergebnisse, seine Deutung in die Diskussion.
+
+| Teil des Papers | Inhalt |
+|---|---|
+| Ergebnisse | Befunde, Beobachtungen, Stichproben, Einheiten und Unsicherheit |
+| Diskussion | Deutung, Bezug zur Literatur und alternative Erklärungen |
+| Grenzen | Was könnte den Befund verzerren? Für welche Fälle gilt er? |
+
+„A alarmierte bei vier von fünf Ausfällen früher“ gehört in die Ergebnisse. Ob ihr A trotz eines späten Alarms einsetzen würdet, diskutiert ihr anschließend.
+
+<div class="sources"><a href="https://mitcommlab.mit.edu/eecs/commkit/journal-article-results/">MIT Communication Lab, Results</a></div>
+
+
+---
+
+[en-source]: #2fa3f9afe1275af2
+
+<!-- _class: content research -->
+
+# Eine Abbildung muss auch in einer Paper-Spalte lesbar sein.
+
+![width:640px](assets/de/download-distribution.svg)
+
+
+Exportiert in der endgültigen Größe. Beschriftet Achsen mit Größen und Einheiten. Unterscheidet Reihen auch in Graustufen. Nennt die Quelldaten in der Bildunterschrift.
+
+Beispiel für eine Bildunterschrift: *Erkennungszeit je eingespieltem Ausfall für die Regeln A und B. Fünf synthetische Ausfälle, Daten in `outage-pairs.csv`.*
+
+<div class="sources"><a href="https://mitcommlab.mit.edu/eecs/commkit/journal-article-results/">MIT Communication Lab, Results</a></div>
+
+---
+
+[en-source]: #fd4c4d63928cbd57
 
 <!-- _class: content research -->
 
@@ -4787,7 +5285,9 @@ Setzt bei $c<k$ null ein und mittelt über Aufgaben. **pass@k** verlangt mindest
 
 **Problem → Frage → Methode → Ergebnis → Grenze**
 
-„Vor dem Lastwechsel hatte Ridge den kleineren Prognosefehler. Danach war der letzte Messwert die bessere Prognose.“ Wenn ihr beide Zeiträume untersucht habt, gehören beide Ergebnisse ins Abstract.
+„Vor dem Lastwechsel hatte Ridge den kleineren Prognosefehler. Danach war der letzte Messwert die bessere Prognose.“
+
+Untersucht ihr beide Zeiträume, gehören beide Ergebnisse ins Abstract.
 
 <div class="sources"><a href="https://mitcommlab.mit.edu/eecs/commkit/journal-article-results/">MIT Communication Lab, Results</a> | <a href="https://mitcommlab.mit.edu/eecs/commkit/journal-article-introduction/">MIT: paper introductions</a></div>
 
@@ -4808,7 +5308,7 @@ Tauscht die Ergebnisse reihum. Was müsst ihr vor der Erstfassung noch klären?
 
 ---
 
-[en-source]: #6399934ec526d084
+[en-source]: #35bc96c4d212bc35
 
 <!-- _class: content research -->
 
@@ -4816,28 +5316,28 @@ Tauscht die Ergebnisse reihum. Was müsst ihr vor der Erstfassung noch klären?
 
 Haltet fest, wann euer Ergebnis gilt und was sich unter der anderen Bedingung geändert hat. Falls ihr das noch nicht prüfen konntet, benennt die offene Frage.
 
-Gebt zur Januarfrist die **vollständige Erstfassung mit Begleitmaterial** ab. Wer das Paper liest, soll den Beleg für eure Hauptaussage finden können.
+Gebt die vollständige Erstfassung mit Begleitmaterial bis Mo. 11. Januar, 23:59&nbsp;Uhr, ab. Wer das Paper liest, soll den Beleg für eure Hauptaussage finden können.
 
 ---
 
-[en-source]: #61dba84ddcb957c9
+[en-source]: #a3fdd3bcd2b27572
 
 <!-- _class: day research -->
-<!-- footer: "AI5049, Hochschule Fulda | Fr. 22. Jan. | Workshop 5: Peer-Review" -->
+<!-- footer: "Fr. 22. Jan. | Workshop 5: Peer-Review" -->
 
 ## <span>Workshop 5</span> <span>Fr. 22. Jan.</span>
 
-# Peer-Review
+# <span>Peer-Review</span>
 
-<img class="day-art" src="assets/workshop-paper.svg" alt="">
+<img class="band" src="assets/band-session.svg" alt="">
 
 ---
 
-[en-source]: #1638d6c1ae14b58a
+[en-source]: #f4aeab50753c22f0
 
 <!-- _class: content research -->
 
-# Finden andere den Beleg für eure Hauptaussage?
+# Finden andere die Belege in eurem Entwurf?
 
 ![width:1040px](assets/de/paper-review.svg)
 
@@ -4847,27 +5347,31 @@ Nennt beim freiwilligen Review das Paper und euren Namen. Ich behalte das Origin
 
 ---
 
-[en-source]: #2c52f78a5e909018
+[en-source]: #fd390a6f1ba062a9
 
 <!-- _class: content research -->
 
-# Welcher Beleg stützt die Hauptaussage?
+# Peer Review entscheidet, was ein Fach als Beleg anerkennt.
 
-![width:1000px](assets/de/review-trace.svg)
+| Phase | Was passiert |
+|---|---|
+| Einreichung | Die Autoren schicken das Paper an eine Konferenz oder Zeitschrift |
+| Begutachtung | Mehrere Fachleute bewerten es, oft ohne die Autoren zu kennen |
+| Antwort | Die Autoren antworten auf die Gutachten und überarbeiten |
+| Entscheidung | Annahme, Überarbeitung oder Ablehnung |
+| Endfassung | Die Autoren setzen die zugesagten Änderungen um |
 
-Bei einer Messung führt der Weg von der Abbildung zu den Rohdaten. Bei einer formalen Aussage sucht ihr die tragende Annahme oder den entscheidenden Beweisschritt.
-
-<div class="sources"><a href="https://publicationethics.org/resources/guidelines/cope-ethical-guidelines-peer-reviewers">COPE, peer-review guidelines</a></div>
+Heute habt ihr beide Rollen: Ihr begutachtet ein Paper und beantwortet die Gutachten zu eurem eigenen.
 
 ---
 
-[en-source]: #bd24d4f9af3e4581
+[en-source]: #3fd473adecf2cf7a
 
 <!-- _class: content research -->
 
 # Welcher Einwand verlangt welche Änderung?
 
-| Befund im Review | Bedeutung | Passende Reaktion |
+| Befund im Review | Folge für die Aussage | Passende Reaktion |
 |---|---|---|
 | Fehler im Vergleich | Die Belege tragen die Aussage in dieser Form nicht | Analyse korrigieren oder den fehlenden Vergleich nachholen |
 | Grenze des Ergebnisses | Die Aussage gilt in einem engeren Bereich | Testbedingungen nennen und Aussage eingrenzen |
@@ -4877,11 +5381,13 @@ Bei einer Messung führt der Weg von der Abbildung zu den Rohdaten. Bei einer fo
 
 ---
 
-[en-source]: #7ca0c8553d1e966f
+[en-source]: #610ae81d95de3524
 
 <!-- _class: content research -->
 
 # Geringere Linkauslastung allein belegt keine kürzere Laufzeit.
+
+Beispiel: das Paper „Learning to Route“ aus Workshop 4, gelesen als Gutachter.
 
 | Was die Autoren untersuchten | Was im Review belegbar ist |
 |---|---|
@@ -4893,7 +5399,7 @@ Bei einer Messung führt der Weg von der Abbildung zu den Rohdaten. Bei einer fo
 
 ---
 
-[en-source]: #ac1f45a46f2e8920
+[en-source]: #a7168f34c1b3a848
 
 <!-- _class: content research -->
 
@@ -4959,34 +5465,22 @@ Dokumentiert jede Änderung oder begründet euren Widerspruch mit Belegen. Alle 
 | Paper und Artefakt | Eingaben, getestete Anleitung, erwartete Ausgabe, Streuung und Laufzeit |
 | Formale Arbeit | Annahmen und eine prüfbare Herleitung oder ein Modell |
 
-Wählt aus dem Feedback eine Änderung aus. Zeigt der nächsten Gruppe, wo ihr sie umgesetzt habt und wie sie das Ergebnis prüfen kann. Die Abgabefrist steht im Terminplan.
+Wählt aus der Rückmeldung eine Änderung aus. Zeigt der nächsten Gruppe, wo ihr sie umgesetzt habt und wie sie das Ergebnis prüfen kann. Die Abgabefrist steht im Terminplan.
 
 <div class="sources"><a href="https://www.usenix.org/conference/nsdi26/call-for-artifacts">USENIX NSDI: artifact evaluation</a></div>
 
 ---
 
-[en-source]: #fbe6b937a07bac52
+[en-source]: #dfc06b0d6f0cdb10
 
 <!-- _class: day research -->
-<!-- footer: "AI5049, Hochschule Fulda | Fr. 5. Feb. | Workshop 6: Präsentation und Reproduzierbarkeit" -->
+<!-- footer: "Fr. 5. Feb. | Workshop 6: Präsentation und Reproduzierbarkeit" -->
 
 ## <span>Workshop 6</span> <span>Fr. 5. Feb.</span>
 
-# Präsentation <span class="nowrap">und Reproduzierbarkeit</span>
+# <span>Präsentation</span> <span>und Reproduzierbarkeit</span>
 
-<img class="day-art" src="assets/workshop-paper.svg" alt="">
-
----
-
-[en-source]: #0413ab514ea06564
-
-<!-- _class: content research -->
-
-# Lässt sich euer Hauptergebnis reproduzieren?
-
-Stellt eure Frage, den Vergleich, das Ergebnis und eine Grenze vor. Eine andere Gruppe prüft, wie ihr mit dem Artefakt zum Ergebnis gekommen seid. Daraus ergeben sich die letzten Korrekturen.
-
-Die Präsentationen sind unbenotet. Ich gebe die Reihenfolge der drei bis vier Gruppen durch. Die übrige Zeit nutzen wir für Fragen zu den Ergebnissen.
+<img class="band" src="assets/band-session.svg" alt="">
 
 ---
 
@@ -5008,11 +5502,15 @@ Auch ein Auswahlfehler ist mit demselben Code reproduzierbar. Bei einem formalen
 
 ---
 
-[en-source]: #1fca7aed15b5dc35
+[en-source]: #2eb2c00b64a93924
 
 <!-- _class: content research -->
 
-# Kann eine andere Gruppe euer Ergebnis reproduzieren und einordnen?
+# Lässt sich euer Hauptergebnis reproduzieren?
+
+Stellt eure Frage, den Vergleich, das Ergebnis und eine Grenze vor. Eine andere Gruppe prüft, wie ihr mit dem Artefakt zum Ergebnis gekommen seid. Daraus ergeben sich die letzten Korrekturen.
+
+Die Präsentationen sind unbenotet. Ich gebe die Reihenfolge der drei bis vier Gruppen durch. Die übrige Zeit nutzen wir für Fragen zu den Ergebnissen.
 
 Prüft das Projekt der nächsten Gruppe. Die letzte Gruppe prüft die erste.
 
@@ -5020,6 +5518,25 @@ Prüft das Projekt der nächsten Gruppe. Die letzte Gruppe prüft die erste.
 - **Formale Aussage:** Folgt der Herleitung ab den Annahmen. Welchen Schritt könnt ihr nicht überprüfen?
 
 Nennt den Autoren die erste Stelle, an der Belege oder eine klarere Anleitung fehlten.
+
+
+---
+
+[en-source]: #f2b88c6d304195d6
+
+<!-- _class: content research -->
+
+# Ein kurzer Vortrag führt eine Aussage zu ihrem Beleg.
+
+| Teil | Was das Publikum braucht |
+|---|---|
+| Problem | Was im Netz ohne Antwort schiefgeht |
+| Frage | Die eine Sache, die ihr beantworten wolltet |
+| Methode | Genug, um dem Ergebnis zu vertrauen |
+| Ergebnis | Eine Abbildung, in einem Satz erklärt |
+| Grenze | Bedingungen, die ihr nicht geprüft habt |
+
+Eine Botschaft pro Folie, als Satz im Titel. Die Abbildung muss in der letzten Reihe lesbar sein.
 
 ---
 
@@ -5041,6 +5558,25 @@ Wo kam die andere Gruppe beim Nachvollziehen ins Stocken? Legt gemeinsam fest, w
 
 ---
 
+[en-source]: #2c274586f549e318
+
+<!-- _class: content research -->
+
+# Was könnt ihr jetzt beantworten, was im Oktober offen war?
+
+| Teil | Was ihr jetzt könnt |
+|---|---|
+| Tag 1 | Eine Anfrage durch Namensauflösung, Weiterleitung, Routing und Transport verfolgen |
+| Tag 2 | Einen Konfigurationsfehler finden, sicher beheben und den Vorfall dokumentieren |
+| Tag 3 | Einen Ausfall bemerken, bevor ein Nutzer ihn meldet, und sagen, wie schnell |
+| Workshops | Aus einer Frage Belege machen, die andere prüfen können |
+
+Die Studie: Prüfungen im Sekundentakt erkannten alle 20 Ausfälle von 6&nbsp;s, alle 5&nbsp;s nur 4. Nur Regel A erfüllt die Anforderung, solange ihr Collector mitkommt.
+
+Die Frage vom ersten Tag beantwortet ihr jetzt mit Messdaten und benennt den Fehler, der die Antwort ändern würde.
+
+---
+
 [en-source]: #dd4eaed37dfca259
 
 <!-- _class: content research -->
@@ -5053,11 +5589,13 @@ Beide Werkzeuge haben mir auch beim Prüfen von Befehlen, Layout und Exporten ge
 
 ---
 
-[en-source]: #233722b658bdc4a9
+[en-source]: #d99837228e30bd50
 
 <!-- _class: course-cover -->
 <!-- _paginate: false -->
 
-# Danke euch!
+<img class="band" src="assets/band-cover.svg" alt="">
 
-<img class="cover-art" src="assets/course-cover.svg" alt="Zwei Core-Links und die Anschlüsse von ReefNet an Ocean Research, Lagoon Transit und Pacific Transit">
+# <span>Danke euch!</span>
+
+<img class="logo" src="theme/hs-fulda-logo.svg" alt="Hochschule Fulda">

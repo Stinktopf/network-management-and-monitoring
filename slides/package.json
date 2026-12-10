@@ -10,7 +10,7 @@
   "scripts": {
     "build": "node tools/render.mjs",
     "build:html": "node tools/render.mjs --html-only",
-    "diagrams": "python3 tools/diagrams.py && python3 tools/visual-assets.py && python3 tools/normalize-palette.py",
+    "diagrams": "python3 tools/diagrams.py && python3 tools/visual-assets.py && python3 tools/teaching-plots.py && python3 tools/normalize-palette.py",
     "sampling": "python3 tools/sampling_demo.py"
   },
   "engines": {

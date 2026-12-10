@@ -7,8 +7,8 @@ from html import escape
 import csv
 R=Path(__file__).resolve().parents[1]/'assets/diagrams'
 R.mkdir(parents=True,exist_ok=True)
-with (R.parent/'data/download-pairs.csv').open() as f:
- DOWNLOAD_PAIRS=[(float(row['a_seconds']),float(row['b_seconds'])) for row in csv.DictReader(f)]
+with (R.parent/'data/outage-pairs.csv').open() as f:
+ DOWNLOAD_PAIRS=[(float(row['a_detection_s']),float(row['b_detection_s'])) for row in csv.DictReader(f)]
 G='#72bf44'; K='#303030'; M='#626262'; L='#e9e9e9'
 DATA_ACCENTS={'paired-runs.svg'}
 PRIMARY_SERIES={'dns-check-latencies.svg','sampling-phase.svg'}
@@ -42,10 +42,10 @@ def save(name,body,h=290,desc='Explanatory course diagram'):
  svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="{h}" viewBox="0 0 1100 {h}" role="img" aria-label="{escape(desc,quote=True)}"><title>{escape(desc)}</title><defs><marker id="arrow" viewBox="-1 -1 10 10" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#777"/></marker><marker id="arrow-grey" viewBox="-1 -1 10 10" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#777"/></marker></defs><g font-family="Arial, Liberation Sans, sans-serif">{body}</g></svg>'
  (R/name).write_text(svg)
 def flow(name,labels,subs=None,caption='',height=235):
- n=len(labels); gap=56; w=(1060-gap*(n-1))/n; a=''
+ n=len(labels); gap=36 if n>4 else 44; w=(1060-gap*(n-1))/n; a=''
  for i,l in enumerate(labels):
   x=20+i*(w+gap); a+=box(x,38,w,104,l,subs[i] if subs else None,green=False)
-  if i<n-1:a+=line(x+w+12,90,x+w+gap-12,90)
+  if i<n-1:a+=line(x+w+8,90,x+w+gap-8,90)
  if caption:a+=text(550,200,caption,24)
  save(name,a,height,caption or ' → '.join(labels))
 
@@ -122,15 +122,15 @@ save('facebook-dns-dependencies.svg',a,275)
 # Timelines and measurement semantics.
 flow('telemetry-timestamps.svg',['Device event','Collector','Storage','Rule'],['t_event','t_receive','t_ingest','t_evaluate'],caption='Clock offset and transport delay are different quantities.')
 a=''
-for y,label,times in [(80,'Schedule A',[0,10,20]),(185,'Schedule B',[8,18,28])]:
+for y,label,times in [(80,'Schedule A',[0,10,20]),(185,'Schedule B',[5,15,25])]:
  a+=text(20,y+7,label,25,'start')+line(225,y,980,y,False,color='#999')
- a+=f'<rect x="384" y="{y-24}" width="96" height="48" fill="#eeeeee"/>'
+ a+=f'<rect x="312" y="{y-24}" width="144" height="48" fill="#eeeeee"/>'
  for t in times:a+=f'<circle cx="{240+t*24}" cy="{y}" r="8" fill="{G}"/>'
  a+=text(1060,y+8,'miss' if label.endswith('A') else 'hit',22,'end')
-a+=text(520,29,'Lagoon IPv4 outage: 6–10 s',22)
+a+=text(520,29,'Lagoon IPv4 outage: 3–9 s',22)
 for t in [0,10,20,30]:a+=text(240+t*24,225,f'{t} s',22)
 a+=text(550,269,'Same 10 s interval. Different onset phase.',25)
-save('sampling-phase.svg',a,285,'Synthetic four-second outage missed or detected depending on sample phase')
+save('sampling-phase.svg',a,285,'Synthetic six-second outage missed or detected depending on sample phase')
 a=line(75,125,1030,125,False,color='#777')
 for x,l,sub in [(100,'Fault','t0'),(350,'Detected','t1'),(590,'Acknowledged','t2'),(980,'Service restored','t3')]:
  a+=line(x,95,x,150,False)+text(x,73,l,23)+text(x,187,sub,24,weight=700)
@@ -230,7 +230,7 @@ for i,label in enumerate(['Observe','Question','Hypothesis','Prediction','Experi
 a+=f'<path d="M1080,79 V145 H15 V214 H27" fill="none" stroke="#777" stroke-width="2" marker-end="url(#arrow-grey)"/>'
 a+=text(550,319,'Review leads to new observations. A failed prediction is a result too.',24)
 save('empirical-cycle.svg',a,345,'Empirical cycle: observe, question, hypothesis, prediction, experiment, analysis, claim, review')
-flow('flow-prediction-pipeline.svg',['Capture','Anonymize','Enrich','Label','Train + test'],['Data center flows','Protect addresses','Add context','3 classes','On the stream'],caption='In a data-driven paper, the pipeline is part of the contribution.')
+flow('flow-prediction-pipeline.svg',['Capture','Anonymize','Enrich','Label','Train + test'],['Data center flows','Hide addresses','Add context','3 classes','On the stream'],caption='In a data-driven paper, the pipeline is part of the contribution.')
 flow('agent-boundary.svg',['Planner','Enforced tool','Network','Verifier'],['Proposes action','Scope + permission','Actual state','Independent probe'],caption='Authorization stays outside the planner.')
 
 # Research workshops: each output becomes the input to the next meeting.
@@ -262,7 +262,7 @@ flow('review-selection.svg',['Identify','Deduplicate','Screen','Include'],
  ['Search records','Link versions','Apply criteria','Chart or extract'],
  caption='Report how many papers you excluded and why.')
 flow('design-logic.svg',['Question','Construct','Measure','Inference'],
- ['What is unknown?','What does it mean?','What can we observe?','What follows?'],
+ ['What is unknown?','What does it mean?','What is measurable?','What follows?'],
  caption='State assumptions and alternative explanations at every step.')
 
 # Synthetic factorial means: the treatment effect changes with workload.
@@ -289,7 +289,7 @@ a+=line(542,150,158,150)+text(350,137,'Packet Too Big: MTU 1,400',23)
 a+=line(158,215,942,215)+text(550,202,'1,400-byte packets',23)
 a+=text(550,315,'The router drops and reports. Only the sender makes packets smaller.',23)
 save('pmtud-sequence.svg',a,335,'IPv6 path MTU discovery: router drops a 1500-byte packet, returns ICMPv6 Packet Too Big, sender resends with 1400 bytes')
-flow('flow-export.svg',['Packets','Flow cache','Exporter','Collector'],['Read headers','One entry per flow key','Template + records','Decode + store'],caption='An entry leaves the cache when the flow ends or a timeout expires.')
+flow('flow-export.svg',['Packets','Flow cache','Exporter','Collector'],['Read headers','One entry per flow','Template + records','Decode + store'],caption='An entry leaves the cache when the flow ends or a timeout expires.')
 
 # Probe loop and scrape run on separate clocks.
 X=lambda t:180+t*170
@@ -333,22 +333,22 @@ for i,label in enumerate(['Run 1','Run 2','Run 3']):
  a+=box(x,20,300,70,label,'Fresh reset')
  a+=line(x+150,95,x+150,130)
  for j in range(8):a+=f'<circle cx="{x+30+j*34}" cy="155" r="5" fill="{K}"/>'
- a+=text(x+150,205,'Throughput samples',23)
+ a+=text(x+150,205,'Probe results',23)
 a+=text(550,265,'Each reset starts a new run.',25,weight=700)
-save('research-units.svg',a,295,'Three download runs each contain many throughput samples. Each attempt is one experimental unit.')
+save('research-units.svg',a,295,'Three injected outages each contain many probe results. Each outage is one experimental unit.')
 # Interaction as an explicitly illustrative result, measured in seconds.
-a=text(40,30,'Mean download time (s)',23,'start')
+a=text(40,30,'Mean detection delay (s)',23,'start')
 for v in [0,10,20,30]:
  y=255-v*6;a+=line(150,y,790,y,False,color='#ddd')+text(120,y+8,v,22)
 a+=text(210,295,'Low load',24)+text(720,295,'High load',24)
-for vals,color,lab,yy in [([10,30],K,'A: single',80),([16,20],M,'B: parallel',120)]:
+for vals,color,lab,yy in [([4,24],K,'A: 1 s probes',80),([10,14],M,'B: 5 s probes',120)]:
  a+=line(210,255-vals[0]*6,720,255-vals[1]*6,False,color=color)
  for x,v in zip([210,720],vals):
-  a+=f'<circle cx="{x}" cy="{255-v*6}" r="7" fill="{color}"/>'+text(x,255-v*6-16,v,23)
+  a+=f'<circle cx="{x}" cy="{255-v*6}" r="7" fill="{color}"/>'+text(x-16 if x<500 else x+16,255-v*6+8,v,23,'end' if x<500 else 'start')
  a+=line(850,yy-8,895,yy-8,False,color=color)+text(910,yy,lab,22,'start')
 a+=text(900,210,'Illustrative values',21)
-save('download-interaction.svg',a,320,'Illustrative interaction: client A takes 10 seconds at low load and 30 at high load, client B takes 16 and 20 seconds. The preferred method changes with load.')
-a=text(90,40,'Method',24,'start')
+save('download-interaction.svg',a,320,'Illustrative interaction: rule A alerts after 4 seconds at low load and 24 at high load, rule B after 10 and 14 seconds. The earlier rule changes with load.')
+a=text(90,40,'Rule',24,'start')
 for row,(label,values) in enumerate([('A',[v[0] for v in DOWNLOAD_PAIRS]),('B',[v[1] for v in DOWNLOAD_PAIRS])]):
  y=110+row*100;a+=text(90,y+7,label,26,'start',weight=700)
  for j,v in enumerate(values):
@@ -357,8 +357,8 @@ for row,(label,values) in enumerate([('A',[v[0] for v in DOWNLOAD_PAIRS]),('B',[
   a+=f'<circle cx="{180+v*13}" cy="{cy}" r="6" fill="{K}"/>'
 for v in [0,10,20,30,40,50,60]:
  x=180+v*13;a+=text(x,290,v,22)
-a+=line(180,260,960,260,False)+text(950,330,'Download time (s)',24,'end')
-save('download-distribution.svg',a,350,'Five illustrative download times for each method. A has four times near 12 seconds and one at 54 seconds. B is clustered near 17 seconds. Vertical offsets separate nearby observations.')
+a+=line(180,260,960,260,False)+text(950,330,'Detection delay (s)',24,'end')
+save('download-distribution.svg',a,350,'Five illustrative detection delays for each alert rule. A has four between 3 and 4 seconds and one at 46 seconds. B lies between 8 and 10 seconds. Vertical offsets separate nearby observations.')
 a=text(550,30,'Same study design, different independent samples',25,weight=700)
 a+=line(550,55,550,255,False,dash=True,color=K)
 for i,(lo,hi,mid) in enumerate([(330,630,480),(460,770,615),(300,590,445),(600,910,755),(400,710,555)]):
@@ -366,14 +366,14 @@ for i,(lo,hi,mid) in enumerate([(330,630,480),(460,770,615),(300,590,445),(600,9
  a+=f'<circle cx="{mid}" cy="{y}" r="6" fill="{K}"/>'
 a+=text(550,290,'Fixed population mean',23)+text(550,330,'Schematic intervals, not results from our five download pairs',22)
 save('research-intervals.svg',a,355,'Schematic repeated-study confidence intervals around estimates. The fixed population mean is a vertical line. Some intervals miss it. Five drawn intervals do not represent an empirical 95 percent coverage rate.')
-a=text(550,30,'Target: time to download the whole file',25,weight=700)
+a=text(550,30,'Target: time from fault to alert',25,weight=700)
 a+=line(700,55,700,245,False,dash=True,color=K)
 for i,(lab,lo,hi,mid) in enumerate([('Few runs',220,650,435),('Many runs',360,510,435)]):
  y=105+i*95;a+=text(30,y+8,lab,24,'start')+line(lo,y,hi,y,False)
  a+=f'<circle cx="{mid}" cy="{y}" r="7" fill="{K}"/>'
-a+=text(435,270,'First byte',23)+text(825,220,'Last byte',23)
+a+=text(435,270,'From first failed probe',23)+text(825,220,'From the fault',23)
 a+=text(550,325,'A wrong endpoint stays wrong when measured more precisely.',24)
-save('research-bias.svg',a,350,'Conceptual bias diagram: more runs narrow uncertainty around the first byte, which arrives before the whole file.')
+save('research-bias.svg',a,350,'Conceptual bias diagram: more outages narrow uncertainty around a delay measured from the first failed probe, which comes after the fault.')
 flow('prediction-action.svg',['Predict load','Choose action','Apply change','Verify benefit'],
      ['Forecast error','Constraints + cost','Delay + dynamics','Service + side effects'],height=175)
 flow('review-trace.svg',['Claim','Comparison','Run records','Procedure'],

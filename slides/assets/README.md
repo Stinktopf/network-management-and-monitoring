@@ -14,11 +14,11 @@ Edit the generators for changes that should survive regeneration. Direct SVG edi
 - `research-journey.svg`, `question-funnel.svg`, `review-selection.svg` and `design-logic.svg` show the research workflow. `factor-interaction.svg` uses fictional completion times to show a treatment effect reversing with workload.
 - `literature-argument.svg` connects searching, appraisal and synthesis to a research question. The workshops distinguish published research from synthetic teaching data.
 
-Headings use Fulda green (`#72bf44`). Diagram labels, connectors and boxes use neutral grays. Green distinguishes the second series in the paired comparison and forecast plots.
+Text and headings are black. Diagram labels, connectors and boxes use neutral grays. Fulda green (`#72bf44`) distinguishes the second series in the paired comparison and forecast plots.
 
 `snowballing.svg` shows backward and forward citation searching, relevance screening and repetition with newly included papers. Arrows show the search process.
 
-The download example uses five synthetic time pairs from `data/download-pairs.csv`. The paired and distribution plots use this file. The interaction plot illustrates a separate workload comparison. The interval and bias diagrams are schematic. Regenerate the figures with `diagrams.py`.
+The outage example uses five synthetic detection delays per alert rule from `data/outage-pairs.csv`. The paired and distribution plots use this file. The interaction plot illustrates a separate load comparison. The interval and bias diagrams are schematic. Regenerate the figures with `diagrams.py`.
 
 `forecast-evaluation.svg`, `intent-assurance.svg` and `agent-verification.svg` show conceptual workflows for Workshop 4. They contain no measurements. Their sources are cited on the corresponding slides. Regenerate them with `diagrams.py`.
 
