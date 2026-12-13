@@ -1,0 +1,129 @@
+/* @theme ai5049 */
+@import 'default';
+/*
+  Corporate design of Hochschule Fulda (manual v1.4, PowerPoint template 2024-02), set for Marp.
+  - Nunito Sans: Regular for text, ExtraBold and Light for headings. Sizes step by 1.618 from 24 px.
+  - Text black on white only. Green marks graphics, links and positive statements, never text or a ground.
+  - Light grey for info boxes and table rules, never as a full ground.
+  - Margins of one twelfth of the width. Slide number bottom left, leaf icon bottom centre.
+*/
+@font-face { font-family:'Nunito Sans'; font-weight:400; font-style:normal; src:url('theme/fonts/NunitoSans-Regular.ttf'); }
+@font-face { font-family:'Nunito Sans'; font-weight:400; font-style:italic; src:url('theme/fonts/NunitoSans-Italic.ttf'); }
+@font-face { font-family:'Nunito Sans'; font-weight:300; font-style:normal; src:url('theme/fonts/NunitoSans-Light.ttf'); }
+@font-face { font-family:'Nunito Sans'; font-weight:800; font-style:normal; src:url('theme/fonts/NunitoSans-ExtraBold.ttf'); }
+:root { --green:#72bf44; --ink:#000; --grey:#f4f1f2; --margin:107px; }
+section {
+  background:#fff url('theme/hs-fulda-leaf.svg') no-repeat center bottom 22px / 46px 46px;
+  color:var(--ink); font-family:'Nunito Sans',Arial,sans-serif; font-weight:400;
+  font-size:24px; line-height:1.4; padding:70px var(--margin) 128px;
+  display:flex; flex-direction:column; justify-content:flex-start;
+  border:0;
+}
+section > * { flex-shrink:0; }
+section::before { display:none; }
+section h1, section h2, section h3, section h4, section h5, section h6 { color:var(--ink) !important; }
+section h1 *, section h2 *, section h3 *, section h4 *, section h5 *, section h6 * { color:inherit !important; }
+/* Slide titles are full sentences: H5 of the manual, ExtraBold in sentence case. */
+h1 { font-size:39px; font-weight:800; line-height:1.15; margin:0 0 24px; letter-spacing:0; text-wrap:balance; }
+/* Subheadings: H3 of the manual, ExtraBold capitals with wide tracking. */
+h2, h3, h4, h5, h6 { font-size:20px; font-weight:800; line-height:1.25; text-transform:uppercase; letter-spacing:.1em; margin:8px 0 16px; }
+/* Body text fills the line; balance would shorten every line of a two-line paragraph. */
+p, li, td, th { text-wrap:pretty; }
+strong, b, th { font-weight:800; }
+em { font-style:italic; }
+.math-phrase { display:inline-block; white-space:nowrap; }
+section > p, section > ul, section > ol { margin:10px 0; }
+/* Lists use the single guillemet of the manual. */
+section ul { list-style:none; padding-left:1.1em; }
+section ul > li { position:relative; margin:6px 0; }
+section ul > li::before { content:'›'; position:absolute; left:-1.1em; font-weight:800; }
+section ol { padding-left:1.4em; }
+section ol > li { margin:6px 0; }
+li p { margin:0; }
+blockquote { border-left:4px solid var(--grey); color:var(--ink); padding:8px 20px; margin:16px 0; }
+blockquote p { margin:3px 0; }
+/* Links: underlined in green, 3 pt below the text. The text stays black for contrast. */
+a, section a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--green);
+  text-decoration-thickness:2px; text-underline-offset:4px; }
+section img { display:block; object-fit:contain; max-width:100%; max-height:250px; margin:0 auto; }
+section > p:has(img) { margin:14px 0 18px; }
+.badge { display:none; }
+
+section table { width:100%; display:table; font-size:22px; line-height:1.3; margin:12px 0; border-collapse:collapse; border:0; }
+section table tr, section table tr:nth-child(2n), section table td, section table th { background:#fff; }
+section table th { text-align:left; border:0; border-bottom:2px solid var(--ink); padding:7px 12px; }
+section table td { border:0; border-bottom:2px solid var(--grey); padding:7px 12px; }
+section thead:not(:has(th:not(:empty))) { display:none; }
+
+section code { font-family:'DejaVu Sans Mono',Consolas,monospace; font-size:.84em; color:var(--ink); background:none; padding:0; border-radius:0; }
+section pre { font-size:19px; line-height:1.32; color:var(--ink); background:var(--grey); padding:14px 18px; margin:12px 0; border:0; border-radius:0; }
+section pre code { font-size:1em; background:none; }
+section pre code span { color:var(--ink) !important; }
+
+/* Sources, provenance and the footer sit above the leaf at caption size. */
+.sources { position:absolute; left:var(--margin); right:var(--margin); bottom:84px; font-size:15px; line-height:1.3; max-height:40px; }
+.sources a { color:var(--ink); text-decoration-thickness:1px; text-underline-offset:3px; }
+.synthetic-label { position:absolute; right:var(--margin); bottom:62px; font-size:15px; }
+footer { position:absolute; left:calc(50% + 48px); right:var(--margin); bottom:30px; font-size:15px; line-height:1.2; color:var(--ink); text-align:right; white-space:nowrap; }
+section::after { left:var(--margin); right:auto; bottom:30px; font-size:15px; font-weight:800; color:var(--ink); padding:0; }
+.nowrap { white-space:nowrap; }
+
+/* Explanations beside the part of a figure they describe. */
+section .figure-explanation { display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; margin:12px 0 20px; }
+section .figure-explanation img { width:100%; max-height:260px; }
+section .figure-explanation p { margin:0 0 18px; }
+section .figure-explanation p:last-child { margin-bottom:0; }
+section .paired-notes { display:grid; grid-template-columns:1fr 1fr; gap:44px; margin:8px 0 14px; }
+section .paired-notes h2 { margin:0 0 8px; }
+section .paired-notes p { margin:0; }
+/* A terminal keeps where to type and what to type together. */
+section .terminal { margin:16px 0; }
+section .terminal-entry { display:flex; align-items:baseline; gap:16px; margin:0 0 8px; font-size:19px; }
+section .terminal-entry strong { font-size:15px; text-transform:uppercase; letter-spacing:.1em; }
+section .terminal-label { margin:0 0 6px; font-size:15px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+section .terminal pre { margin:0 0 4px; padding:12px 16px; }
+section .intro-calendar, section .intro-columns { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; margin:12px 0; }
+section .intro-calendar ul, section .intro-columns ul { margin:0; }
+section .intro-calendar p, section .intro-columns p { margin:0 0 16px; }
+section.calendar table { font-size:21px; line-height:1.15; margin:8px 0; }
+section.calendar td, section.calendar th { padding:5px 12px; }
+section.calendar th:first-child, section.calendar td:first-child { width:24%; white-space:nowrap; }
+section.calendar > p { margin:6px 0; }
+section.visual img { max-height:315px; }
+section.figure img { max-height:310px; }
+section.bridge { justify-content:center; }
+section.bridge ol { list-style:none; display:flex; gap:28px; padding:0; margin:64px 0 0; }
+section.bridge ol > li { flex:1; position:relative; margin:0; padding-top:36px; font-size:24px; line-height:1.3; }
+section.bridge ol > li::before { content:''; position:absolute; left:0; top:0; width:11px; height:11px; border-radius:50%; border:1.5px solid var(--ink); background:#fff; }
+section.bridge ol > li:not(:last-child)::after { content:''; position:absolute; left:20px; right:-20px; top:6.5px; border-top:1.5px solid var(--green); }
+section.bridge ol > li:has(.was) { color:#777; }
+section.bridge ol > li:has(.was)::before { background:#777; border-color:#777; }
+section.figure > p:not(:has(img)), section.visual > p:not(:has(img)) { margin:8px 0; }
+
+/*
+  Cover and session slides: the title layouts of the template. A picture fills the type area,
+  the title stands on it in white boxes, H1 in ExtraBold and H2 in Light, both in tracked capitals.
+*/
+section.course-cover, section.day { padding:0; justify-content:flex-start; }
+section.course-cover { background-image:none; }
+section.course-cover .band, section.day .band {
+  position:absolute; left:var(--margin); top:var(--margin); width:1066px; height:506px; max-height:none; margin:0;
+}
+section.course-cover h1, section.day h1, section.day h2, section.course-cover .cover-sub {
+  position:relative; z-index:1; align-self:flex-start; margin:0 0 0 134px; padding:0;
+  font-size:33px; line-height:1; text-transform:uppercase; letter-spacing:.1em; white-space:nowrap;
+}
+section.course-cover h1 span, section.day h1 span, section.day h2 span, section.course-cover .cover-sub span {
+  display:inline-block; background:#fff; padding:12px 20px 11px; margin:0 0 10px;
+}
+section.course-cover h1, section.day h1 { order:1; font-weight:800; margin-top:134px; display:flex; flex-direction:column; align-items:flex-start; }
+section.course-cover .cover-sub, section.day h2 { order:2; font-weight:300; }
+section.day h2 { display:flex; }
+section.day h2 span + span { padding-left:0; }
+section.day h2 span:first-child::after { content:','; }
+section.course-cover .logo { position:absolute; right:var(--margin); top:30px; width:200px; height:auto; max-height:none; margin:0; }
+section.course-cover .cover-author {
+  position:absolute; right:var(--margin); bottom:36px; margin:0; text-align:right;
+  font-size:15px; line-height:1.45; text-transform:uppercase; letter-spacing:.1em;
+}
+section.course-cover footer, section.day footer { display:none; }

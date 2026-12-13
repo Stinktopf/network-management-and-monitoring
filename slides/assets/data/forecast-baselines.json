@@ -1,0 +1,91 @@
+{
+  "source": "synthetic teaching data, not a real network measurement",
+  "period_s": 60,
+  "shift_s": 540,
+  "mase_scale_mbps": 1.4388589165680188,
+  "mase": {
+    "before_shift": {
+      "persistence": {
+        "n": 55,
+        "mae_mbps": 1.3555849478974857,
+        "mase": 0.9421249938325024
+      },
+      "seasonal_naive": {
+        "n": 55,
+        "mae_mbps": 1.3692672462915672,
+        "mase": 0.9516341251563132
+      },
+      "ridge": {
+        "n": 55,
+        "mae_mbps": 0.8913374461425574,
+        "mase": 0.6194752215655617
+      }
+    },
+    "after_shift": {
+      "persistence": {
+        "n": 53,
+        "mae_mbps": 1.6996566279859504,
+        "mase": 1.18125315026715
+      },
+      "seasonal_naive": {
+        "n": 53,
+        "mae_mbps": 13.038975937052113,
+        "mase": 9.06202532222743
+      },
+      "ridge": {
+        "n": 53,
+        "mae_mbps": 10.411177319416748,
+        "mase": 7.235717970355006
+      }
+    }
+  },
+  "horizon_before_shift": [
+    {
+      "horizon_s": 1,
+      "n": 57,
+      "persistence_mae_mbps": 1.3421037613214224,
+      "seasonal_naive_mae_mbps": 1.3621430680676325
+    },
+    {
+      "horizon_s": 5,
+      "n": 56,
+      "persistence_mae_mbps": 2.6731936249800343,
+      "seasonal_naive_mae_mbps": 1.317468240433415
+    },
+    {
+      "horizon_s": 10,
+      "n": 56,
+      "persistence_mae_mbps": 4.702929866952442,
+      "seasonal_naive_mae_mbps": 1.3828728308721208
+    },
+    {
+      "horizon_s": 30,
+      "n": 58,
+      "persistence_mae_mbps": 9.50536845322388,
+      "seasonal_naive_mae_mbps": 1.3520500882895947
+    }
+  ],
+  "interval": {
+    "level": 0.9,
+    "calibration_errors": 120,
+    "half_width_mbps": 2.991285088659719,
+    "before_shift": {
+      "covered": 51,
+      "n": 55
+    },
+    "after_shift": {
+      "covered": 44,
+      "n": 55
+    }
+  },
+  "loss_difference": {
+    "before_shift": {
+      "n": 55,
+      "mean_loss_difference_mbps": -0.46424750175492857
+    },
+    "after_shift": {
+      "n": 55,
+      "mean_loss_difference_mbps": 8.764072768143297
+    }
+  }
+}
